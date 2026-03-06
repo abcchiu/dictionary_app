@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>📖 個人字典</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --primary: #4F46E5;
+      --primary-dark: #4338CA;
+      --secondary: #7C3AED;
+      --bg: #F1F5F9;
+      --surface: #FFFFFF;
+      --border: #E2E8F0;
+      --text: #1E293B;
+      --muted: #64748B;
+      --green: #059669;
+      --red: #DC2626;
+      --radius: 14px;
+      --shadow: 0 1px 4px rgba(0,0,0,.08), 0 2px 8px rgba(0,0,0,.06);
+      --shadow-lg: 0 8px 24px rgba(0,0,0,.12);
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    /* ── Header ──────────────────────────────────────── */
+    .header {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      color: #fff;
+      padding: 1rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      box-shadow: var(--shadow-lg);
+    }
+    .header-title { font-size: 1.3rem; font-weight: 700; letter-spacing: -0.3px; }
+    .header-subtitle { font-size: 0.75rem; opacity: .75; }
+    .btn-icon {
+      background: rgba(255,255,255,.2);
+      border: none;
+      color: #fff;
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.2rem;
+      display: grid;
+      place-items: center;
+      transition: background .15s;
+      flex-shrink: 0;
+    }
+    .btn-icon:hover { background: rgba(255,255,255,.35); }
+
+    /* ── Layout ──────────────────────────────────────── */
+    .container {
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 1.25rem 1rem 3rem;
+    }
+
+    /* ── Tabs ────────────────────────────────────────── */
+    .tabs {
+      display: flex;
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 4px;
+      gap: 4px;
+      box-shadow: var(--shadow);
+      margin-bottom: 1.25rem;
+    }
+    .tab-btn {
+      flex: 1;
+      padding: .55rem .5rem;
+      border: none;
+      background: transparent;
+      border-radius: calc(var(--radius) - 4px);
+      cursor: pointer;
+      font-size: .82rem;
+      font-weight: 600;
+      color: var(--muted);
+      transition: all .2s;
+      white-space: nowrap;
+    }
+    .tab-btn.active { background: var(--primary); color: #fff; box-shadow: var(--shadow); }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* ── Card ────────────────────────────────────────── */
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1rem;
+    }
+
+    /* ── Inputs ──────────────────────────────────────── */
+    .input-row { display: flex; gap: .5rem; }
+    input[type=text], input[type=password], textarea {
+      width: 100%;
+      padding: .7rem 1rem;
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      font-size: 1rem;
+      font-family: inherit;
+      outline: none;
+      color: var(--text);
+      background: var(--surface);
+      transition: border-color .2s;
+    }
+    input:focus, textarea:focus { border-color: var(--primary); }
+
+    /* ── Buttons ─────────────────────────────────────── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: .35rem;
+      padding: .7rem 1.1rem;
+      border: none;
+      border-radius: var(--radius);
+      cursor: pointer;
+      font-size: .9rem;
+      font-weight: 600;
+      font-family: inherit;
+      transition: all .15s;
+      white-space: nowrap;
+    }
+    .btn:disabled { opacity: .45; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-dark); }
+    .btn-ghost { background: var(--bg); color: var(--text); border: 1.5px solid var(--border); }
+    .btn-ghost:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
+    .btn-green { background: var(--green); color: #fff; }
+    .btn-green:hover:not(:disabled) { background: #047857; }
+    .btn-red { background: var(--red); color: #fff; }
+    .btn-red:hover:not(:disabled) { background: #B91C1C; }
+    .btn-sm { padding: .38rem .75rem; font-size: .78rem; border-radius: 9px; }
+
+    /* ── Search Result ───────────────────────────────── */
+    .result-header {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+    .result-word-title {
+      font-size: 1.9rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.2;
+    }
+    .result-body {
+      font-size: .93rem;
+      line-height: 1.9;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .result-actions { display: flex; gap: .5rem; margin-top: 1rem; flex-wrap: wrap; }
+
+    /* Streaming cursor */
+    .cursor {
+      display: inline-block;
+      width: 2px; height: 1.1em;
+      background: var(--primary);
+      margin-left: 2px;
+      vertical-align: text-bottom;
+      animation: blink .7s infinite;
+    }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+    /* ── Word List ───────────────────────────────────── */
+    .list-info { font-size: .82rem; color: var(--muted); margin-bottom: .75rem; }
+    .word-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: .75rem;
+      overflow: hidden;
+    }
+    .word-card-head {
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+      padding: .9rem 1.1rem;
+      cursor: pointer;
+      transition: background .15s;
+    }
+    .word-card-head:hover { background: var(--bg); }
+    .word-label { font-size: 1.05rem; font-weight: 700; flex: 1; color: var(--primary); }
+    .chevron { color: var(--muted); font-style: normal; transition: transform .2s; font-size: .8rem; }
+    .word-card.open .chevron { transform: rotate(90deg); }
+    .word-card-body {
+      display: none;
+      padding: .25rem 1.1rem 1rem;
+      border-top: 1px solid var(--border);
+      font-size: .88rem;
+      line-height: 1.85;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .word-card.open .word-card-body { display: block; }
+
+    /* ── Flashcard ───────────────────────────────────── */
+    .fc-meta { text-align: center; color: var(--muted); font-size: .82rem; margin-bottom: .6rem; }
+    .fc-progress { height: 5px; background: var(--border); border-radius: 3px; margin-bottom: 1.1rem; overflow: hidden; }
+    .fc-progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      border-radius: 3px;
+      transition: width .4s ease;
+    }
+
+    /* Flip card */
+    .fc-scene {
+      perspective: 1200px;
+      height: 260px;
+      margin-bottom: 1.25rem;
+      cursor: pointer;
+    }
+    .fc-card {
+      width: 100%; height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform .55s cubic-bezier(.23,1,.32,1);
+    }
+    .fc-card.flipped { transform: rotateY(180deg); }
+    .fc-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      overflow: hidden;
+    }
+    .fc-front {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      color: #fff;
+      flex-direction: column;
+      gap: .5rem;
+      text-align: center;
+    }
+    .fc-front-word { font-size: 2.6rem; font-weight: 800; text-shadow: 0 2px 4px rgba(0,0,0,.2); }
+    .fc-front-hint { font-size: .85rem; opacity: .8; }
+    .fc-back {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      transform: rotateY(180deg);
+      align-items: flex-start;
+      overflow-y: auto;
+    }
+    .fc-back-text {
+      font-size: .83rem;
+      line-height: 1.8;
+      white-space: pre-wrap;
+      word-break: break-word;
+      width: 100%;
+    }
+
+    .fc-controls { display: flex; gap: .6rem; justify-content: center; flex-wrap: wrap; }
+    .fc-extras { display: flex; gap: .5rem; justify-content: center; margin-top: .6rem; flex-wrap: wrap; }
+
+    /* ── Empty state ─────────────────────────────────── */
+    .empty { text-align: center; padding: 3rem 1rem; color: var(--muted); }
+    .empty-icon { font-size: 3rem; margin-bottom: .75rem; }
+
+    /* ── Modal ───────────────────────────────────────── */
+    .overlay {
+      display: none;
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,.5);
+      z-index: 300;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      backdrop-filter: blur(2px);
+    }
+    .overlay.open { display: flex; }
+    .modal {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      width: 100%;
+      max-width: 430px;
+      box-shadow: var(--shadow-lg);
+    }
+    .modal h2 { font-size: 1.15rem; margin-bottom: .35rem; }
+    .modal p { font-size: .85rem; color: var(--muted); margin-bottom: 1rem; }
+    .modal-field { margin-bottom: .75rem; }
+    .modal-field label { display: block; font-size: .82rem; font-weight: 600; margin-bottom: .35rem; }
+    .modal-footer { display: flex; gap: .5rem; justify-content: flex-end; margin-top: 1rem; }
+
+    /* ── Toast ───────────────────────────────────────── */
+    .toast {
+      position: fixed;
+      bottom: 1.5rem; left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: #1E293B;
+      color: #fff;
+      padding: .65rem 1.25rem;
+      border-radius: 999px;
+      font-size: .88rem;
+      font-weight: 500;
+      z-index: 999;
+      transition: transform .3s cubic-bezier(.23,1,.32,1);
+      pointer-events: none;
+      white-space: nowrap;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+    .toast.ok { background: var(--green); }
+    .toast.err { background: var(--red); }
+
+    /* ── Spinner ─────────────────────────────────────── */
+    .spin {
+      display: inline-block;
+      width: 1em; height: 1em;
+      border: 2px solid rgba(255,255,255,.3);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin .7s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ── Highlight markers ───────────────────────────── */
+    .marker { color: var(--primary); font-weight: 700; }
+
+    @media(max-width:480px){
+      .header-title { font-size: 1.05rem; }
+      .result-word-title { font-size: 1.5rem; }
+      .fc-front-word { font-size: 2rem; }
+      .fc-scene { height: 220px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── Header ─────────────────────────────────────────────────────────────── -->
+<header class="header">
+  <div>
+    <div class="header-title">📖 個人字典</div>
+    <div class="header-subtitle">AI 解釋 · 發音 · 閃示卡</div>
+  </div>
+  <button class="btn-icon" id="settingsBtn" title="API Key 設定">⚙️</button>
+</header>
+
+<!-- ── Settings Modal ─────────────────────────────────────────────────────── -->
+<div class="overlay" id="settingsOverlay">
+  <div class="modal">
+    <h2>⚙️ API Key 設定</h2>
+    <p>輸入 Anthropic API Key。金鑰只存在你的瀏覽器，不會傳送到任何伺服器。</p>
+    <div class="modal-field">
+      <label>API Key</label>
+      <input type="password" id="apiKeyInput" placeholder="sk-ant-api03-…">
+    </div>
+    <div style="font-size:.8rem;color:var(--muted)">
+      🔗 <a href="https://console.anthropic.com" target="_blank" style="color:var(--primary)">console.anthropic.com</a> 可免費取得 Key
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" id="settingsCancel">取消</button>
+      <button class="btn btn-primary" id="settingsSave">💾 儲存</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── Main ───────────────────────────────────────────────────────────────── -->
+<main class="container">
+
+  <!-- Tabs -->
+  <div class="tabs" role="tablist">
+    <button class="tab-btn active" data-tab="search">🔍 查詢</button>
+    <button class="tab-btn" data-tab="dictionary">📚 字典</button>
+    <button class="tab-btn" data-tab="flashcard">🃏 閃示卡</button>
+  </div>
+
+  <!-- ── Tab: 查詢 ─────────────────────────────────────────────────────── -->
+  <div class="tab-panel active" id="tab-search">
+    <div class="card">
+      <div class="input-row">
+        <input type="text" id="wordInput" placeholder="輸入英文單字，例如：serendipity" autofocus>
+        <button class="btn btn-primary" id="searchBtn">
+          <span id="searchLabel">✨ 查詢</span>
+        </button>
+      </div>
+    </div>
+
+    <div id="resultArea" style="display:none">
+      <div class="card">
+        <div class="result-header">
+          <div class="result-word-title" id="resultTitle"></div>
+          <button class="btn btn-ghost btn-sm" id="pronounceBtn">🔊 聽發音</button>
+        </div>
+        <div class="result-body" id="resultBody"></div>
+        <div class="result-actions" id="resultActions" style="display:none">
+          <button class="btn btn-green" id="addBtn">➕ 加入字典</button>
+          <button class="btn btn-ghost" id="copyBtn">📋 複製</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Tab: 字典 ─────────────────────────────────────────────────────── -->
+  <div class="tab-panel" id="tab-dictionary">
+    <div class="card">
+      <input type="text" id="dictFilter" placeholder="🔍 搜尋已儲存的單字…">
+    </div>
+    <div class="list-info" id="listInfo"></div>
+    <div id="wordList"></div>
+  </div>
+
+  <!-- ── Tab: 閃示卡 ───────────────────────────────────────────────────── -->
+  <div class="tab-panel" id="tab-flashcard">
+    <div id="fcEmpty" class="empty" style="display:none">
+      <div class="empty-icon">🃏</div>
+      <p>字典還是空的！<br>去「查詢」頁面加入幾個單字吧。</p>
+    </div>
+
+    <div id="fcContent" style="display:none">
+      <div class="fc-meta" id="fcMeta"></div>
+      <div class="fc-progress">
+        <div class="fc-progress-fill" id="fcFill"></div>
+      </div>
+
+      <!-- Flip card -->
+      <div class="fc-scene" id="fcScene" onclick="flipCard()">
+        <div class="fc-card" id="fcCard">
+          <div class="fc-face fc-front">
+            <div class="fc-front-word" id="fcWord">—</div>
+            <div class="fc-front-hint">點擊卡片翻牌看解釋 👇</div>
+          </div>
+          <div class="fc-face fc-back">
+            <div class="fc-back-text" id="fcBackText"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="fc-controls">
+        <button class="btn btn-ghost" id="fcPrev">⬅ 上一張</button>
+        <button class="btn btn-primary" onclick="flipCard()">🔄 翻牌</button>
+        <button class="btn btn-ghost" id="fcNext">下一張 ➡</button>
+      </div>
+      <div class="fc-extras">
+        <button class="btn btn-ghost btn-sm" id="fcShuffle">🔀 隨機</button>
+        <button class="btn btn-ghost btn-sm" id="fcSpeak">🔊 發音</button>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ═══════════════════════════════════════════════════════════════════════════
+// State
+// ═══════════════════════════════════════════════════════════════════════════
+const S = {
+  dict: {},          // word → explanation
+  word: null,        // current searched word
+  explanation: null, // current explanation text
+  streaming: false,
+  fc: { words: [], idx: 0 },
+};
+
+// ── Persist ──────────────────────────────────────────────────────────────
+function loadDict() {
+  try { S.dict = JSON.parse(localStorage.getItem('pd_dict') || '{}'); }
+  catch { S.dict = {}; }
+}
+function saveDict() { localStorage.setItem('pd_dict', JSON.stringify(S.dict)); }
+function getKey()    { return localStorage.getItem('pd_key') || ''; }
+function setKey(k)   { localStorage.setItem('pd_key', k.trim()); }
+
+// ── Toast ─────────────────────────────────────────────────────────────────
+let _toastT;
+function toast(msg, type = '') {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.className = `toast show ${type}`;
+  clearTimeout(_toastT);
+  _toastT = setTimeout(() => el.className = 'toast', 2600);
+}
+
+// ── Pronounce (Web Speech API) ────────────────────────────────────────────
+function say(word) {
+  if (!word || !window.speechSynthesis) return;
+  const u = new SpeechSynthesisUtterance(word);
+  u.lang = 'en-US'; u.rate = 0.85;
+  speechSynthesis.cancel();
+  speechSynthesis.speak(u);
+}
+
+// ── Highlight markers ─────────────────────────────────────────────────────
+function fmt(text) {
+  if (!text) return '';
+  return text
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/【([^】]+)】/g,'<span class="marker">【$1】</span>');
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// Settings modal
+// ═══════════════════════════════════════════════════════════════════════════
+document.getElementById('settingsBtn').onclick = () => {
+  document.getElementById('apiKeyInput').value = getKey();
+  document.getElementById('settingsOverlay').classList.add('open');
+};
+document.getElementById('settingsCancel').onclick = () =>
+  document.getElementById('settingsOverlay').classList.remove('open');
+document.getElementById('settingsSave').onclick = () => {
+  const k = document.getElementById('apiKeyInput').value.trim();
+  if (!k) { toast('請輸入 API Key', 'err'); return; }
+  setKey(k);
+  document.getElementById('settingsOverlay').classList.remove('open');
+  toast('✅ API Key 已儲存', 'ok');
+};
+document.getElementById('settingsOverlay').addEventListener('click', e => {
+  if (e.target === document.getElementById('settingsOverlay'))
+    document.getElementById('settingsOverlay').classList.remove('open');
+});
+
+// ═══════════════════════════════════════════════════════════════════════════
+// Tabs
+// ═══════════════════════════════════════════════════════════════════════════
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    const t = btn.dataset.tab;
+    document.getElementById(`tab-${t}`).classList.add('active');
+    if (t === 'dictionary') renderList();
+    if (t === 'flashcard')  initFC();
+  };
+});
+
+// ═══════════════════════════════════════════════════════════════════════════
+// AI Lookup (streaming)
+// ═══════════════════════════════════════════════════════════════════════════
+function prompt(word) {
+  return `請用繁體中文，以輕鬆好懂的方式解釋英文單字「${word}」。
+
+嚴格依以下格式輸出（每行一項）：
+【發音】/音標/
+【詞性】詞性（名詞 / 動詞 / 形容詞…）
+【白話解釋】用一句跟朋友說話的口氣解釋意思
+【例句1】英文例句
+【例句1翻譯】中文翻譯
+【例句2】英文例句
+【例句2翻譯】中文翻譯
+【記憶小技巧】諧音、故事或聯想幫助記憶`;
+}
+
+async function lookup(word) {
+  const apiKey = getKey();
+  if (!apiKey) {
+    toast('⚠️ 請先設定 API Key', 'err');
+    document.getElementById('settingsOverlay').classList.add('open');
+    return;
+  }
+
+  // UI setup
+  S.streaming = true; S.word = word; S.explanation = '';
+  const $area     = document.getElementById('resultArea');
+  const $title    = document.getElementById('resultTitle');
+  const $body     = document.getElementById('resultBody');
+  const $actions  = document.getElementById('resultActions');
+  const $addBtn   = document.getElementById('addBtn');
+  const $searchBtn= document.getElementById('searchBtn');
+  const $label    = document.getElementById('searchLabel');
+
+  $title.textContent = word;
+  $area.style.display = 'block';
+  $body.innerHTML = '<span class="cursor"></span>';
+  $actions.style.display = 'none';
+  $searchBtn.disabled = true;
+  $label.innerHTML = '<span class="spin"></span>';
+
+  // Cache hit
+  if (S.dict[word]) {
+    S.explanation = S.dict[word];
+    $body.innerHTML = fmt(S.explanation);
+    $addBtn.textContent = '✅ 已在字典中';
+    $addBtn.disabled = true;
+    $actions.style.display = 'flex';
+    $searchBtn.disabled = false;
+    $label.textContent = '✨ 查詢';
+    S.streaming = false;
+    return;
+  }
+  $addBtn.textContent = '➕ 加入字典';
+  $addBtn.disabled = false;
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: {
+        'content-type': 'application/json',
+        'x-api-key': apiKey,
+        'anthropic-version': '2023-06-01',
+        'anthropic-dangerous-direct-browser-access': 'true',
+      },
+      body: JSON.stringify({
+        model: 'claude-opus-4-6',
+        max_tokens: 1024,
+        stream: true,
+        messages: [{ role: 'user', content: prompt(word) }],
+      }),
+    });
+
+    if (!res.ok) {
+      const e = await res.json().catch(() => ({}));
+      throw new Error(e.error?.message || `HTTP ${res.status}`);
+    }
+
+    const reader = res.body.getReader();
+    const dec = new TextDecoder();
+    let buf = '';
+
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      buf += dec.decode(value, { stream: true });
+      const lines = buf.split('\n');
+      buf = lines.pop();
+      for (const line of lines) {
+        if (!line.startsWith('data: ')) continue;
+        const raw = line.slice(6).trim();
+        if (!raw || raw === '[DONE]') continue;
+        try {
+          const evt = JSON.parse(raw);
+          if (evt.type === 'content_block_delta' && evt.delta?.type === 'text_delta') {
+            S.explanation += evt.delta.text;
+            $body.innerHTML = fmt(S.explanation) + '<span class="cursor"></span>';
+          }
+        } catch { /* skip */ }
+      }
+    }
+    $body.innerHTML = fmt(S.explanation);
+    $actions.style.display = 'flex';
+
+  } catch (err) {
+    $body.innerHTML = `<span style="color:var(--red)">❌ 錯誤：${err.message}</span>`;
+    toast('查詢失敗：' + err.message, 'err');
+  } finally {
+    S.streaming = false;
+    $searchBtn.disabled = false;
+    $label.textContent = '✨ 查詢';
+  }
+}
+
+// ── Search binding ────────────────────────────────────────────────────────
+function doSearch() {
+  const w = document.getElementById('wordInput').value.trim().toLowerCase();
+  if (!w) { toast('請輸入英文單字', 'err'); return; }
+  if (S.streaming) return;
+  lookup(w);
+}
+document.getElementById('searchBtn').onclick = doSearch;
+document.getElementById('wordInput').onkeydown = e => { if (e.key === 'Enter') doSearch(); };
+
+// ── Pronounce button ──────────────────────────────────────────────────────
+document.getElementById('pronounceBtn').onclick = () => say(S.word);
+
+// ── Add to dict ───────────────────────────────────────────────────────────
+document.getElementById('addBtn').onclick = () => {
+  if (!S.word || !S.explanation) return;
+  S.dict[S.word] = S.explanation;
+  saveDict();
+  const btn = document.getElementById('addBtn');
+  btn.textContent = '✅ 已加入'; btn.disabled = true;
+  toast(`✅「${S.word}」已加入字典！`, 'ok');
+};
+
+// ── Copy ──────────────────────────────────────────────────────────────────
+document.getElementById('copyBtn').onclick = () => {
+  navigator.clipboard?.writeText(S.explanation || '').then(() =>
+    toast('📋 已複製', 'ok'));
+};
+
+// ═══════════════════════════════════════════════════════════════════════════
+// Dictionary tab
+// ═══════════════════════════════════════════════════════════════════════════
+document.getElementById('dictFilter').oninput = renderList;
+
+function renderList() {
+  const q = document.getElementById('dictFilter').value.trim().toLowerCase();
+  const all = Object.keys(S.dict).sort();
+  const words = q ? all.filter(w => w.includes(q)) : all;
+
+  document.getElementById('listInfo').textContent =
+    `已收錄 ${all.length} 個單字${q ? `，篩選 ${words.length} 個` : ''}`;
+
+  const $list = document.getElementById('wordList');
+  if (!words.length) {
+    $list.innerHTML = `<div class="empty"><div class="empty-icon">${q ? '🔍' : '📭'}</div>
+      <p>${q ? '找不到符合的單字' : '字典還是空的，先去查詢加入單字吧！'}</p></div>`;
+    return;
+  }
+  $list.innerHTML = words.map(w => {
+    const eid = 'wc-' + btoa(unescape(encodeURIComponent(w))).replace(/[^a-zA-Z0-9]/g,'');
+    return `<div class="word-card" id="${eid}">
+      <div class="word-card-head" onclick="toggleCard('${eid}')">
+        <span class="word-label">${w}</span>
+        <button class="btn btn-ghost btn-sm" onclick="event.stopPropagation();say('${escAttr(w)}')">🔊</button>
+        <button class="btn btn-red btn-sm"  onclick="event.stopPropagation();delWord('${escAttr(w)}')">🗑️</button>
+        <i class="chevron">▶</i>
+      </div>
+      <div class="word-card-body">${fmt(S.dict[w])}</div>
+    </div>`;
+  }).join('');
+}
+
+function escAttr(s) { return s.replace(/\\/g,'\\\\').replace(/'/g,"\\'"); }
+function toggleCard(id) { document.getElementById(id)?.classList.toggle('open'); }
+function delWord(w) {
+  if (!confirm(`確定要刪除「${w}」？`)) return;
+  delete S.dict[w]; saveDict(); renderList();
+  toast(`🗑️ 已刪除「${w}」`);
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// Flashcard
+// ═══════════════════════════════════════════════════════════════════════════
+function initFC() {
+  const words = Object.keys(S.dict);
+  if (!words.length) {
+    document.getElementById('fcEmpty').style.display   = 'block';
+    document.getElementById('fcContent').style.display = 'none';
+    return;
+  }
+  document.getElementById('fcEmpty').style.display   = 'none';
+  document.getElementById('fcContent').style.display = 'block';
+  if (S.fc.words.length !== words.length) { S.fc.words = [...words]; S.fc.idx = 0; }
+  renderFC();
+}
+
+function renderFC() {
+  const { words, idx } = S.fc;
+  if (!words.length) return;
+  const w = words[idx];
+  document.getElementById('fcWord').textContent = w;
+  document.getElementById('fcBackText').innerHTML = fmt(S.dict[w]);
+  document.getElementById('fcMeta').textContent = `${idx + 1} / ${words.length}`;
+  document.getElementById('fcFill').style.width = `${((idx + 1) / words.length) * 100}%`;
+  document.getElementById('fcCard').classList.remove('flipped');
+  document.getElementById('fcPrev').disabled = idx === 0;
+  document.getElementById('fcNext').disabled = idx === words.length - 1;
+}
+
+function flipCard() { document.getElementById('fcCard').classList.toggle('flipped'); }
+
+document.getElementById('fcPrev').onclick = () => {
+  if (S.fc.idx > 0) { S.fc.idx--; renderFC(); }
+};
+document.getElementById('fcNext').onclick = () => {
+  if (S.fc.idx < S.fc.words.length - 1) { S.fc.idx++; renderFC(); }
+};
+document.getElementById('fcShuffle').onclick = () => {
+  S.fc.words.sort(() => Math.random() - 0.5);
+  S.fc.idx = 0; renderFC(); toast('🔀 已隨機排列');
+};
+document.getElementById('fcSpeak').onclick = () => say(S.fc.words[S.fc.idx]);
+
+// Keyboard navigation
+document.addEventListener('keydown', e => {
+  const fc = document.getElementById('tab-flashcard');
+  if (!fc.classList.contains('active')) return;
+  if (e.key === 'ArrowLeft')  document.getElementById('fcPrev').click();
+  if (e.key === 'ArrowRight') document.getElementById('fcNext').click();
+  if (e.key === ' ') { e.preventDefault(); flipCard(); }
+});
+
+// ── Init ──────────────────────────────────────────────────────────────────
+loadDict();
+if (!getKey()) setTimeout(() =>
+  document.getElementById('settingsOverlay').classList.add('open'), 600);
+</script>
+</body>
+</html>
