@@ -303,6 +303,7 @@ footer{color:var(--mut);font-size:13px;text-align:center;margin-top:26px}
 .mzv svg{height:100%;width:auto;max-width:100%;display:block;overflow:visible}
 .mzb .nm{color:#4c1d95;font-weight:700;font-size:clamp(13px,3.6cqmin,18px);white-space:nowrap;background:#ffffffc0;border-radius:99px;padding:0 10px}
 #m0trail .vt{fill:#93c5fd}
+.mscene .dots{max-width:96%}
 .mscene .dots i{background:#7e22ce26}.mscene .dots i.on{background:#d946ef;box-shadow:none}
 .game[data-g=maze] .go{background:#d946ef;box-shadow:0 4px 0 #a21caf}
 
@@ -595,7 +596,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#modal').hidden
 $('#helpBtn').addEventListener('click',()=>openModal(`<h2>怎麼玩？</h2>
 <p>先在上面選好要練習哪幾個數字的乘法，再挑一個遊戲。</p>
 <h3>小熊釣魚（1 人）</h3><p>每條魚身上都有一道乘法算式，有的算對、有的算錯。點一下或拖曳海面，魚鉤就會游過去停在那裡，魚碰到停好的魚鉤就會上鉤。只釣算對的魚，算錯的魚游過來時要趕快把魚鉤移開！釣到對的 +1 條，釣到錯的扣 1 條，還會告訴你正確答案。限時 60 秒。</p>
-<h3>公主走迷宮（2 人）</h3><p>左邊是藍公主，右邊是粉紅公主，兩人走一樣的迷宮。公主會自己走到下一道魔法門前，然後一起作答。對答案時，答對的公主打開魔法門、走到下一道門；先打開 6 道門回到城堡的公主獲勝！</p>
+<h3>公主走迷宮（2 人）</h3><p>左邊是藍公主，右邊是粉紅公主，兩人走一樣的迷宮。公主會自己走到下一道魔法門前，然後一起作答。對答案時，答對的公主打開魔法門、走到下一道門；先打開全部魔法門回到城堡的公主獲勝！題數選「不限」時有 6 道門；選了題數，門的數量就跟題數一樣。</p>
 <h3>小豬拔河（2 人）</h3><p>左邊是粉藍豬，右邊是粉紅豬，兩人看同一題、各自選一個答案。時間到（或兩人都選好）就一起對答案：答對的小豬把繩子拉過來一格，兩隻都答對就看誰比較快。先把對方拉進澡盆就贏了！</p>
 <h3>小豬萬聖變裝（2 人）</h3><p>一樣左右對戰、同一題一起作答。對答案時，答對的小豬就穿上一件裝扮：${ITEMS.join('、')}。先穿完 8 件的小豬獲勝！</p>
 <h3>小豬蓋房子（2 人）</h3><p>一樣左右對戰。對答案時，答對的小豬就蓋上一樣：${PIECES.join('、')}。先把房子蓋好的小豬獲勝！</p>
@@ -725,7 +726,7 @@ function fireworks(box,n){const r=box.getBoundingClientRect();for(let k=0;k<n;k+
 {const m=genMaze(9,5);$('#artMaze').innerHTML=mazeSVG(m,[m.path[6],m.path[14]],[]).replace(/ id="[^"]*"/g,'');}
 
 /* ---------- duel ---------- */
-let NAMES=['粉藍豬','粉紅豬'];const SKIN=['blue','pink'],CHECK=2600,GM=6,PRC=[{dr:'#93c5fd',dd:'#2563eb',hr:'#a0622d',hd:'#6b3d17'},{}];
+let NAMES=['粉藍豬','粉紅豬'];const SKIN=['blue','pink'],CHECK=2600,MZS={6:[6,8],10:[6,8],15:[7,10],20:[8,11],30:[10,13]},PRC=[{dr:'#93c5fd',dd:'#2563eb',hr:'#a0622d',hd:'#6b3d17'},{}];
 const D={mode:'',run:false,phase:'',timers:[],p:[]};const duel=$('#duel');const pl=i=>duel.querySelector(`.pl[data-i="${i}"]`);
 const later=(fn,ms)=>{const t=setTimeout(fn,ms);D.timers.push(t);return t};
 function setPlayers(mode){NAMES=mode==='maze'?['藍公主','粉紅公主']:['粉藍豬','粉紅豬'];[0,1].forEach(i=>{pl(i).querySelector('.nmx').textContent=NAMES[i];pl(i).querySelector('.av').innerHTML=mode==='maze'?princessSVG(PRC[i]).replace(/viewBox="[^"]*"/,'viewBox="22 4 56 66"'):pigSVG({skin:SKIN[i]}).replace(/viewBox="[^"]*"/,'viewBox="24 2 72 84"')})}
@@ -733,7 +734,7 @@ setPlayers('tug');
 const pumpkin=`<svg viewBox="0 0 60 50" aria-hidden="true"><ellipse cx="30" cy="30" rx="27" ry="19" fill="#f97316" stroke="#c2410c" stroke-width="2"/><path d="M30 12q2-8 8-9" stroke="#3f6212" stroke-width="3" fill="none"/><path d="M17 26l5-7 5 7zM33 26l5-7 5 7zM16 34q14 9 28 0l-4 4-3-3-4 4-3-4-4 4-3-3z" fill="#3b1d0a"/></svg>`;
 function setBar(i,f){const t=pl(i).querySelector('.tm');t.firstElementChild.style.width=(f*100)+'%';t.classList.toggle('low',f<.3)}
 function duelStart(mode){
-  D.timers.forEach(clearTimeout);D.timers=[];Object.assign(D,{mode,run:false,phase:'',pos:0,items:[0,0],next:maker(),T:ansTime,Q:qCount,round:0,goal:mode==='maze'?GM:8});setPlayers(mode);
+  D.timers.forEach(clearTimeout);D.timers=[];Object.assign(D,{mode,run:false,phase:'',pos:0,items:[0,0],next:maker(),T:ansTime,Q:qCount,round:0,goal:mode==='maze'?(qCount||6):8});setPlayers(mode);
   D.p=[0,1].map(()=>({pick:null,t:0,ok:0,bad:0,miss:0}));
   duel.className='screen '+mode;show('duel');$('#endBtns').hidden=true;
   [0,1].forEach(i=>{const h=pl(i);setRnd(i);h.classList.remove('done');h.querySelector('.q').textContent='準備…';h.querySelector('.ch').innerHTML='';h.querySelector('.info').textContent='';setBar(i,1)});
@@ -741,7 +742,7 @@ function duelStart(mode){
     $('#scene').innerHTML=`<div class="field" id="field"><div class="cloud"></div><div class="cloud"></div><div class="sign">小豬澡堂</div><div class="bush"></div><div class="tub">${tubSVG()}</div><div class="ropeg" id="ropeg"><div class="rope"></div><div class="bow">${bowSVG}</div><div class="tp l" id="tp0">${pigSVG({skin:'blue',hw:'band',pull:1,sweat:1})}</div><div class="tp r" id="tp1">${pigSVG({hw:'cap',pull:1,sweat:1})}</div></div><div class="meter"><i id="mk"></i></div></div>`;
     tugMeasure();
   }else if(mode==='maze'){
-    let m;for(let t=0;t<80;t++){m=genMaze(6,8);if(m.path.length>=GM*2+4)break}
+    const GM=D.goal,[mc,mr]=MZS[GM]||[6,8];let m=null;for(let t=0;t<80;t++){const x=genMaze(mc,mr);if(!m||x.path.length>m.path.length)m=x;if(m.path.length>=GM*2+4)break}
     const L=m.path.length,gi=[];for(let k=0;k<GM;k++)gi.push(Math.round((k+1)*(L-1)/(GM+1)));
     const mir=c=>(c/m.C|0)*m.C+m.C-1-c%m.C,m2={C:m.C,R:m.R,w:m.w.map((_,c)=>{const v=m.w[mir(c)];return [v[0],v[3],v[2],v[1]]}),path:m.path.map(mir),end:mir(m.end)},ms=[m,m2];
     D.mz={ms,gi,at:[0,0],tg:[0,0],go:[0,0]};
@@ -790,7 +791,7 @@ function check(){
     else if(p.pick===null)m=`時間到！答案是 ${n}`;
     else if(!c[i])m=`答錯了，答案是 ${n}`;
     else if(D.mode==='tug')m=win[i]?(c[1-i]?'都答對！你比較快，拉一格！':'答對了！拉過來一格！'):'答對了！可是對手快一點點';
-    else m=D.mode==='hal'?`答對了！穿上${ITEMS[D.items[i]]}！`:D.mode==='maze'?(D.items[i]+1>=GM?'答對了！衝向城堡！':'答對了！魔法門打開了！'):`答對了！蓋好${PIECES[D.items[i]]}！`;
+    else m=D.mode==='hal'?`答對了！穿上${ITEMS[D.items[i]]}！`:D.mode==='maze'?(D.items[i]+1>=D.goal?'答對了！衝向城堡！':'答對了！魔法門打開了！'):`答對了！蓋好${PIECES[D.items[i]]}！`;
     h.querySelector('.info').textContent=m});
   sfx(c[0]||c[1]?({hal:'magic',build:'bang',maze:'magic'}[D.mode]||'ok'):'bad');
   later(()=>{
@@ -802,7 +803,7 @@ function check(){
 }
 function walkTo(i,t){const z=D.mz,dur=Math.abs(t-z.at[i])*140;z.tg[i]=t;if(z.go[i])return dur;z.go[i]=1;const st=()=>{const a=z.at[i],g=z.tg[i];if(a===g){z.go[i]=0;return}const n=a<g?a+1:a-1;z.at[i]=n;mzPlace(i,z.ms[i].path[n],z.ms[i].path[a]);later(st,140)};st();return dur}
 function mzPlace(i,c,prev){const m=D.mz.ms[i],pre='m'+i,pr=$('#'+pre+'pr');if(!pr)return;pr.style.transform=`translate(${c%m.C*10}px,${(c/m.C|0)*10}px)`;const dx=c%m.C-prev%m.C;if(dx)pr.querySelector('.fg').classList.toggle('fl',dx<0);$('#'+pre+'trail').insertAdjacentHTML('beforeend',`<circle class="vt" cx="${c%m.C*10+5}" cy="${(c/m.C|0)*10+5}" r="1.3"/>`)}
-function dress(i){if(D.mode==='maze'){const k=D.items[i]++,z=D.mz,hp=$('#hp'+i);$('#m'+i+'g'+z.ms[i].path[z.gi[k]]).classList.add('open');hp.querySelectorAll('.dots i')[k].classList.add('on');hp.querySelector('.cnt').textContent=D.items[i];return walkTo(i,k+1<GM?z.gi[k+1]-1:z.ms[i].path.length-1)}
+function dress(i){if(D.mode==='maze'){const k=D.items[i]++,z=D.mz,hp=$('#hp'+i);$('#m'+i+'g'+z.ms[i].path[z.gi[k]]).classList.add('open');hp.querySelectorAll('.dots i')[k].classList.add('on');hp.querySelector('.cnt').textContent=D.items[i];return walkTo(i,k+1<D.goal?z.gi[k+1]-1:z.ms[i].path.length-1)}
   const k=D.items[i]++,hp=$('#hp'+i);if(D.mode==='build'){const bp=hp.querySelector('.bpig');bp.classList.remove('bang');void bp.offsetWidth;bp.classList.add('bang');hp.querySelector('.hwrap').classList.add('started')}hp.querySelector(`.it${k}`).classList.add('on');hp.querySelectorAll('.dots i')[k].classList.add('on');hp.querySelector('.cnt').textContent=D.items[i]}
 duel.addEventListener('pointerdown',e=>{const b=e.target.closest('.ch button');if(!b)return;e.preventDefault();answer(+b.closest('.pl').dataset.i,b)});
 duel.addEventListener('click',e=>{const b=e.target.closest('.ch button');if(b&&e.detail===0)answer(+b.closest('.pl').dataset.i,b)});
