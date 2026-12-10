@@ -198,7 +198,7 @@ footer{color:var(--mut);font-size:13px;text-align:center;margin-top:26px}
 .hscene .pk{position:absolute;left:50%;bottom:7%;width:min(14cqw,90px);transform:translateX(-50%)}
 .hp{position:absolute;bottom:5%;width:40%;display:flex;flex-direction:column;align-items:center;gap:4px}
 .hp.l{left:3%}.hp.r{right:3%}
-.pigsvg{height:min(62cqh,44cqw);aspect-ratio:140/180}
+.pigsvg{position:relative;height:min(62cqh,44cqw);aspect-ratio:140/180}
 .pigsvg svg{width:100%;height:100%;display:block;overflow:visible}
 .hp .nm{color:#fff;font-weight:700;font-size:clamp(13px,3.6cqmin,18px);white-space:nowrap}
 .dots{display:flex;gap:4px;flex-wrap:wrap;justify-content:center}
@@ -304,6 +304,9 @@ footer{color:var(--mut);font-size:13px;text-align:center;margin-top:26px}
 .mzb .nm{color:#4c1d95;font-weight:700;font-size:clamp(13px,3.6cqmin,18px);white-space:nowrap;background:#ffffffc0;border-radius:99px;padding:0 10px}
 #m0trail .vt{fill:#93c5fd}
 .mscene .dots{max-width:96%}
+.nm .bn{color:#f59e0b;margin-left:4px}.nm .bn:empty{display:none}
+.bstar{position:absolute;left:50%;top:30%;width:44px;height:44px;margin-left:-22px;pointer-events:none;z-index:4;animation:bst .9s ease-out forwards}
+@keyframes bst{from{transform:scale(.4);opacity:0}30%{transform:scale(1.2);opacity:1}to{transform:translateY(-60px) scale(.9);opacity:0}}
 .mscene .dots i{background:#7e22ce26}.mscene .dots i.on{background:#d946ef;box-shadow:none}
 .game[data-g=maze] .go{background:#d946ef;box-shadow:0 4px 0 #a21caf}
 
@@ -561,7 +564,7 @@ function paintNums(){
   $$('.go').forEach(b=>b.disabled=!nums.length);
 }
 const TIMES=[5,7,8,10,15,20],QNS=[0,10,15,20,30];
-function paintQ(){$('#qSeg').innerHTML=QNS.map(n=>`<button role="radio" aria-checked="${n===qCount}" data-n="${n}">${n?n+' 題':'不限'}</button>`).join('');$('#qNote').textContent=qCount?`雙人遊戲做完 ${qCount} 題就結束，進度多的贏；釣魚釣到 ${qCount} 條就結束。`:'雙人遊戲比到有人完成為止；釣魚玩 60 秒。'}
+function paintQ(){$('#qSeg').innerHTML=QNS.map(n=>`<button role="radio" aria-checked="${n===qCount}" data-n="${n}">${n?n+' 題':'不限'}</button>`).join('');$('#qNote').textContent=qCount?`雙人遊戲一定出滿 ${qCount} 題，最後進度多的贏；釣魚釣到 ${qCount} 條就結束。`:'雙人遊戲比到有人完成為止；釣魚玩 60 秒。'}
 $('#qSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;qCount=+b.dataset.n;store.set('qCount',qCount);sfx('tick');paintQ();paintStats()});
 function paintTime(){$('#timeSeg').innerHTML=TIMES.map(t=>`<button role="radio" aria-checked="${t===ansTime}" data-t="${t}">${t} 秒</button>`).join('')}
 $('#timeSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ansTime=+b.dataset.t;store.set('ansTime',ansTime);sfx('tick');paintTime()});
@@ -601,7 +604,7 @@ $('#helpBtn').addEventListener('click',()=>openModal(`<h2>怎麼玩？</h2>
 <h3>小豬萬聖變裝（2 人）</h3><p>一樣左右對戰、同一題一起作答。對答案時，答對的小豬就穿上一件裝扮：${ITEMS.join('、')}。先穿完 8 件的小豬獲勝！</p>
 <h3>小豬蓋房子（2 人）</h3><p>一樣左右對戰。對答案時，答對的小豬就蓋上一樣：${PIECES.join('、')}。先把房子蓋好的小豬獲勝！</p>
 <h3>作答時間</h3><p>雙人遊戲每題的作答時間可以在首頁設定（5～20 秒）。</p>
-<h3>每次遊戲題數</h3><p>選「不限」時，雙人遊戲比到有人完成，釣魚玩 60 秒。選 10～30 題時，雙人遊戲題目做完就結束，進度比較多的獲勝（提早完成一樣直接獲勝）；釣魚則是釣到這麼多條魚就結束，不限時間。</p>
+<h3>每次遊戲題數</h3><p>選「不限」時，雙人遊戲比到有人完成，釣魚玩 60 秒。選 10～30 題時，雙人遊戲一定出滿題數，最後進度比較多的獲勝：拔河看繩子偏向哪邊；變裝、蓋房子完成後，再答對可以多拿星星；迷宮的魔法門數量跟題數一樣。釣魚則是釣到這麼多條魚就結束，不限時間。</p>
 <div class="acts"><button class="btn" data-act="close">知道了！</button></div>`));
 
 /* ---------- fishing ---------- */
@@ -749,9 +752,9 @@ function duelStart(mode){
     $('#scene').innerHTML=`<div class="mscene"><div class="cap">先打開 ${GM} 道魔法門回到城堡的公主獲勝！</div>${[0,1].map(i=>`<div class="mzb ${i?'r':'l'}" id="hp${i}"><div class="mzv">${mazeSVG(ms[i],gi.map(x=>ms[i].path[x]),[],'m'+i,PRC[i])}</div><div class="nm">${NAMES[i]}・<span class="cnt">0</span>/${GM}</div><div class="dots">${gi.map(()=>'<i></i>').join('')}</div></div>`).join('')}</div>`;
     later(()=>[0,1].forEach(i=>walkTo(i,gi[0]-1)),700);
   }else if(mode==='build'){
-    $('#scene').innerHTML=`<div class="bscene"><div class="cloud"></div><div class="cloud"></div><div class="cap">先把房子蓋好的小豬獲勝！</div><div class="lawn"></div>${[0,1].map(i=>`<div class="hb ${i?'r':'l'}" id="hp${i}"><div class="hwrap">${houseSVG()}<div class="bpig">${pigSVG({skin:SKIN[i],hw:'helmet',hammer:1})}</div></div><div class="nm">${NAMES[i]}・<span class="cnt">0</span>/8</div><div class="dots">${PIECES.map(()=>'<i></i>').join('')}</div></div>`).join('')}</div>`;
+    $('#scene').innerHTML=`<div class="bscene"><div class="cloud"></div><div class="cloud"></div><div class="cap">先把房子蓋好的小豬獲勝！</div><div class="lawn"></div>${[0,1].map(i=>`<div class="hb ${i?'r':'l'}" id="hp${i}"><div class="hwrap">${houseSVG()}<div class="bpig">${pigSVG({skin:SKIN[i],hw:'helmet',hammer:1})}</div></div><div class="nm">${NAMES[i]}・<span class="cnt">0</span>/8<span class="bn"></span></div><div class="dots">${PIECES.map(()=>'<i></i>').join('')}</div></div>`).join('')}</div>`;
   }else{
-    $('#scene').innerHTML=`<div class="hscene"><div class="cap">先穿好 8 件裝扮的小豬獲勝！</div><div class="ground"></div><div class="pk">${pumpkin}</div>${[0,1].map(i=>`<div class="hp ${i?'r':'l'}" id="hp${i}"><div class="pigsvg">${pigSVG({hal:1,skin:SKIN[i]})}</div><div class="nm">${NAMES[i]}・<span class="cnt">0</span>/8</div><div class="dots">${ITEMS.map(()=>'<i></i>').join('')}</div></div>`).join('')}</div>`;
+    $('#scene').innerHTML=`<div class="hscene"><div class="cap">先穿好 8 件裝扮的小豬獲勝！</div><div class="ground"></div><div class="pk">${pumpkin}</div>${[0,1].map(i=>`<div class="hp ${i?'r':'l'}" id="hp${i}"><div class="pigsvg">${pigSVG({hal:1,skin:SKIN[i]})}</div><div class="nm">${NAMES[i]}・<span class="cnt">0</span>/8<span class="bn"></span></div><div class="dots">${ITEMS.map(()=>'<i></i>').join('')}</div></div>`).join('')}</div>`;
   }
   let n=3;const cd=()=>{[0,1].forEach(i=>showRes(i,n>0?String(n):'開始！',n>0?`每題 ${D.T} 秒${D.Q?`・共 ${D.Q} 題`:''}，時間到一起對答案`:''));sfx(n>0?'tick':'go');
     if(n>0){n--;later(cd,800)}else later(()=>{[0,1].forEach(i=>pl(i).querySelector('.res').hidden=true);D.run=true;duel.classList.add('running');nextRound()},500)};
@@ -759,7 +762,7 @@ function duelStart(mode){
 }
 function setRnd(i){pl(i).querySelector('.who small').textContent=D.Q&&D.round?`第 ${D.round}/${D.Q} 題`:(i?'右邊':'左邊')}
 function showRes(i,big,small,win){const r=pl(i).querySelector('.res');r.hidden=false;r.className='res'+(win?' win':'');r.innerHTML=`<b>${big}</b>${small?`<span>${small}</span>`:''}`}
-function askInfo(i){if(D.mode==='tug'){const lead=i===0?D.pos:-D.pos;return lead>0?`領先 ${lead} 格，再 ${WIN-lead} 格就贏了！`:lead<0?`落後 ${-lead} 格，加油拉回來！`:'答對又最快，就能拉一格！'}return D.mode==='hal'?`答對就穿上：${ITEMS[D.items[i]]}`:D.mode==='maze'?`答對就能打開第 ${D.items[i]+1} 道魔法門`:`答對就蓋：${PIECES[D.items[i]]}`}
+function askInfo(i){if(D.mode==='tug'){const lead=i===0?D.pos:-D.pos;if(D.Q)return lead>0?`領先 ${lead} 格，撐到最後就贏了！`:lead<0?`落後 ${-lead} 格，加油拉回來！`:'答對又最快，就能拉一格！';return lead>0?`領先 ${lead} 格，再 ${WIN-lead} 格就贏了！`:lead<0?`落後 ${-lead} 格，加油拉回來！`:'答對又最快，就能拉一格！'}if(D.mode!=='maze'&&D.items[i]>=8)return D.mode==='hal'?'全部穿好了！答對可以多拿星星':'房子蓋好了！答對可以多拿星星';return D.mode==='hal'?`答對就穿上：${ITEMS[D.items[i]]}`:D.mode==='maze'?`答對就能打開第 ${D.items[i]+1} 道魔法門`:`答對就蓋：${PIECES[D.items[i]]}`}
 function nextRound(){
   if(!D.run)return;[D.a,D.b]=D.next();D.ans=D.a*D.b;D.phase='ask';D.round++;const opts=options(D.a,D.b);
   [0,1].forEach(i=>{const p=D.p[i],h=pl(i);p.pick=null;p.t=0;h.classList.remove('done');
@@ -791,25 +794,27 @@ function check(){
     else if(p.pick===null)m=`時間到！答案是 ${n}`;
     else if(!c[i])m=`答錯了，答案是 ${n}`;
     else if(D.mode==='tug')m=win[i]?(c[1-i]?'都答對！你比較快，拉一格！':'答對了！拉過來一格！'):'答對了！可是對手快一點點';
+    else if(D.mode!=='maze'&&D.items[i]>=8)m='答對了！多拿一顆星！';
     else m=D.mode==='hal'?`答對了！穿上${ITEMS[D.items[i]]}！`:D.mode==='maze'?(D.items[i]+1>=D.goal?'答對了！衝向城堡！':'答對了！魔法門打開了！'):`答對了！蓋好${PIECES[D.items[i]]}！`;
     h.querySelector('.info').textContent=m});
   sfx(c[0]||c[1]?({hal:'magic',build:'bang',maze:'magic'}[D.mode]||'ok'):'bad');
   later(()=>{
     const last=D.Q&&D.round>=D.Q;
-    if(D.mode==='tug'){if(win[0]||win[1]){D.pos+=win[0]?1:-1;tugMeasure()}if(Math.abs(D.pos)>=WIN)return duelEnd(D.pos>0?0:1);if(last)return later(()=>duelEnd(D.pos>0?0:D.pos<0?1:-1,true),500)}
-    else{let dur=0;[0,1].forEach(i=>{if(win[i])dur=Math.max(dur,dress(i)||0)});const f=D.items.map(k=>k>=D.goal);let r=null,by=false;if(f[0]||f[1])r=f[0]&&f[1]?-1:f[0]?0:1;else if(last){by=true;const [a,b]=D.items;r=a>b?0:b>a?1:-1}
+    if(D.mode==='tug'){if(win[0]||win[1]){D.pos+=win[0]?1:-1;tugMeasure()}if(!D.Q&&Math.abs(D.pos)>=WIN)return duelEnd(D.pos>0?0:1);if(last)return later(()=>duelEnd(D.pos>0?0:D.pos<0?1:-1,true),500)}
+    else{let dur=0;[0,1].forEach(i=>{if(win[i])dur=Math.max(dur,dress(i)||0)});const f=D.items.map(k=>k>=D.goal&&(!D.Q||D.mode==='maze'));let r=null,by=false;if(f[0]||f[1])r=f[0]&&f[1]?-1:f[0]?0:1;else if(last){by=true;const [a,b]=D.items;r=a>b?0:b>a?1:-1}
       if(r!==null)return later(()=>duelEnd(r,by),dur?dur+250:by?500:0)}
     later(nextRound,CHECK-400)},400);
 }
 function walkTo(i,t){const z=D.mz,dur=Math.abs(t-z.at[i])*140;z.tg[i]=t;if(z.go[i])return dur;z.go[i]=1;const st=()=>{const a=z.at[i],g=z.tg[i];if(a===g){z.go[i]=0;return}const n=a<g?a+1:a-1;z.at[i]=n;mzPlace(i,z.ms[i].path[n],z.ms[i].path[a]);later(st,140)};st();return dur}
 function mzPlace(i,c,prev){const m=D.mz.ms[i],pre='m'+i,pr=$('#'+pre+'pr');if(!pr)return;pr.style.transform=`translate(${c%m.C*10}px,${(c/m.C|0)*10}px)`;const dx=c%m.C-prev%m.C;if(dx)pr.querySelector('.fg').classList.toggle('fl',dx<0);$('#'+pre+'trail').insertAdjacentHTML('beforeend',`<circle class="vt" cx="${c%m.C*10+5}" cy="${(c/m.C|0)*10+5}" r="1.3"/>`)}
 function dress(i){if(D.mode==='maze'){const k=D.items[i]++,z=D.mz,hp=$('#hp'+i);$('#m'+i+'g'+z.ms[i].path[z.gi[k]]).classList.add('open');hp.querySelectorAll('.dots i')[k].classList.add('on');hp.querySelector('.cnt').textContent=D.items[i];return walkTo(i,k+1<D.goal?z.gi[k+1]-1:z.ms[i].path.length-1)}
-  const k=D.items[i]++,hp=$('#hp'+i);if(D.mode==='build'){const bp=hp.querySelector('.bpig');bp.classList.remove('bang');void bp.offsetWidth;bp.classList.add('bang');hp.querySelector('.hwrap').classList.add('started')}hp.querySelector(`.it${k}`).classList.add('on');hp.querySelectorAll('.dots i')[k].classList.add('on');hp.querySelector('.cnt').textContent=D.items[i]}
+  const k=D.items[i]++,hp=$('#hp'+i);if(k>=8){hp.querySelector('.bn').textContent=`★${k-7}`;const w=hp.querySelector('.hwrap,.pigsvg');w.insertAdjacentHTML('beforeend',`<i class="bstar"><svg viewBox="0 0 20 20" width="100%" height="100%"><path d="${star(10,10,9)}" fill="#facc15" stroke="#ca8a04" stroke-width="1"/></svg></i>`);setTimeout(()=>w.querySelector('.bstar')?.remove(),950);return}
+  if(D.mode==='build'){const bp=hp.querySelector('.bpig');bp.classList.remove('bang');void bp.offsetWidth;bp.classList.add('bang');hp.querySelector('.hwrap').classList.add('started')}hp.querySelector(`.it${k}`).classList.add('on');hp.querySelectorAll('.dots i')[k].classList.add('on');hp.querySelector('.cnt').textContent=D.items[i]}
 duel.addEventListener('pointerdown',e=>{const b=e.target.closest('.ch button');if(!b)return;e.preventDefault();answer(+b.closest('.pl').dataset.i,b)});
 duel.addEventListener('click',e=>{const b=e.target.closest('.ch button');if(b&&e.detail===0)answer(+b.closest('.pl').dataset.i,b)});
 function tugMeasure(){const f=$('#field');if(!f)return;const t=$('#tp0');D.step=(f.clientWidth/2-(t.offsetLeft+t.offsetWidth/2))/WIN;
-  const sh=-D.pos*D.step,l=Math.max(0,sh),r=Math.min(0,sh);$('#tp0').style.translate=l+'px 0';$('#tp1').style.translate=r+'px 0';
-  const rp=$('#ropeg .rope');rp.style.left=`calc(12% + ${l}px)`;rp.style.right=`calc(12% - ${r}px)`;$('#ropeg .bow').style.translate=sh+'px 0';$('#mk').style.left=(50-D.pos/WIN*50)+'%'}
+  const dp=D.Q&&D.phase!=='end'?clamp(D.pos,1-WIN,WIN-1):clamp(D.pos,-WIN,WIN),sh=-dp*D.step,l=Math.max(0,sh),r=Math.min(0,sh);$('#tp0').style.translate=l+'px 0';$('#tp1').style.translate=r+'px 0';
+  const rp=$('#ropeg .rope');rp.style.left=`calc(12% + ${l}px)`;rp.style.right=`calc(12% - ${r}px)`;$('#ropeg .bow').style.translate=sh+'px 0';$('#mk').style.left=(50-dp/WIN*50)+'%'}
 ro.observe($('#stage'));
 function confetti(box,n,cols){for(let k=0;k<n;k++){const c=document.createElement('i');c.className='cf';c.style.cssText=`left:${Math.random()*100}%;background:${cols[k%cols.length]};--dx:${((Math.random()-.5)*180).toFixed(0)}px;--r:${((Math.random()*4-2)*360).toFixed(0)}deg;--d:${(1.8+Math.random()*1.4).toFixed(2)}s;--dl:${(Math.random()*.7).toFixed(2)}s`;box.appendChild(c);setTimeout(()=>c.remove(),4200)}}
 const CONF=['#ef4b5a','#ffc53d','#13a89e','#4a9be8','#ec6f98','#7c3aed'],TEAM=['#3b82d6','#e2558a'];
@@ -841,27 +846,27 @@ function duelEnd(w,by){
     later(()=>{sc.insertAdjacentHTML('beforeend',`<div class="banner" style="--bc:${w<0?'#d946ef':TEAM[w]}">${w<0?(by?'平手！走得一樣遠':'平手！一起回到城堡'):NAMES[w]+(by?'走得比較遠！':'回到城堡了！')}</div>`);confetti(sc,60,CONF)},500);
   }else if(D.mode==='build'){
     store.set('buildPlays',store.get('buildPlays',0)+1);const bs=$('#scene .bscene');let h='';
-    [0,1].forEach(i=>{const hp=$('#hp'+i);if(w<0||i===w){if(!by)hp.classList.add('done');else hp.querySelector('.bpig').classList.add('hop');
+    [0,1].forEach(i=>{const hp=$('#hp'+i);if(w<0||i===w){if(!by||D.items[i]>=8)hp.classList.add('done');else hp.querySelector('.bpig').classList.add('hop');
         for(let k=0;k<6;k++)h+=`<svg class="spark" viewBox="0 0 20 20" style="left:${(i?55:3)+Math.random()*38}%;top:${30+Math.random()*45}%;animation-delay:${(Math.random()*.8).toFixed(2)}s"><path d="${star(10,10,9)}" fill="#facc15"/></svg>`}
       else hp.classList.add('sad')});
     bs.insertAdjacentHTML('beforeend',h);sfx('magic');
-    later(()=>{sc.insertAdjacentHTML('beforeend',`<div class="banner" style="--bc:${w<0?'#f07b1d':TEAM[w]}">${w<0?(by?'平手！蓋得一樣多':'平手！兩間都蓋好了'):NAMES[w]+(by?'蓋得比較多！':'的房子蓋好了！')}</div>`);confetti(sc,60,CONF)},500);
+    later(()=>{sc.insertAdjacentHTML('beforeend',`<div class="banner" style="--bc:${w<0?'#f07b1d':TEAM[w]}">${w<0?(by?'平手！答對一樣多':'平手！兩間都蓋好了'):NAMES[w]+(by?(D.items[w]>=8?'的房子蓋好了，答對最多！':'蓋得比較多！'):'的房子蓋好了！')}</div>`);confetti(sc,60,CONF)},500);
   }else{
     store.set('halPlays',store.get('halPlays',0)+1);const hs=$('#scene .hscene');let h='';
-    [0,1].forEach(i=>{const hp=$('#hp'+i);if(w<0||i===w){hp.querySelector('.pigsvg').classList.add(by?'hop':'done');h+=`<div class="spot ${i?'r':'l'}"></div>`;
+    [0,1].forEach(i=>{const hp=$('#hp'+i);if(w<0||i===w){hp.querySelector('.pigsvg').classList.add(by&&D.items[i]<8?'hop':'done');h+=`<div class="spot ${i?'r':'l'}"></div>`;
         for(let k=0;k<6;k++)h+=`<svg class="spark" viewBox="0 0 20 20" style="left:${(i?55:3)+Math.random()*36}%;top:${28+Math.random()*48}%;animation-delay:${(Math.random()*.8).toFixed(2)}s"><path d="${star(10,10,9)}" fill="#fde047"/></svg>`}
       else hp.classList.add('sad')});
     for(let k=0;k<3;k++)h+=`<svg class="bat" viewBox="0 0 60 24" style="top:${12+k*9}%;--d:${(2.6+k*.5).toFixed(1)}s;--dl:${(k*.4).toFixed(1)}s"><path d="M30 12q-6-10-14-6-6-6-16 2 8 0 10 6 4-4 8 2 4-6 12-4zM30 12q6-10 14-6 6-6 16 2-8 0-10 6-4-4-8 2-4-6-12-4z" fill="#170f2e"/></svg>`;
     hs.insertAdjacentHTML('beforeend',h);sfx('magic');
-    later(()=>{sc.insertAdjacentHTML('beforeend',`<div class="banner" style="--bc:${w<0?'#7c3aed':TEAM[w]}">${w<0?(by?'平手！穿得一樣多':'平手！一起變裝完成'):NAMES[w]+(by?'穿得比較多！':'變裝完成！')}</div>`);confetti(sc,60,['#f97316','#7c3aed','#facc15','#22c55e','#ec4899'])},500);
+    later(()=>{sc.insertAdjacentHTML('beforeend',`<div class="banner" style="--bc:${w<0?'#7c3aed':TEAM[w]}">${w<0?(by?'平手！答對一樣多':'平手！一起變裝完成'):NAMES[w]+(by?(D.items[w]>=8?'變裝完成，答對最多！':'穿得比較多！'):'變裝完成！')}</div>`);confetti(sc,60,['#f97316','#7c3aed','#facc15','#22c55e','#ec4899'])},500);
   }
   later(()=>{sfx('win');
     [0,1].forEach(i=>{const p=D.p[i];
       if(w<0&&(by||D.mode==='tug'))showRes(i,'平手！',`${D.Q} 題做完了，兩邊一樣厲害！<br>`+msg(p),true);
       else if(w<0)showRes(i,'平手！',({build:'兩間房子同時蓋好了！',maze:'兩位公主同時回到城堡！'}[D.mode]||'兩隻小豬同時變裝完成！')+'<br>'+msg(p),true);
-      else if(i===w&&by&&D.mode!=='tug')showRes(i,'你贏了！',`${D.Q} 題做完了，`+({hal:`你穿了 ${D.items[i]} 件，比較多！`,build:`你蓋了 ${D.items[i]} 樣，比較多！`,maze:`你打開 ${D.items[i]} 道門，走得最遠！`}[D.mode])+'<br>'+msg(p),true);
+      else if(i===w&&by&&D.mode!=='tug')showRes(i,'你贏了！',`${D.Q} 題做完了，`+({hal:D.items[i]>8?`你穿好全部裝扮，還多拿 ${D.items[i]-8} 顆星！`:`你穿了 ${D.items[i]} 件，比較多！`,build:D.items[i]>8?`你蓋好房子，還多拿 ${D.items[i]-8} 顆星！`:`你蓋了 ${D.items[i]} 樣，比較多！`,maze:`你打開 ${D.items[i]} 道門，走得最遠！`}[D.mode])+'<br>'+msg(p),true);
       else if(i===w)showRes(i,'你贏了！',({tug:`${NAMES[1-i]}掉進澡盆囉！`,hal:'你的小豬最先變裝完成！',build:'你的房子最先蓋好！',maze:'你最先回到城堡！'}[D.mode])+'<br>'+msg(p),true);
-      else showRes(i,'差一點點！',({tug:'洗了個泡泡澡，下次再拉回來！',hal:`已經穿了 ${D.items[i]} 件，下次加油！`,build:`已經蓋了 ${D.items[i]} 樣，下次加油！`,maze:`已經打開 ${D.items[i]} 道門，下次加油！`}[D.mode])+'<br>'+msg(p))});
+      else showRes(i,'差一點點！',({tug:'洗了個泡泡澡，下次再拉回來！',hal:`已經穿了 ${Math.min(8,D.items[i])} 件${D.items[i]>8?`、多拿 ${D.items[i]-8} 顆星`:''}，下次加油！`,build:`已經蓋了 ${Math.min(8,D.items[i])} 樣${D.items[i]>8?`、多拿 ${D.items[i]-8} 顆星`:''}，下次加油！`,maze:`已經打開 ${D.items[i]} 道門，下次加油！`}[D.mode])+'<br>'+msg(p))});
     duel.classList.add('ended');$('#endBtns').hidden=false},D.mode==='tug'?2400:1100);
 }
 $('#againBtn').addEventListener('click',()=>duelStart(D.mode));
