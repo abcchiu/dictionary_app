@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>九九嘉年華</title>
-<meta name="claude:search" content="九九乘法互動遊戲網頁，給小朋友在手機和平板上玩。有三個遊戲：一個人玩的小熊釣魚（只釣算式算對的魚），以及粉藍豬在左、粉紅豬在右的雙人對戰：小豬拔河、小豬萬聖變裝（答對一題穿一件裝扮）和小豬蓋房子（答對一題蓋一樣）。可練 1 到 10 的乘法。雙人遊戲同一題一起作答，時間到就對答案，作答時間可在首頁設定。畫面是明亮的嘉年華插畫風。">
+<meta name="claude:search" content="九九乘法互動遊戲網頁，給小朋友在手機和平板上玩。有三個遊戲：一個人玩的小熊釣魚（只釣算式算對的魚），以及粉藍豬在左、粉紅豬在右的雙人對戰：小豬拔河、小豬萬聖變裝（答對一題穿一件裝扮）和小豬蓋房子（答對一題蓋一樣）。另有一個人玩的公主走迷宮：帶公主穿過樹籬迷宮回城堡，走到魔法門要答對乘法題才能通過。可練 1 到 10 的乘法。雙人遊戲同一題一起作答，時間到就對答案，作答時間可在首頁設定。畫面是明亮的嘉年華插畫風。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Huninn&display=swap" rel="stylesheet">
@@ -272,6 +272,56 @@ footer{color:var(--mut);font-size:13px;text-align:center;margin-top:26px}
 .bat{position:absolute;left:0;width:11%;animation:batf var(--d) linear var(--dl) both;pointer-events:none}
 @keyframes batf{from{transform:translate(-30cqw,0)}25%{transform:translate(15cqw,-4cqh)}50%{transform:translate(50cqw,3cqh)}75%{transform:translate(85cqw,-3cqh)}to{transform:translate(130cqw,0)}}
 
+/* ---------- princess maze ---------- */
+#mazeGame{background:#f7ecff}
+.mhud{display:flex;align-items:center;gap:10px;padding:8px max(3vw,10px);background:#fff;color:#1d2a3a;border-bottom:3px solid #e9c6ff;flex:none;flex-wrap:wrap}
+.mhud .ib{border-color:#ecdcf7;background:#fff}
+.mhud .ttl{font-weight:700;color:#9333ea;margin-right:auto}
+.chip{background:#f5e8ff;color:#6b21a8;border-radius:99px;padding:4px 12px;font:700 17px Fredoka,Huninn;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+.chip svg{width:18px;height:18px}
+@media(max-width:440px){.mhud .ttl{display:none}.mhud .chip{font-size:15px;padding:4px 10px}.mhud{justify-content:space-between}}
+.mbody{flex:1;min-height:0;display:flex;flex-direction:column}
+.mz{flex:1;min-height:0;position:relative;padding:10px;touch-action:none;display:flex;align-items:center;justify-content:center}
+.mz>svg{width:100%;height:100%;display:block;overflow:visible}
+.mctl{flex:none;display:grid;place-items:center;padding:10px 12px calc(12px + env(safe-area-inset-bottom));min-height:200px;background:#fff8;border-top:2px solid #ecdcf7}
+.pad{display:grid;grid-template-columns:repeat(3,68px);grid-template-rows:repeat(3,58px);gap:6px}
+.pad button{border:0;border-radius:18px;background:#c084fc;color:#fff;box-shadow:0 5px 0 #7e22ce;display:grid;place-items:center}
+.pad button:active{transform:translateY(3px);box-shadow:0 2px 0 #7e22ce}
+.pad button svg{width:30px;height:30px}
+.pad [data-d="0"]{grid-area:1/2}.pad [data-d="3"]{grid-area:2/1}.pad [data-d="1"]{grid-area:2/3}.pad [data-d="2"]{grid-area:3/2}
+.pad .hub{grid-area:2/2;border-radius:50%;background:#f5e8ff;display:grid;place-items:center;margin:6px}
+.pad .hub svg{width:34px;height:34px}
+.mq{width:min(560px,100%);display:flex;flex-direction:column;gap:10px;--tm:#c084fc;--td:#7e22ce}
+.mq .lead{text-align:center;font-weight:700;color:#7e22ce}
+.mq .q{border-color:#c084fc;box-shadow:0 5px 0 #7e22ce;font-size:clamp(28px,6vh,48px)}
+.mq .ch{grid-template-columns:repeat(4,minmax(0,1fr))}
+.mq .ch button{min-height:60px;font-size:clamp(24px,4vh,36px);box-shadow:0 5px 0 #d8b4fe;border-color:#e9d5ff}
+.mq .info{color:#7e22ce}
+.wall{fill:none;stroke:#3f9b45;stroke-width:2.8;stroke-linecap:round}
+.wall2{fill:none;stroke:#7bd36c;stroke-width:1;stroke-linecap:round}
+#pr{transition:transform .11s linear}
+#pr .fg{transform-box:fill-box;transform-origin:center;transition:transform .15s}#pr .fl{transform:scaleX(-1)}
+.gate{transform-box:fill-box;transform-origin:center;transition:transform .5s,opacity .5s}
+.gate.open{transform:scale(1.8);opacity:0}
+.gate .gl{animation:tw .9s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+.star{transform-box:fill-box;transform-origin:center;animation:tw 1.1s ease-in-out infinite alternate}
+.star.got{animation:gotS .5s forwards}
+@keyframes gotS{to{transform:translateY(-8px) scale(1.8);opacity:0}}
+.vt{fill:#f9a8d4;opacity:.55}
+.castle .flag{transform-box:fill-box;transform-origin:0 100%}
+.castle.party .flag{animation:flag .35s ease-in-out infinite alternate}
+@keyframes flag{to{transform:skewY(-14deg) scaleX(.85)}}
+#pr.hop .hp2{animation:prhop .38s ease-in-out infinite alternate}
+@keyframes prhop{to{transform:translateY(-3px)}}
+.fw{position:absolute;width:0;height:0;pointer-events:none;z-index:6}
+.fw i{position:absolute;left:-4px;top:-4px;width:8px;height:8px;border-radius:50%;background:var(--c);transform:rotate(var(--a)) translateX(0);animation:fw 1s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes fw{70%{opacity:1}to{transform:rotate(var(--a)) translateX(var(--r));opacity:0}}
+.mz .banner{top:12px}
+.a-maze{background:#f3e3ff}
+.a-maze svg{inset:6%;width:88%;height:88%}
+.game[data-g=maze] .go{background:#d946ef;box-shadow:0 4px 0 #a21caf}
+@media(min-aspect-ratio:5/4){.mbody{flex-direction:row}.mctl{width:min(42%,440px);border-top:0;border-left:2px solid #ecdcf7}.mq .ch{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
 /* modal */
 .modal{position:fixed;inset:0;z-index:50;background:#0b1424a6;display:grid;place-items:center;padding:16px}
 .mbox{background:var(--card);color:var(--ink);border-radius:26px;max-width:520px;width:100%;max-height:calc(100dvh - 32px);overflow:auto;padding:24px;box-shadow:0 10px 0 #0003}
@@ -299,7 +349,7 @@ footer{color:var(--mut);font-size:13px;text-align:center;margin-top:26px}
       <button class="ib" id="musBtn" aria-label="音樂開關" title="背景音樂"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/><path class="x" d="M3 3l18 18"/></svg></button>
     </div>
   </header>
-  <p class="sub">一邊玩一邊練九九乘法（還有 10 的乘法）！一個人釣魚，兩個人拔河、比賽萬聖變裝、蓋房子。</p>
+  <p class="sub">一邊玩一邊練九九乘法（還有 10 的乘法）！一個人釣魚、走迷宮，兩個人拔河、比賽萬聖變裝、蓋房子。</p>
 
   <section class="panel">
     <div class="row"><h2>練哪幾個數字的乘法？</h2><button class="lnk" id="allBtn">全部取消</button></div>
@@ -316,6 +366,13 @@ footer{color:var(--mut);font-size:13px;text-align:center;margin-top:26px}
         <p>一個人玩：移動魚鉤，只釣算式算對的魚</p>
         <p class="stat" id="fishStat">60 秒內，看你能釣幾條</p>
         <div class="meta"><span class="tag" id="fishTag">還沒有紀錄</span><button class="go" data-go="fish">開始釣魚 →</button></div>
+      </article>
+      <article class="game" data-g="maze">
+        <div class="art a-maze" id="artMaze"></div>
+        <h3>公主走迷宮</h3>
+        <p>一個人玩：走到魔法門就要答題，帶公主回城堡</p>
+        <p class="stat" id="mazeStat">每次都是新的迷宮</p>
+        <div class="meta"><span class="tag" id="mazeTag">還沒有紀錄</span><button class="go" data-go="maze">開始走迷宮 →</button></div>
       </article>
       <article class="game" data-g="tug">
         <div class="art a-tug" id="artTug"></div>
@@ -385,6 +442,34 @@ footer{color:var(--mut);font-size:13px;text-align:center;margin-top:26px}
       <div class="ch"></div>
       <div class="info"></div>
       <div class="res" hidden></div>
+    </div>
+  </div>
+</section>
+
+<section id="mazeGame" class="screen" hidden>
+  <div class="mhud">
+    <button class="ib" data-exit aria-label="離開遊戲"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <span class="ttl">公主走迷宮</span>
+    <span class="chip" title="時間"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 3h6"/></svg><span id="mTime">0:00</span></span>
+    <span class="chip" title="魔法門"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 21V11a7 7 0 0 1 14 0v10z"/></svg><span id="mGate">0/0</span></span>
+    <span class="chip" title="星星"><svg viewBox="0 0 24 24" fill="#eab308"><path d="M12 2l3 6.5 7 .9-5.1 4.8 1.3 7-6.2-3.4-6.2 3.4 1.3-7L2 9.4l7-.9z"/></svg><span id="mStar">0</span></span>
+  </div>
+  <div class="mbody">
+    <div class="mz" id="mz"></div>
+    <div class="mctl">
+      <div class="pad" id="pad">
+        <button data-d="0" aria-label="上"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15l7-7 7 7"/></svg></button>
+        <button data-d="3" aria-label="左"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <div class="hub"><svg viewBox="0 0 24 24"><path d="M5 17 3 7l5 4 4-7 4 7 5-4-2 10z" fill="#facc15" stroke="#ca8a04" stroke-width="1.2" stroke-linejoin="round"/></svg></div>
+        <button data-d="1" aria-label="右"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+        <button data-d="2" aria-label="下"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg></button>
+      </div>
+      <div class="mq" id="mq" hidden>
+        <div class="lead">魔法門擋住了路！答對就能打開</div>
+        <div class="q">?</div>
+        <div class="ch" id="mch"></div>
+        <div class="info" id="minfo"></div>
+      </div>
     </div>
   </div>
 </section>
@@ -521,17 +606,19 @@ $('#timeSeg').addEventListener('click',e=>{const b=e.target.closest('button');if
 $('#nums').addEventListener('click',e=>{const b=e.target.closest('.nb');if(!b)return;const n=+b.dataset.n;nums=nums.includes(n)?nums.filter(x=>x!==n):[...nums,n].sort();store.set('nums',nums);sfx('tick');paintNums()});
 $('#allBtn').addEventListener('click',()=>{nums=nums.length?[]:[1,2,3,4,5,6,7,8,9,10];store.set('nums',nums);paintNums()});
 function paintStats(){
-  const best=store.get('fishBest',0),fp=store.get('fishPlays',0),tp=store.get('tugPlays',0),hp=store.get('halPlays',0),bp=store.get('buildPlays',0);
+  const best=store.get('fishBest',0),fp=store.get('fishPlays',0),tp=store.get('tugPlays',0),hp=store.get('halPlays',0),bp=store.get('buildPlays',0),mb=store.get('mazeBest',0),mp=store.get('mazePlays',0);
   $('#fishTag').textContent=best?`最佳紀錄 ${best} 條`:'還沒有紀錄';
   $('#fishStat').innerHTML=fp?`已經出海 <b>${fp}</b> 次`:'60 秒內，看你能釣幾條';
   $('#tugStat').innerHTML=tp?`小豬已洗過 <b>${tp}</b> 次澡`:'還沒有小豬洗過澡';
+  $('#mazeTag').textContent=mb?`最快 ${fmtT(mb)}`:'還沒有紀錄';
+  $('#mazeStat').innerHTML=mp?`已經走出 <b>${mp}</b> 次迷宮`:'每次都是新的迷宮';
   $('#buildStat').innerHTML=bp?`已經蓋好 <b>${bp}</b> 間房子`:'還沒有蓋好的房子';
   $('#halStat').innerHTML=hp?`已經舉辦 <b>${hp}</b> 場變裝秀`:'還沒有小豬變裝過';
 }
-$$('.go').forEach(b=>b.addEventListener('click',()=>{if(!nums.length)return;actx();startMusic();const g=b.dataset.go;g==='fish'?fishStart():duelStart(g)}));
+$$('.go').forEach(b=>b.addEventListener('click',()=>{if(!nums.length)return;actx();startMusic();const g=b.dataset.go;g==='fish'?fishStart():g==='maze'?mazeStart():duelStart(g)}));
 
-function show(id){$('#home').hidden=id!=='home';$('.flags').hidden=id!=='home';['fishGame','duel'].forEach(s=>$('#'+s).hidden=s!==id);document.body.classList.toggle('playing',id!=='home');if(id==='home'){paintStats();window.scrollTo(0,0)}}
-function goHome(){F.run=false;D.run=false;D.timers.forEach(clearTimeout);D.timers=[];closeModal();show('home')}
+function show(id){$('#home').hidden=id!=='home';$('.flags').hidden=id!=='home';['fishGame','duel','mazeGame'].forEach(s=>$('#'+s).hidden=s!==id);document.body.classList.toggle('playing',id!=='home');if(id==='home'){paintStats();window.scrollTo(0,0)}}
+function goHome(){F.run=false;M.run=false;clearInterval(M.iv);D.run=false;D.timers.forEach(clearTimeout);D.timers=[];closeModal();show('home')}
 $$('[data-exit]').forEach(b=>b.addEventListener('click',goHome));
 
 /* ---------- questions ---------- */
@@ -543,11 +630,12 @@ function wrongOf(a,b){const c=near(a,b);return c[Math.random()*c.length|0]}
 /* ---------- modal ---------- */
 function openModal(html){$('#mbox').innerHTML=html;$('#modal').hidden=false;const b=$('#mbox button');b&&b.focus()}
 function closeModal(){$('#modal').hidden=true}
-$('#modal').addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(e.target.id==='modal'&&!document.body.classList.contains('playing'))closeModal();if(!a)return;const act=a.dataset.act;if(act==='close')closeModal();if(act==='home')goHome();if(act==='fish'){closeModal();fishStart()}});
+$('#modal').addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(e.target.id==='modal'&&!document.body.classList.contains('playing'))closeModal();if(!a)return;const act=a.dataset.act;if(act==='close')closeModal();if(act==='home')goHome();if(act==='fish'){closeModal();fishStart()}if(act==='maze'){closeModal();mazeStart()}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#modal').hidden&&!document.body.classList.contains('playing'))closeModal()});
 $('#helpBtn').addEventListener('click',()=>openModal(`<h2>怎麼玩？</h2>
 <p>先在上面選好要練習哪幾個數字的乘法，再挑一個遊戲。</p>
 <h3>小熊釣魚（1 人）</h3><p>每條魚身上都有一道乘法算式，有的算對、有的算錯。點一下或拖曳海面，魚鉤就會游過去停在那裡，魚碰到停好的魚鉤就會上鉤。只釣算對的魚，算錯的魚游過來時要趕快把魚鉤移開！釣到對的 +1 條，釣到錯的扣 1 條，還會告訴你正確答案。限時 60 秒。</p>
+<h3>公主走迷宮（1 人）</h3><p>用方向鍵（或在迷宮上滑動）帶公主走回城堡。路上有魔法門，走到門前會出一題，答對門就打開；答錯加 5 秒，再換一題。死路裡藏著星星，可以順便收集。每次都是新的迷宮，看看最快幾秒走完！</p>
 <h3>小豬拔河（2 人）</h3><p>左邊是粉藍豬，右邊是粉紅豬，兩人看同一題、各自選一個答案。時間到（或兩人都選好）就一起對答案：答對的小豬把繩子拉過來一格，兩隻都答對就看誰比較快。先把對方拉進澡盆就贏了！</p>
 <h3>小豬萬聖變裝（2 人）</h3><p>一樣左右對戰、同一題一起作答。對答案時，答對的小豬就穿上一件裝扮：${ITEMS.join('、')}。先穿完 8 件的小豬獲勝！</p>
 <h3>小豬蓋房子（2 人）</h3><p>一樣左右對戰。對答案時，答對的小豬就蓋上一樣：${PIECES.join('、')}。先把房子蓋好的小豬獲勝！</p>
@@ -619,6 +707,118 @@ function fishEnd(){
   ${miss.length?`<h3>再看一次這些算式</h3><ul>${miss.map(m=>`<li class="num-font">${m}</li>`).join('')}</ul>`:F.ok?'<p style="text-align:center">一條錯的都沒釣到，眼力超好！</p>':''}
   <div class="acts"><button class="btn" data-act="fish">再釣一次</button><button class="btn ghost" data-act="home">回首頁</button></div>`);
 }
+
+/* ---------- princess maze ---------- */
+function princessSVG(){return `<svg viewBox="0 0 100 120" aria-hidden="true">
+  <path d="M22 44q-4 26 4 34h48q8-8 4-34z" fill="#f6c453" stroke="#d79b22" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M32 70q18-10 36 0l15 40q-33 12-66 0z" fill="#f9a8d4" stroke="#db2777" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M19 108q6 6 12 0 6 6 12 0 6 6 12 0 6 6 12 0 6 6 12 0 6 6 2 2" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M50 82c-5-3-6-6-3.5-7.5 1.6-.9 3 .3 3.5 1.5.5-1.2 1.9-2.4 3.5-1.5 2.5 1.5 1.5 4.5-3.5 7.5z" fill="#fff"/>
+  <ellipse cx="29" cy="84" rx="5.5" ry="8" fill="#ffe2cc" stroke="#e8b896" stroke-width="2" transform="rotate(22 29 84)"/><ellipse cx="71" cy="84" rx="5.5" ry="8" fill="#ffe2cc" stroke="#e8b896" stroke-width="2" transform="rotate(-22 71 84)"/>
+  <circle cx="50" cy="45" r="24" fill="#ffe2cc" stroke="#e8b896" stroke-width="2.5"/>
+  <path d="M26 46q1-28 24-28t24 28q-6-12-14-11-5-7-10 1-5-8-10-1-9-1-14 11z" fill="#f6c453" stroke="#d79b22" stroke-width="2.2" stroke-linejoin="round"/>
+  <ellipse cx="41" cy="49" rx="4" ry="4.8" fill="#3b2a20"/><ellipse cx="59" cy="49" rx="4" ry="4.8" fill="#3b2a20"/><circle cx="42.5" cy="47" r="1.7" fill="#fff"/><circle cx="60.5" cy="47" r="1.7" fill="#fff"/>
+  <path d="M36.5 44.5l-2.5-2M63.5 44.5l2.5-2" stroke="#3b2a20" stroke-width="1.6" stroke-linecap="round"/>
+  <ellipse cx="34" cy="57" rx="5" ry="3" fill="#fb7185" opacity=".55"/><ellipse cx="66" cy="57" rx="5" ry="3" fill="#fb7185" opacity=".55"/>
+  <path d="M46 57q4 4 8 0" stroke="#c2410c" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M36 23l3-13 6.5 8 4.5-11 4.5 11 6.5-8 3 13z" fill="#facc15" stroke="#ca8a04" stroke-width="2" stroke-linejoin="round"/>
+  <circle cx="50" cy="17" r="2.4" fill="#ec4899"/><circle cx="41" cy="19" r="1.7" fill="#38bdf8"/><circle cx="59" cy="19" r="1.7" fill="#38bdf8"/>
+  </svg>`}
+function castleSVG(){return `<svg viewBox="0 0 100 100" aria-hidden="true"><g class="castle">
+  <path class="flag" d="M50 2v14M50 2l12 4-12 4" stroke="#7e22ce" stroke-width="2" fill="#f472b6"/>
+  <path class="flag" d="M17 18v12M17 18l9 3-9 3" stroke="#7e22ce" stroke-width="2" fill="#facc15"/><path class="flag" d="M83 18v12M83 18l9 3-9 3" stroke="#7e22ce" stroke-width="2" fill="#38bdf8"/>
+  <rect x="16" y="50" width="68" height="46" fill="#fce7f3" stroke="#db2777" stroke-width="2.5"/>
+  <path d="M16 50v-6h8v6h8v-6h8v6h20v-6h8v6h8v-6h8v6" fill="#fce7f3" stroke="#db2777" stroke-width="2.5"/>
+  <rect x="6" y="36" width="22" height="60" fill="#fbcfe8" stroke="#db2777" stroke-width="2.5"/><rect x="72" y="36" width="22" height="60" fill="#fbcfe8" stroke="#db2777" stroke-width="2.5"/>
+  <path d="M3 37 17 16l14 21zM69 37l14-21 14 21z" fill="#c084fc" stroke="#7e22ce" stroke-width="2.5" stroke-linejoin="round"/>
+  <rect x="37" y="28" width="26" height="30" fill="#fbcfe8" stroke="#db2777" stroke-width="2.5"/><path d="M34 29 50 9l16 20z" fill="#a855f7" stroke="#7e22ce" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M40 96V80a10 10 0 0 1 20 0v16z" fill="#7e22ce"/><circle cx="50" cy="42" r="5" fill="#fde68a" stroke="#db2777" stroke-width="2"/>
+  <rect x="13" y="54" width="8" height="11" rx="4" fill="#fde68a"/><rect x="79" y="54" width="8" height="11" rx="4" fill="#fde68a"/></g></svg>`}
+function genMaze(C,R){
+  const N=C*R,w=Array.from({length:N},()=>[1,1,1,1]),seen=new Uint8Array(N),st=[0];seen[0]=1;
+  while(st.length){const c=st[st.length-1],x=c%C,y=c/C|0,nb=[];
+    for(let d=0;d<4;d++){const nx=x+DX[d],ny=y+DY[d];if(nx>=0&&ny>=0&&nx<C&&ny<R&&!seen[ny*C+nx])nb.push(d)}
+    if(!nb.length){st.pop();continue}const d=nb[Math.random()*nb.length|0],n=c+DX[d]+DY[d]*C;w[c][d]=0;w[n][(d+2)%4]=0;seen[n]=1;st.push(n)}
+  const prev=new Int32Array(N).fill(-1),q=[0];prev[0]=0;
+  while(q.length){const c=q.shift();for(let d=0;d<4;d++)if(!w[c][d]){const n=c+DX[d]+DY[d]*C;if(prev[n]<0){prev[n]=c;q.push(n)}}}
+  const path=[];for(let c=N-1;c!==0;c=prev[c])path.unshift(c);path.unshift(0);
+  return {C,R,w,path,end:N-1};
+}
+const DX=[0,1,0,-1],DY=[-1,0,1,0];
+function mazeSVG(m,gates=[],stars=[]){
+  const {C,R,w}=m;let d='';
+  for(let c=0;c<C*R;c++){const x=c%C*10,y=(c/C|0)*10;if(w[c][0])d+=`M${x} ${y}h10`;if(w[c][3])d+=`M${x} ${y}v10`;if(c%C===C-1&&w[c][1])d+=`M${x+10} ${y}v10`;if((c/C|0)===R-1&&w[c][2])d+=`M${x} ${y+10}h10`}
+  const xy=c=>[c%C*10,(c/C|0)*10];
+  return `<svg viewBox="-3 -3 ${C*10+6} ${R*10+6}" aria-label="迷宮">
+  <rect x="-3" y="-3" width="${C*10+6}" height="${R*10+6}" rx="4" fill="#5bb54e"/><rect x="0" y="0" width="${C*10}" height="${R*10}" fill="#fdf1d6"/>
+  <g id="trail"></g>
+  <path class="wall" d="${d}"/><path class="wall2" d="${d}" transform="translate(-.4 -.4)"/>
+  ${stars.map(c=>{const [x,y]=xy(c);return `<path class="star" id="s${c}" d="${star(x+5,y+5,3.4)}" fill="#facc15" stroke="#ca8a04" stroke-width=".5" stroke-linejoin="round"/>`}).join('')}
+  ${gates.map(c=>{const [x,y]=xy(c);return `<g class="gate" id="g${c}"><path d="M${x+1.6} ${y+9.4}V${y+5}a3.4 3.4 0 0 1 6.8 0v4.4z" fill="#c084fc" stroke="#7e22ce" stroke-width=".6"/><path class="gl" d="M${x+5} ${y+8}c-1.6-1-2-2-1.1-2.5.5-.3 1 .1 1.1.5.1-.4.6-.8 1.1-.5.9.5.5 1.5-1.1 2.5z" fill="#facc15"/></g>`}).join('')}
+  <svg x="${xy(m.end)[0]-3}" y="${xy(m.end)[1]-5}" width="16" height="16" viewBox="0 0 100 100" overflow="visible">${castleSVG().replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg>
+  <g id="pr" style="transform:translate(0px,0px)"><g class="hp2"><g class="fg"><svg x="-1" y="-4" width="12" height="14.4" viewBox="0 0 100 120" overflow="visible">${princessSVG().replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg></g></g></g>
+  </svg>`;
+}
+const M={run:false};const mz=$('#mz');
+const fmtT=t=>`${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,'0')}`;
+function mazeStart(){
+  closeModal();show('mazeGame');$('#mq').hidden=true;$('#pad').hidden=false;
+  const r=mz.clientWidth/Math.max(1,mz.clientHeight),[C,Rw]=r>1.3?[11,7]:r<.8?[7,10]:[9,8];
+  const m=genMaze(C,Rw),L=m.path.length,G=Math.min(6,Math.max(3,Math.floor((L-2)/4))),gates=[];
+  for(let k=0;k<G;k++)gates.push(m.path[Math.round((k+1)*(L-1)/(G+1))]);
+  const onPath=new Set(m.path),dead=[];for(let c=1;c<C*Rw;c++)if(!onPath.has(c)&&m.w[c].reduce((a,b)=>a+b,0)===3)dead.push(c);
+  const stars=shuffle(dead).slice(0,3);
+  Object.assign(M,m,{gates:new Set(gates),G,stars:new Set(stars),got:0,opened:0,pos:0,pen:0,bad:0,miss:[],busy:false,ask:null,next:maker(),run:true,t0:performance.now(),seen:new Set([0])});
+  mz.innerHTML=mazeSVG(m,gates,stars);mHud();clearInterval(M.iv);M.iv=setInterval(mHud,250);
+}
+const mTime=()=>(performance.now()-M.t0)/1000+M.pen;
+function mHud(){if(!M.run)return;$('#mTime').textContent=fmtT(mTime());$('#mGate').textContent=`${M.opened}/${M.G}`;$('#mStar').textContent=M.got}
+function placePr(n,d){M.pos=n;const pr=$('#pr');pr.style.transform=`translate(${n%M.C*10}px,${(n/M.C|0)*10}px)`;if(d===3||d===1)pr.querySelector('.fg').classList.toggle('fl',d===3);
+  if(!M.seen.has(n)){M.seen.add(n);$('#trail').insertAdjacentHTML('beforeend',`<circle class="vt" cx="${n%M.C*10+5}" cy="${(n/M.C|0)*10+5}" r="1.3"/>`)}}
+const nbr=(c,d)=>c+DX[d]+DY[d]*M.C;
+function mMove(d){if(!M.run||M.busy||M.ask)return;M.busy=true;mGo(d)}
+function mGo(d){
+  const c=M.pos;if(M.w[c][d]){M.busy=false;return}
+  const n=nbr(c,d);if(M.gates.has(n)){M.busy=false;askGate(n,d);return}
+  placePr(n,d);
+  setTimeout(()=>{if(!M.run)return;if(n===M.end){M.busy=false;return mazeWin()}
+    if(M.stars.has(n)){M.stars.delete(n);M.got++;$('#s'+n).classList.add('got');sfx('magic');mHud()}
+    const od=[0,1,2,3].filter(x=>!M.w[n][x]&&x!==(d+2)%4);
+    if(od.length===1)mGo(od[0]);else M.busy=false},115);
+}
+function askGate(n,d){M.ask={n,d};$('#pad').hidden=true;$('#mq').hidden=false;sfx('tick');mQ()}
+function mQ(){const [a,b]=M.next();M.a=a;M.b=b;M.lock=false;const q=$('#mq .q');q.innerHTML=`${a} × ${b} = <em>?</em>`;$('#minfo').textContent='';
+  $('#mch').innerHTML=options(a,b).map(v=>`<button data-v="${v}">${v}</button>`).join('')}
+function mAnswer(btn){
+  if(!M.ask||M.lock)return;M.lock=true;const v=+btn.dataset.v,n=M.a*M.b;
+  if(v===n){btn.classList.add('ok');sfx('ok');$('#minfo').textContent='答對了！魔法門打開了！';
+    const {n:g,d}=M.ask;$('#g'+g).classList.add('open');M.gates.delete(g);M.opened++;mHud();
+    setTimeout(()=>{if(!M.run)return;M.ask=null;$('#mq').hidden=true;$('#pad').hidden=false;M.busy=true;mGo(d)},650)}
+  else{btn.classList.add('bad');sfx('bad');M.pen+=5;M.bad++;M.miss.push(`${M.a}×${M.b}=${n}`);
+    $('#mq .q').innerHTML=`${M.a} × ${M.b} = <em>${n}</em>`;$$('#mch button').forEach(b=>{if(+b.dataset.v===n)b.classList.add('ans')});
+    $('#minfo').textContent='答錯了，加 5 秒！換一題再試試';setTimeout(()=>{if(M.run&&M.ask)mQ()},1500)}
+}
+$('#mch').addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(b){e.preventDefault();mAnswer(b)}});
+$('#mch').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&e.detail===0)mAnswer(b)});
+$('#pad').addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(b){e.preventDefault();mMove(+b.dataset.d)}});
+$('#pad').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&e.detail===0)mMove(+b.dataset.d)});
+document.addEventListener('keydown',e=>{if(!M.run||$('#mazeGame').hidden)return;const d={ArrowUp:0,ArrowRight:1,ArrowDown:2,ArrowLeft:3}[e.key];if(d===undefined)return;e.preventDefault();mMove(d)});
+let sw=null;mz.addEventListener('pointerdown',e=>{sw=[e.clientX,e.clientY]});
+mz.addEventListener('pointerup',e=>{if(!sw)return;const dx=e.clientX-sw[0],dy=e.clientY-sw[1];sw=null;if(Math.max(Math.abs(dx),Math.abs(dy))<24)return;mMove(Math.abs(dx)>Math.abs(dy)?(dx>0?1:3):(dy>0?2:0))});
+function fireworks(box,n){const r=box.getBoundingClientRect();for(let k=0;k<n;k++)setTimeout(()=>{const f=document.createElement('div');f.className='fw';f.style.left=(10+Math.random()*80)+'%';f.style.top=(10+Math.random()*55)+'%';
+  const c=CONF[k%CONF.length];f.innerHTML=Array.from({length:14},(_,i)=>`<i style="--a:${i*360/14}deg;--c:${c};--r:${(40+Math.random()*30).toFixed(0)}px"></i>`).join('');box.appendChild(f);sfx('pop');setTimeout(()=>f.remove(),1100)},k*280)}
+function mazeWin(){
+  M.run=false;clearInterval(M.iv);const t=mTime();$('#mTime').textContent=fmtT(t);
+  const best=store.get('mazeBest',0),nb=!best||t<best;if(nb)store.set('mazeBest',+t.toFixed(1));store.set('mazePlays',store.get('mazePlays',0)+1);
+  $('#pr').classList.add('hop');$('#mz .castle').classList.add('party');sfx('win');
+  mz.insertAdjacentHTML('beforeend','<div class="banner" style="--bc:#d946ef">公主回到城堡了！</div>');fireworks(mz,7);confetti(mz,50,CONF);
+  const miss=[...new Set(M.miss)];
+  setTimeout(()=>{if($('#mazeGame').hidden)return;openModal(`<h2>${nb?'新紀錄！':'走出迷宮了！'}</h2><div class="big">${fmtT(t)}</div>
+    <p style="text-align:center">打開魔法門 <b class="num-font">${M.opened}</b> 道・答錯 <b class="num-font">${M.bad}</b> 次（每次加 5 秒）<br>收集星星 <b class="num-font">${M.got}</b> 顆・最快紀錄 <b class="num-font">${fmtT(nb?t:best)}</b></p>
+    ${miss.length?`<h3>再看一次這些算式</h3><ul>${miss.map(m=>`<li class="num-font">${m}</li>`).join('')}</ul>`:'<p style="text-align:center">每一道門都一次答對，太厲害了！</p>'}
+    <div class="acts"><button class="btn" data-act="maze">再走一次</button><button class="btn ghost" data-act="home">回首頁</button></div>`)},2200);
+}
+{const m=genMaze(9,5);$('#artMaze').innerHTML=mazeSVG(m,[m.path[6],m.path[14]],[]).replace(/ id="[^"]*"/g,'');}
 
 /* ---------- duel ---------- */
 const NAMES=['粉藍豬','粉紅豬'],SKIN=['blue','pink'],CHECK=2600;
