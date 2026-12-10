@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>九九嘉年華</title>
-<meta name="claude:search" content="九九乘法互動遊戲網頁，給小朋友在手機和平板上玩。有三個遊戲：一個人玩的小熊釣魚（只釣算式算對的魚），以及粉藍豬在左、粉紅豬在右的雙人對戰：小豬拔河和小豬萬聖變裝（答對一題穿一件裝扮）。雙人遊戲同一題一起作答，時間到就對答案，作答時間可在首頁設定。畫面是明亮的嘉年華插畫風。">
+<meta name="claude:search" content="九九乘法互動遊戲網頁，給小朋友在手機和平板上玩。有三個遊戲：一個人玩的小熊釣魚（只釣算式算對的魚），以及粉藍豬在左、粉紅豬在右的雙人對戰：小豬拔河、小豬萬聖變裝（答對一題穿一件裝扮）和小豬蓋房子（答對一題蓋一樣）。可練 1 到 10 的乘法。雙人遊戲同一題一起作答，時間到就對答案，作答時間可在首頁設定。畫面是明亮的嘉年華插畫風。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Huninn&display=swap" rel="stylesheet">
@@ -43,8 +43,8 @@ h1{margin:0;font-size:clamp(30px,6vw,44px);line-height:1.05;letter-spacing:.02em
 .row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
 h2{margin:0;font-size:19px}
 .lnk{background:none;border:0;color:var(--teal);font-weight:700;text-decoration:underline;text-underline-offset:4px;min-height:44px;padding:0 4px}
-.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.nb{position:relative;border:3px solid var(--c);border-radius:18px;background:color-mix(in srgb,var(--c) 12%,var(--card));min-height:62px;display:flex;align-items:baseline;justify-content:center;gap:4px;padding:8px 6px;box-shadow:0 5px 0 color-mix(in srgb,var(--c) 70%,#000);transition:transform .12s,box-shadow .12s,opacity .12s}
+.nums{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.nb{position:relative;border:3px solid var(--c);border-radius:18px;background:color-mix(in srgb,var(--c) 12%,var(--card));min-height:72px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:8px 6px;box-shadow:0 5px 0 color-mix(in srgb,var(--c) 70%,#000);transition:transform .12s,box-shadow .12s,opacity .12s}
 .nb b{font-size:34px;line-height:1;color:var(--c);font-weight:700}
 .nb small{font-size:14px}
 .nb::after{content:"";position:absolute;top:-10px;right:-8px;width:26px;height:26px;border-radius:50%;background:var(--c) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat;border:2px solid var(--card);transition:transform .15s}
@@ -209,6 +209,37 @@ footer{color:var(--mut);font-size:13px;text-align:center;margin-top:26px}
 .pigsvg.done svg{animation:dance .6s ease-in-out infinite alternate}
 @keyframes dance{from{transform:rotate(-6deg) translateY(0)}to{transform:rotate(6deg) translateY(-6px)}}
 
+/* build scene */
+.bscene{position:absolute;inset:0;background:radial-gradient(circle at 86% 14%,#ffe066 0 6cqmin,#ffe06655 6.3cqmin 9cqmin,transparent 9.4cqmin),linear-gradient(#bfe8ff,#dff3ff 60%)}
+.bscene .lawn{position:absolute;left:-5%;right:-5%;bottom:0;height:30%;background:#8fd47c;border-radius:50% 50% 0 0/22% 22% 0 0;box-shadow:inset 0 10px 0 #a5df92}
+.bscene .cloud{top:9%;left:8%}.bscene .cloud+.cloud{top:18%;left:auto;right:22%;transform:scale(.75)}
+.bscene .cap{position:absolute;top:14px;left:60px;right:60px;text-align:center;color:#1d4f7a;font-weight:700;font-size:clamp(14px,4cqmin,20px)}
+.hb{position:absolute;bottom:4%;width:47%;display:flex;flex-direction:column;align-items:center;gap:3px}
+.hb.l{left:1.5%}.hb.r{right:1.5%}
+.hwrap{position:relative;width:min(43cqw,60cqh);aspect-ratio:160/184}
+.hwrap>svg{width:100%;height:100%;display:block;overflow:visible}
+.bscene .it{transform:translateY(-45%)}
+.bscene .it.on{transform:none}
+.plan{transition:opacity .4s}
+.hwrap.started .plan{opacity:.35}
+.bpig{position:absolute;bottom:-4%;width:42%;aspect-ratio:140/180}
+.hb.l .bpig{left:-8%}.hb.r .bpig{right:-8%;transform:scaleX(-1)}
+.bpig svg{width:100%;height:100%;display:block;overflow:visible}
+.hm{transform-box:fill-box;transform-origin:0 100%}
+.bpig.bang .hm{animation:bang .22s ease-in-out 3 alternate}
+@keyframes bang{to{transform:rotate(-40deg)}}
+.hb .nm{color:#1d2a3a;font-weight:700;font-size:clamp(13px,3.6cqmin,18px);white-space:nowrap;background:#ffffffb0;border-radius:99px;padding:0 10px}
+.bscene .dots i{background:#00000020}.bscene .dots i.on{background:#f97316;box-shadow:none}
+.smoke{opacity:0}
+.hb.done .smoke{opacity:1}.hb.done .smoke circle{animation:smoke 1.8s ease-out infinite;transform-box:fill-box;transform-origin:center}
+.hb.done .smoke circle:nth-child(2){animation-delay:.6s}.hb.done .smoke circle:nth-child(3){animation-delay:1.2s}
+@keyframes smoke{0%{transform:translateY(10px) scale(.4);opacity:0}30%{opacity:.95}100%{transform:translateY(-18px) scale(1.3);opacity:0}}
+.win{transition:fill .5s}.hb.done .win{fill:#ffe28a}
+.hb.done .bpig svg{animation:hop .42s ease-in-out infinite alternate;transform-origin:50% 100%}
+.hb.sad .bpig svg{transition:transform .6s;transform:translateY(5%) rotate(-6deg)}
+.a-build{background:linear-gradient(#bfe8ff 0 64%,#8fd47c 64%)}
+.game[data-g=build] .go{background:#f07b1d;box-shadow:0 4px 0 #b85404}
+@media(min-width:640px){.games{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* ending animations */
 .tp.fly{animation:fly .85s cubic-bezier(.45,0,.6,1) forwards}
 .tp.fly svg{animation:none}
@@ -252,7 +283,7 @@ footer{color:var(--mut);font-size:13px;text-align:center;margin-top:26px}
 .mbox ul{padding-left:20px}
 .mbox .num-font{color:var(--ink)}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
-@media(max-width:600px){.tools .ib{width:44px;height:44px}.nb{min-height:56px}.nb b{font-size:28px}.nb small{font-size:12px}}
+@media(max-width:600px){.tools .ib{width:44px;height:44px}.nums{gap:9px}.nb{min-height:64px;padding:6px 2px}.nb b{font-size:26px}.nb small{font-size:11px}}
 @media(max-width:420px){.ch{gap:6px}.ch button{border-radius:14px}}
 </style>
 </head>
@@ -268,7 +299,7 @@ footer{color:var(--mut);font-size:13px;text-align:center;margin-top:26px}
       <button class="ib" id="musBtn" aria-label="音樂開關" title="背景音樂"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/><path class="x" d="M3 3l18 18"/></svg></button>
     </div>
   </header>
-  <p class="sub">一邊玩一邊練九九乘法！一個人釣魚，兩個人拔河、比賽萬聖變裝。</p>
+  <p class="sub">一邊玩一邊練九九乘法（還有 10 的乘法）！一個人釣魚，兩個人拔河、比賽萬聖變裝、蓋房子。</p>
 
   <section class="panel">
     <div class="row"><h2>練哪幾個數字的乘法？</h2><button class="lnk" id="allBtn">全部取消</button></div>
@@ -299,6 +330,13 @@ footer{color:var(--mut);font-size:13px;text-align:center;margin-top:26px}
         <p>答對一題穿一件裝扮，看哪隻豬先穿完 8 件</p>
         <p class="stat" id="halStat">還沒有小豬變裝過</p>
         <div class="meta"><span class="tag">左右對戰</span><button class="go" data-go="hal">開始變裝 →</button></div>
+      </article>
+      <article class="game" data-g="build">
+        <div class="art a-build" id="artBuild"></div>
+        <h3>小豬蓋房子</h3>
+        <p>答對一題蓋一樣，看哪隻豬先把房子蓋好</p>
+        <p class="stat" id="buildStat">還沒有蓋好的房子</p>
+        <div class="meta"><span class="tag">左右對戰</span><button class="go" data-go="build">開始蓋房子 →</button></div>
       </article>
     </div>
   </section>
@@ -357,10 +395,10 @@ footer{color:var(--mut);font-size:13px;text-align:center;margin-top:26px}
 {
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const store={get(k,d){try{const v=localStorage.getItem('tt.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('tt.'+k,JSON.stringify(v))}catch(e){}}};
-const COL=['#e5484d','#f76b15','#c99400','#30a46c','#12a594','#3e63dd','#6e56cf','#8e4ec6','#d6409f'];
-const ITEMS=['斗篷','巫師帽','面具','領結','魔法靴','蝙蝠翅膀','南瓜籃','魔法棒'];
+const COL=['#e5484d','#f76b15','#c99400','#30a46c','#12a594','#3e63dd','#6e56cf','#8e4ec6','#d6409f','#0e7490'];
+const ITEMS=['斗篷','巫師帽','面具','領結','魔法靴','蝙蝠翅膀','南瓜籃','魔法棒'],PIECES=['地基','磚牆','門','窗戶','屋頂','煙囪','圍籬','花朵'];
 const WIN=5;
-let nums=store.get('nums',[1,2,3,4,5,6,7,8,9]).filter(n=>n>=1&&n<=9);
+let nums=store.get('nums',[1,2,3,4,5,6,7,8,9]).filter(n=>n>=1&&n<=10);
 let sfxOn=store.get('sfx',true),musicOn=store.get('music',false),ansTime=store.get('ansTime',10);
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -399,11 +437,31 @@ function pigSVG(o={}){
   ${hal?`<g ${it(3)}><path d="M60 90 46 83v14zM60 90l14-7v14z" fill="#f97316" stroke="#c2410c" stroke-width="2" stroke-linejoin="round"/><circle cx="60" cy="90" r="4.5" fill="#c2410c"/></g>`:''}
   ${o.sweat?`<path d="M99 40q4 7 0 10q-4-3 0-10z" fill="#7dd3fc"/><path d="M20 32q3 5 0 8q-3-3 0-8z" fill="#7dd3fc"/>`:''}
   ${o.hw==='band'?`<path d="M24 43Q60 15 96 43l-2 9Q60 26 26 52z" fill="#2563eb"/><path d="M37 33l3 10M51 27l2 10M68 27l-1 10M83 33l-3 10" stroke="#fff" stroke-width="3"/><path d="M95 45l12-6-2 12z" fill="#2563eb"/>`:''}
+  ${o.hw==='helmet'?`<path d="M21 46Q21 6 60 6t39 40z" fill="#facc15" stroke="#ca8a04" stroke-width="2.5"/><path d="M55 7h10v38H55z" fill="#fde047"/><ellipse cx="60" cy="46" rx="45" ry="6.5" fill="#eab308" stroke="#ca8a04" stroke-width="2"/>`:''}
+  ${o.hammer?`<g class="hm"><path d="M88 110 108 82" stroke="#8b5a2b" stroke-width="5" stroke-linecap="round"/><rect x="97" y="70" width="24" height="12" rx="3" fill="#6b7280" stroke="#4b5563" stroke-width="2" transform="rotate(36 109 76)"/></g>`:''}
   ${o.hw==='cap'?`<path d="M22 48Q18 6 60 8q42-2 38 40Q60 36 22 48z" fill="#fb923c"/><g fill="#fff"><circle cx="42" cy="22" r="3"/><circle cx="62" cy="15" r="3"/><circle cx="80" cy="25" r="3"/><circle cx="53" cy="33" r="2.5"/><circle cx="72" cy="35" r="2.2"/></g><path d="M22 48q5 5 9.5 0t9.5 0 9.5-1 9.5 0 9.5 0 9.5 1 9.5 0 9.5-1" stroke="#ea580c" stroke-width="3" fill="none"/>`:''}
   ${hal?`<g ${it(2)}><path d="M25 50q17-17 35-4 18-13 35 4-2 15-17 15-11 0-18-8-7 8-18 8-15 0-17-15z" fill="#1f1530"/><circle cx="45" cy="52" r="7" fill="#fff"/><circle cx="75" cy="52" r="7" fill="#fff"/><ellipse cx="45" cy="52" rx="4.2" ry="5" fill="#2b1d2a"/><ellipse cx="75" cy="52" rx="4.2" ry="5" fill="#2b1d2a"/><circle cx="46.6" cy="50" r="1.6" fill="#fff"/><circle cx="76.6" cy="50" r="1.6" fill="#fff"/></g>
   <g ${it(1)}><ellipse cx="60" cy="24" rx="44" ry="9" fill="#1f1530"/><path d="M37 23Q50-9 76-33q-6 30 8 56z" fill="#2d1f45" stroke="#1f1530" stroke-width="2" stroke-linejoin="round"/><path d="M40 15q20 6 42 0l2 7q-22 6-46 0z" fill="#f97316"/><path d="${star(70,-5,5)}" fill="#facc15"/></g>
   <g ${it(6)}><path d="M8 106q12-14 24 0" stroke="#2e2142" stroke-width="2.5" fill="none"/><ellipse cx="20" cy="118" rx="15" ry="12.5" fill="#f97316" stroke="#c2410c" stroke-width="2"/><path d="M20 106v24" stroke="#c2410c" stroke-width="1.5"/><path d="M13 114l3-4 3 4zM21 114l3-4 3 4zM13 121q7 5 14 0l-3 3-2-2-2 2-2-2-2 2z" fill="#3b1d0a"/></g>
   <g ${it(7)}><path d="M92 112 114 74" stroke="#3b2a4f" stroke-width="4.5" stroke-linecap="round"/><path d="${star(116,70,10)}" fill="#facc15" stroke="#ca8a04" stroke-width="1.5" stroke-linejoin="round"/><circle cx="104" cy="62" r="2" fill="#fde68a"/><circle cx="126" cy="80" r="1.6" fill="#fde68a"/></g>`:''}
+  </svg>`;
+}
+function houseSVG(k=0){
+  const it=n=>`class="it it${n}${n<k?' on':''}"`;let br='';
+  for(let r=0;r<6;r++){const y=76+r*9;br+=`M26 ${y}H134`;for(let x=26+(r%2?9:18);x<134;x+=18)br+=`M${x} ${y-9}v9`}
+  const win=x=>`<rect class="win" x="${x}" y="84" width="22" height="22" rx="3" fill="#bfe8ff" stroke="#fff" stroke-width="3"/><path d="M${x+11} 84v22M${x} 95h22" stroke="#fff" stroke-width="2.5"/><path d="M${x-3} 108h28" stroke="#9a3f1c" stroke-width="3.5" stroke-linecap="round"/>`;
+  const pick=x=>`M${x} 148V130l5-6 5 6v18z`;
+  const fl=(x,y,c)=>`<path d="M${x} ${y+12}v-9" stroke="#3f9b45" stroke-width="2"/><g fill="${c}"><circle cx="${x-3.5}" cy="${y}" r="3.4"/><circle cx="${x+3.5}" cy="${y}" r="3.4"/><circle cx="${x}" cy="${y-3.5}" r="3.4"/><circle cx="${x}" cy="${y+3.5}" r="3.4"/></g><circle cx="${x}" cy="${y}" r="2.4" fill="#fde047"/>`;
+  return `<svg viewBox="0 -24 160 184" aria-hidden="true">
+  <path class="plan" d="M12 74 80 20l68 54M26 74v66h108V74" fill="none" stroke="#ffffffb0" stroke-width="2.5" stroke-dasharray="6 6"/>
+  <g ${it(0)}><rect x="16" y="126" width="128" height="14" rx="3" fill="#b8b2ab" stroke="#78716c" stroke-width="2.5"/><path d="M42 126v14M70 126v14M98 126v14M124 126v14" stroke="#8a847d" stroke-width="2"/></g>
+  <g ${it(5)}><g class="smoke" fill="#fff"><circle cx="112" cy="12" r="6"/><circle cx="118" cy="0" r="8"/><circle cx="110" cy="-12" r="9"/></g><rect x="104" y="28" width="16" height="32" fill="#b4532a" stroke="#7c2d12" stroke-width="2.5"/><rect x="100" y="22" width="24" height="8" rx="2" fill="#7c2d12"/></g>
+  <g ${it(1)}><rect x="26" y="67" width="108" height="61" fill="#f3936a" stroke="#b4532a" stroke-width="2.5"/><path d="${br}" stroke="#d76d42" stroke-width="1.5" fill="none"/></g>
+  <g ${it(2)}><path d="M66 128V102a14 14 0 0 1 28 0v26z" fill="#8b5a2b" stroke="#5c3a1a" stroke-width="2.5"/><path d="M80 88v40" stroke="#5c3a1a" stroke-width="1.5"/><circle cx="88" cy="115" r="2.6" fill="#facc15"/></g>
+  <g ${it(3)}>${win(36)}${win(102)}</g>
+  <g ${it(4)}><path d="M10 76 80 20l70 56z" fill="#e5484d" stroke="#a3192a" stroke-width="3" stroke-linejoin="round"/><path d="M34 58h92M56 40h48" stroke="#c42a3a" stroke-width="2.2"/><circle cx="80" cy="54" r="8" class="win" fill="#bfe8ff" stroke="#a3192a" stroke-width="2.5"/></g>
+  <g ${it(6)}><path d="${[2,14,26,38,50,104,116,128,140,152].map(x=>pick(x-2)).join('')}" fill="#fff" stroke="#c9b8a6" stroke-width="1.5"/><path d="M0 134h56M104 134h56M0 142h56M104 142h56" stroke="#e7ddd2" stroke-width="3"/></g>
+  <g ${it(7)}>${fl(8,140,'#f472b6')}${fl(26,146,'#a78bfa')}${fl(58,148,'#fb7185')}${fl(102,148,'#f472b6')}${fl(134,146,'#60a5fa')}${fl(152,140,'#fb923c')}</g>
   </svg>`;
 }
 function fishSVG(c){return `<svg viewBox="0 0 120 60" aria-hidden="true"><path d="M92 30 118 8l-5 22 5 22z" fill="${c}" stroke="#0003" stroke-width="2" stroke-linejoin="round"/><path d="M50 8q14-8 22 6" fill="${c}" stroke="#0003" stroke-width="2"/><ellipse cx="52" cy="31" rx="46" ry="24" fill="${c}" stroke="#0003" stroke-width="2"/><ellipse cx="50" cy="40" rx="30" ry="10" fill="#fff" opacity=".22"/><circle cx="17" cy="25" r="5" fill="#fff"/><circle cx="16" cy="25" r="2.6" fill="#1d2a3a"/><path d="M6 34q4 3 8 1" stroke="#0005" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`}
@@ -427,6 +485,9 @@ $('#artTug').innerHTML=`<div style="left:50%;top:52%;width:38%;transform:transla
  <div style="left:6%;right:6%;top:58%;height:5px;background:repeating-linear-gradient(35deg,#c58b4b 0 6px,#f1c48a 6px 12px);border-radius:3px"></div>
  <div style="left:3%;top:20%;width:24%">${pigSVG({skin:'blue',hw:'band',pull:1,sweat:1})}</div>
  <div style="right:3%;top:20%;width:24%">${pigSVG({hw:'cap',pull:1,sweat:1})}</div>`;
+$('#artBuild').innerHTML=`<div class="cloud" style="left:40%;top:12%;transform:scale(.7)"></div>
+ <div style="left:3%;bottom:4%;width:42%">${houseSVG(8)}</div><div style="right:3%;bottom:4%;width:42%">${houseSVG(4)}</div>
+ <div style="left:30%;bottom:2%;width:17%">${pigSVG({skin:'blue',hw:'helmet',hammer:1})}</div><div style="right:30%;bottom:2%;width:17%;transform:scaleX(-1)">${pigSVG({hw:'helmet',hammer:1})}</div>`;
 $('#artHal').insertAdjacentHTML('beforeend',`<div style="left:8%;bottom:6%;width:28%">${pigSVG({hal:1,items:8,skin:'blue'})}</div>
  <div style="left:44%;bottom:6%;width:28%">${pigSVG({hal:1,items:3})}</div>
  <svg style="left:70%;top:58%;width:22%" viewBox="0 0 60 50" aria-hidden="true"><ellipse cx="30" cy="30" rx="27" ry="19" fill="#f97316" stroke="#c2410c" stroke-width="2"/><path d="M30 12q2-8 8-9" stroke="#3f6212" stroke-width="3" fill="none"/><path d="M17 26l5-7 5 7zM33 26l5-7 5 7zM16 34q14 9 28 0l-4 4-3-3-4 4-3-4-4 4-3-3z" fill="#3b1d0a"/></svg>
@@ -437,7 +498,7 @@ let ac=null;
 function actx(){try{if(!ac){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;ac=new C()}if(ac.state==='suspended')ac.resume()}catch(e){return null}return ac}
 function tone(f,t0,d,type='sine',g=.15,f2){const c=actx();if(!c)return;const t=c.currentTime+t0,o=c.createOscillator(),v=c.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(g,t+.01);v.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(v).connect(c.destination);o.start(t);o.stop(t+d+.05)}
 function noise(d,g){const c=actx();if(!c)return;const b=c.createBuffer(1,c.sampleRate*d,c.sampleRate),a=b.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=(Math.random()*2-1)*(1-i/a.length)**2;const s=c.createBufferSource(),f=c.createBiquadFilter(),v=c.createGain();s.buffer=b;f.type='lowpass';f.frequency.value=1200;v.gain.value=g;s.connect(f).connect(v).connect(c.destination);s.start()}
-const SFX={ok(){tone(660,0,.12,'triangle');tone(990,.09,.2,'triangle')},bad(){tone(240,0,.28,'sawtooth',.07,130)},pop(){tone(420,0,.12,'sine',.18,980)},tick(){tone(880,0,.08,'square',.05)},go(){tone(1047,0,.35,'triangle',.18)},
+const SFX={bang(){noise(.1,.35);tone(170,0,.12,'square',.07);tone(170,.16,.12,'square',.06)},ok(){tone(660,0,.12,'triangle');tone(990,.09,.2,'triangle')},bad(){tone(240,0,.28,'sawtooth',.07,130)},pop(){tone(420,0,.12,'sine',.18,980)},tick(){tone(880,0,.08,'square',.05)},go(){tone(1047,0,.35,'triangle',.18)},
  whoosh(){tone(700,0,.45,'triangle',.1,180);noise(.35,.12)},splash(){noise(.8,.5);tone(300,0,.3,'sine',.12,80)},win(){[523,659,784,1047,1319].forEach((f,i)=>tone(f,i*.11,.3,'triangle',.14))},magic(){[880,1175,1568].forEach((f,i)=>tone(f,i*.06,.25,'sine',.1))}};
 const sfx=n=>{if(sfxOn)try{SFX[n]()}catch(e){}};
 const MEL=[523,0,659,784,659,0,587,698,880,0,698,587,523,659,784,1047,988,0,784,659,698,587,494,0];let mt=null,mi=0;
@@ -458,12 +519,13 @@ const TIMES=[5,7,8,10,15,20];
 function paintTime(){$('#timeSeg').innerHTML=TIMES.map(t=>`<button role="radio" aria-checked="${t===ansTime}" data-t="${t}">${t} 秒</button>`).join('')}
 $('#timeSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ansTime=+b.dataset.t;store.set('ansTime',ansTime);sfx('tick');paintTime()});
 $('#nums').addEventListener('click',e=>{const b=e.target.closest('.nb');if(!b)return;const n=+b.dataset.n;nums=nums.includes(n)?nums.filter(x=>x!==n):[...nums,n].sort();store.set('nums',nums);sfx('tick');paintNums()});
-$('#allBtn').addEventListener('click',()=>{nums=nums.length?[]:[1,2,3,4,5,6,7,8,9];store.set('nums',nums);paintNums()});
+$('#allBtn').addEventListener('click',()=>{nums=nums.length?[]:[1,2,3,4,5,6,7,8,9,10];store.set('nums',nums);paintNums()});
 function paintStats(){
-  const best=store.get('fishBest',0),fp=store.get('fishPlays',0),tp=store.get('tugPlays',0),hp=store.get('halPlays',0);
+  const best=store.get('fishBest',0),fp=store.get('fishPlays',0),tp=store.get('tugPlays',0),hp=store.get('halPlays',0),bp=store.get('buildPlays',0);
   $('#fishTag').textContent=best?`最佳紀錄 ${best} 條`:'還沒有紀錄';
   $('#fishStat').innerHTML=fp?`已經出海 <b>${fp}</b> 次`:'60 秒內，看你能釣幾條';
   $('#tugStat').innerHTML=tp?`小豬已洗過 <b>${tp}</b> 次澡`:'還沒有小豬洗過澡';
+  $('#buildStat').innerHTML=bp?`已經蓋好 <b>${bp}</b> 間房子`:'還沒有蓋好的房子';
   $('#halStat').innerHTML=hp?`已經舉辦 <b>${hp}</b> 場變裝秀`:'還沒有小豬變裝過';
 }
 $$('.go').forEach(b=>b.addEventListener('click',()=>{if(!nums.length)return;actx();startMusic();const g=b.dataset.go;g==='fish'?fishStart():duelStart(g)}));
@@ -473,7 +535,7 @@ function goHome(){F.run=false;D.run=false;D.timers.forEach(clearTimeout);D.timer
 $$('[data-exit]').forEach(b=>b.addEventListener('click',goHome));
 
 /* ---------- questions ---------- */
-function maker(){let d=[];return()=>{if(!d.length){for(const a of nums)for(let b=1;b<=9;b++)d.push([a,b]);shuffle(d)}return d.pop()}}
+function maker(){let d=[];return()=>{if(!d.length){for(const a of nums)for(let b=1;b<=(a===10?10:9);b++)d.push([a,b]);shuffle(d)}return d.pop()}}
 function near(a,b){const n=a*b;return [a*(b+1),a*(b-1),(a+1)*b,(a-1)*b,n+1,n-1,n+2,n-2,n+a,n-a].filter(v=>v>0&&v!==n)}
 function options(a,b){const n=a*b,s=new Set([n]);for(const v of shuffle(near(a,b))){if(s.size>=4)break;s.add(v)}let k=3;while(s.size<4)s.add(n+k++);return shuffle([...s])}
 function wrongOf(a,b){const c=near(a,b);return c[Math.random()*c.length|0]}
@@ -488,6 +550,7 @@ $('#helpBtn').addEventListener('click',()=>openModal(`<h2>怎麼玩？</h2>
 <h3>小熊釣魚（1 人）</h3><p>每條魚身上都有一道乘法算式，有的算對、有的算錯。點一下或拖曳海面，魚鉤就會游過去停在那裡，魚碰到停好的魚鉤就會上鉤。只釣算對的魚，算錯的魚游過來時要趕快把魚鉤移開！釣到對的 +1 條，釣到錯的扣 1 條，還會告訴你正確答案。限時 60 秒。</p>
 <h3>小豬拔河（2 人）</h3><p>左邊是粉藍豬，右邊是粉紅豬，兩人看同一題、各自選一個答案。時間到（或兩人都選好）就一起對答案：答對的小豬把繩子拉過來一格，兩隻都答對就看誰比較快。先把對方拉進澡盆就贏了！</p>
 <h3>小豬萬聖變裝（2 人）</h3><p>一樣左右對戰、同一題一起作答。對答案時，答對的小豬就穿上一件裝扮：${ITEMS.join('、')}。先穿完 8 件的小豬獲勝！</p>
+<h3>小豬蓋房子（2 人）</h3><p>一樣左右對戰。對答案時，答對的小豬就蓋上一樣：${PIECES.join('、')}。先把房子蓋好的小豬獲勝！</p>
 <h3>作答時間</h3><p>雙人遊戲每題的作答時間可以在首頁設定（5～20 秒）。</p>
 <div class="acts"><button class="btn" data-act="close">知道了！</button></div>`));
 
@@ -572,6 +635,8 @@ function duelStart(mode){
   if(mode==='tug'){
     $('#scene').innerHTML=`<div class="field" id="field"><div class="cloud"></div><div class="cloud"></div><div class="sign">小豬澡堂</div><div class="bush"></div><div class="tub">${tubSVG()}</div><div class="ropeg" id="ropeg"><div class="rope"></div><div class="bow">${bowSVG}</div><div class="tp l" id="tp0">${pigSVG({skin:'blue',hw:'band',pull:1,sweat:1})}</div><div class="tp r" id="tp1">${pigSVG({hw:'cap',pull:1,sweat:1})}</div></div><div class="meter"><i id="mk"></i></div></div>`;
     tugMeasure();
+  }else if(mode==='build'){
+    $('#scene').innerHTML=`<div class="bscene"><div class="cloud"></div><div class="cloud"></div><div class="cap">先把房子蓋好的小豬獲勝！</div><div class="lawn"></div>${[0,1].map(i=>`<div class="hb ${i?'r':'l'}" id="hp${i}"><div class="hwrap">${houseSVG()}<div class="bpig">${pigSVG({skin:SKIN[i],hw:'helmet',hammer:1})}</div></div><div class="nm">${NAMES[i]}・<span class="cnt">0</span>/8</div><div class="dots">${PIECES.map(()=>'<i></i>').join('')}</div></div>`).join('')}</div>`;
   }else{
     $('#scene').innerHTML=`<div class="hscene"><div class="cap">先穿好 8 件裝扮的小豬獲勝！</div><div class="ground"></div><div class="pk">${pumpkin}</div>${[0,1].map(i=>`<div class="hp ${i?'r':'l'}" id="hp${i}"><div class="pigsvg">${pigSVG({hal:1,skin:SKIN[i]})}</div><div class="nm">${NAMES[i]}・<span class="cnt">0</span>/8</div><div class="dots">${ITEMS.map(()=>'<i></i>').join('')}</div></div>`).join('')}</div>`;
   }
@@ -580,7 +645,7 @@ function duelStart(mode){
   cd();
 }
 function showRes(i,big,small,win){const r=pl(i).querySelector('.res');r.hidden=false;r.className='res'+(win?' win':'');r.innerHTML=`<b>${big}</b>${small?`<span>${small}</span>`:''}`}
-function askInfo(i){if(D.mode==='tug'){const lead=i===0?D.pos:-D.pos;return lead>0?`領先 ${lead} 格，再 ${WIN-lead} 格就贏了！`:lead<0?`落後 ${-lead} 格，加油拉回來！`:'答對又最快，就能拉一格！'}return `答對就穿上：${ITEMS[D.items[i]]}`}
+function askInfo(i){if(D.mode==='tug'){const lead=i===0?D.pos:-D.pos;return lead>0?`領先 ${lead} 格，再 ${WIN-lead} 格就贏了！`:lead<0?`落後 ${-lead} 格，加油拉回來！`:'答對又最快，就能拉一格！'}return D.mode==='hal'?`答對就穿上：${ITEMS[D.items[i]]}`:`答對就蓋：${PIECES[D.items[i]]}`}
 function nextRound(){
   if(!D.run)return;[D.a,D.b]=D.next();D.ans=D.a*D.b;D.phase='ask';const opts=options(D.a,D.b);
   [0,1].forEach(i=>{const p=D.p[i],h=pl(i);p.pick=null;p.t=0;h.classList.remove('done');
@@ -612,15 +677,15 @@ function check(){
     else if(p.pick===null)m=`時間到！答案是 ${n}`;
     else if(!c[i])m=`答錯了，答案是 ${n}`;
     else if(D.mode==='tug')m=win[i]?(c[1-i]?'都答對！你比較快，拉一格！':'答對了！拉過來一格！'):'答對了！可是對手快一點點';
-    else m=`答對了！穿上${ITEMS[D.items[i]]}！`;
+    else m=D.mode==='hal'?`答對了！穿上${ITEMS[D.items[i]]}！`:`答對了！蓋好${PIECES[D.items[i]]}！`;
     h.querySelector('.info').textContent=m});
-  sfx(c[0]||c[1]?(D.mode==='hal'?'magic':'ok'):'bad');
+  sfx(c[0]||c[1]?({hal:'magic',build:'bang'}[D.mode]||'ok'):'bad');
   later(()=>{
     if(D.mode==='tug'){if(win[0]||win[1]){D.pos+=win[0]?1:-1;tugMeasure()}if(Math.abs(D.pos)>=WIN)return duelEnd(D.pos>0?0:1)}
-    else{[0,1].forEach(i=>{if(win[i])dress(i)});const f=D.items.map(k=>k>=ITEMS.length);if(f[0]||f[1])return duelEnd(f[0]&&f[1]?-1:f[0]?0:1)}
+    else{[0,1].forEach(i=>{if(win[i])dress(i)});const f=D.items.map(k=>k>=8);if(f[0]||f[1])return duelEnd(f[0]&&f[1]?-1:f[0]?0:1)}
     later(nextRound,CHECK-400)},400);
 }
-function dress(i){const k=D.items[i]++,hp=$('#hp'+i);hp.querySelector(`.it${k}`).classList.add('on');hp.querySelectorAll('.dots i')[k].classList.add('on');hp.querySelector('.cnt').textContent=D.items[i]}
+function dress(i){const k=D.items[i]++,hp=$('#hp'+i);if(D.mode==='build'){const bp=hp.querySelector('.bpig');bp.classList.remove('bang');void bp.offsetWidth;bp.classList.add('bang');hp.querySelector('.hwrap').classList.add('started')}hp.querySelector(`.it${k}`).classList.add('on');hp.querySelectorAll('.dots i')[k].classList.add('on');hp.querySelector('.cnt').textContent=D.items[i]}
 duel.addEventListener('pointerdown',e=>{const b=e.target.closest('.ch button');if(!b)return;e.preventDefault();answer(+b.closest('.pl').dataset.i,b)});
 duel.addEventListener('click',e=>{const b=e.target.closest('.ch button');if(b&&e.detail===0)answer(+b.closest('.pl').dataset.i,b)});
 function tugMeasure(){const f=$('#field');if(!f)return;const t=$('#tp0');D.step=(f.clientWidth/2-(t.offsetLeft+t.offsetWidth/2))/WIN;
@@ -646,6 +711,13 @@ function duelEnd(w){
       h+=[0,1,2,3,4].map(k=>`<i class="rb" style="left:${32+k*8}%;top:52%;animation-delay:${1+k*.35}s"></i>`).join('');
       tub.insertAdjacentHTML('beforeend',h)},1300);
     later(()=>{sc.insertAdjacentHTML('beforeend',`<div class="banner" style="--bc:${TEAM[w]}">${NAMES[w]}贏了！</div>`);confetti(sc,60,CONF)},2000);
+  }else if(D.mode==='build'){
+    store.set('buildPlays',store.get('buildPlays',0)+1);const bs=$('#scene .bscene');let h='';
+    [0,1].forEach(i=>{const hp=$('#hp'+i);if(w<0||i===w){hp.classList.add('done');
+        for(let k=0;k<6;k++)h+=`<svg class="spark" viewBox="0 0 20 20" style="left:${(i?55:3)+Math.random()*38}%;top:${30+Math.random()*45}%;animation-delay:${(Math.random()*.8).toFixed(2)}s"><path d="${star(10,10,9)}" fill="#facc15"/></svg>`}
+      else hp.classList.add('sad')});
+    bs.insertAdjacentHTML('beforeend',h);sfx('magic');
+    later(()=>{sc.insertAdjacentHTML('beforeend',`<div class="banner" style="--bc:${w<0?'#f07b1d':TEAM[w]}">${w<0?'平手！兩間都蓋好了':NAMES[w]+'的房子蓋好了！'}</div>`);confetti(sc,60,CONF)},500);
   }else{
     store.set('halPlays',store.get('halPlays',0)+1);const hs=$('#scene .hscene');let h='';
     [0,1].forEach(i=>{const hp=$('#hp'+i);if(w<0||i===w){hp.querySelector('.pigsvg').classList.add('done');h+=`<div class="spot ${i?'r':'l'}"></div>`;
@@ -657,9 +729,9 @@ function duelEnd(w){
   }
   later(()=>{sfx('win');
     [0,1].forEach(i=>{const p=D.p[i];
-      if(w<0)showRes(i,'平手！','兩隻小豬同時變裝完成！<br>'+msg(p),true);
-      else if(i===w)showRes(i,'你贏了！',(D.mode==='tug'?`${NAMES[1-i]}掉進澡盆囉！`:'你的小豬最先變裝完成！')+'<br>'+msg(p),true);
-      else showRes(i,'差一點點！',(D.mode==='tug'?'洗了個泡泡澡，下次再拉回來！':`已經穿了 ${D.items[i]} 件，下次加油！`)+'<br>'+msg(p))});
+      if(w<0)showRes(i,'平手！',(D.mode==='build'?'兩間房子同時蓋好了！':'兩隻小豬同時變裝完成！')+'<br>'+msg(p),true);
+      else if(i===w)showRes(i,'你贏了！',({tug:`${NAMES[1-i]}掉進澡盆囉！`,hal:'你的小豬最先變裝完成！',build:'你的房子最先蓋好！'}[D.mode])+'<br>'+msg(p),true);
+      else showRes(i,'差一點點！',({tug:'洗了個泡泡澡，下次再拉回來！',hal:`已經穿了 ${D.items[i]} 件，下次加油！`,build:`已經蓋了 ${D.items[i]} 樣，下次加油！`}[D.mode])+'<br>'+msg(p))});
     duel.classList.add('ended');$('#endBtns').hidden=false},D.mode==='tug'?2400:1100);
 }
 $('#againBtn').addEventListener('click',()=>duelStart(D.mode));
