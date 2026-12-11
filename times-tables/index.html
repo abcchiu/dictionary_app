@@ -998,6 +998,20 @@ function tugMeasure(){const f=$('#field');if(!f)return;const t=$('#tp0');D.step=
   const dp=D.Q&&D.phase!=='end'?clamp(D.pos,1-WIN,WIN-1):clamp(D.pos,-WIN,WIN),sh=-dp*D.step,l=Math.max(0,sh),r=Math.min(0,sh);$('#tp0').style.translate=l+'px 0';$('#tp1').style.translate=r+'px 0';
   const rp=$('#ropeg .rope');rp.style.left=`calc(12% + ${l}px)`;rp.style.right=`calc(12% - ${r}px)`;$('#ropeg .bow').style.translate=sh+'px 0';$('#mk').style.left=(50-dp/WIN*50)+'%'}
 ro.observe($('#stage'));
+const FOCUS={tug:'#tp0,#tp1,#scene .tub',hal:'#hp0 .pigsvg,#hp1 .pigsvg',build:'#scene .it4,#scene .it1,#scene .it6,#scene .bpig',maze:'#m0pr,#m1pr,#scene .castle',apple:'#scene .cr,#scene .chz',fish:'#fb0,#fb1,#scene .bigf,#scene .cat',wolf:'#wc0,#wc1,#wend .cott,#wend .popg'};
+function bannerAt(sc,html){sc.insertAdjacentHTML('beforeend',html);const b=sc.lastElementChild,P=b.offsetParent||sc,pr=P.getBoundingClientRect();
+  let fs=parseFloat(getComputedStyle(b).fontSize);while(b.offsetWidth>pr.width-16&&fs>14){fs-=2;b.style.fontSize=fs+'px'}
+  const rect=(q,w)=>[...document.querySelectorAll(q)].map(e=>e.getBoundingClientRect()).filter(r=>r.width&&r.height).map(r=>({left:r.left,right:r.right,top:r.top,bottom:r.bottom,w}));
+  const rs=[...rect(FOCUS[D.mode]||'#none',1),...rect('#scene .nm,#scene .nm+*',.25)],M=12;
+  const fit=()=>{const bw=b.offsetWidth,bh=b.offsetHeight,sp=Math.max(0,(pr.width-bw)/2-8);let best=null;
+    for(let t=70;t<=Math.max(70,pr.height-bh-6);t+=4)for(let dx=0;dx<=sp;dx+=8)for(const sg of dx?[-1,1]:[1]){
+      const T=pr.top+t,L=pr.left+pr.width/2-bw/2+sg*dx;let o=0,c=40;
+      rs.forEach(r=>{const w=Math.min(L+bw,r.right+2)-Math.max(L,r.left-2);if(w<=0)return;const h=Math.min(T+bh,r.bottom+M)-Math.max(T,r.top-M);
+        if(h>0)o+=w*h*r.w;else if(r.w==1)c=Math.min(c,Math.max(r.top-T-bh,T-r.bottom))});
+      const sc=o*100-c+dx*.06;if(!best||sc<best.sc-1)best={o,sc,t,dx:sg*dx}}
+    return best};
+  let best=fit();const f0=fs;while(best.o>0&&fs>f0*.6){fs-=2;b.style.fontSize=fs+'px';b.style.padding='6px 18px';best=fit()}
+  b.style.top=best.t+'px';if(best.dx)b.style.left=`calc(50% + ${best.dx}px)`;return b}
 function confetti(box,n,cols){sfx('party');for(let k=0;k<n;k++){const c=document.createElement('i');c.className='cf';c.style.cssText=`left:${Math.random()*100}%;background:${cols[k%cols.length]};--dx:${((Math.random()-.5)*180).toFixed(0)}px;--r:${((Math.random()*4-2)*360).toFixed(0)}deg;--d:${(1.8+Math.random()*1.4).toFixed(2)}s;--dl:${(Math.random()*.7).toFixed(2)}s`;box.appendChild(c);setTimeout(()=>c.remove(),4200)}}
 const CONF=['#ef4b5a','#ffc53d','#13a89e','#4a9be8','#ec6f98','#7c3aed'],TEAM=['#3b82d6','#e2558a'];
 const boings=(n,d=0)=>{for(let k=0;k<n;k++)later(()=>sfx('boing'),d+k*840)};
@@ -1007,7 +1021,7 @@ function duelEnd(w,by){
   if(D.mode==='tug'&&w<0){
     store.set('tugPlays',store.get('tugPlays',0)+1);sfx('magic');
     [0,1].forEach(i=>{const t=$('#tp'+i);t.innerHTML=pigSVG({skin:SKIN[i],hw:i?'cap':'band'});t.classList.add('hop')});boings(3,200);
-    later(()=>{sc.insertAdjacentHTML('beforeend',`<div class="banner" style="--bc:#13a89e">平手！誰也沒掉下去</div>`);confetti(sc,60,CONF)},500);
+    later(()=>{bannerAt(sc,`<div class="banner" style="--bc:#13a89e">平手！誰也沒掉下去</div>`);confetti(sc,60,CONF)},500);
   }else if(D.mode==='tug'){
     store.set('tugPlays',store.get('tugPlays',0)+1);
     const l=1-w,tp=$('#tp'+l),tw=$('#tp'+w);
@@ -1021,7 +1035,7 @@ function duelEnd(w,by){
       h+=[[18,50,13],[29,55,16],[42,58,14],[56,58,15],[69,55,16],[81,50,13],[24,62,10],[75,62,10]].map(([x,y,z],k)=>`<i class="fb" style="left:${x-z/2}%;top:${y-z/2}%;width:${z}%;animation-delay:${.35+k*.06}s"></i>`).join('');
       h+=[0,1,2,3,4].map(k=>`<i class="rb" style="left:${32+k*8}%;top:52%;animation-delay:${1+k*.35}s"></i>`).join('');
       tub.insertAdjacentHTML('beforeend',h)},1300);
-    later(()=>{sc.insertAdjacentHTML('beforeend',`<div class="banner" style="--bc:${TEAM[w]}">${NAMES[w]}贏了！</div>`);confetti(sc,60,CONF)},2000);
+    later(()=>{bannerAt(sc,`<div class="banner" style="--bc:${TEAM[w]}">${NAMES[w]}贏了！</div>`);confetti(sc,60,CONF)},2000);
   }else if(D.mode==='wolf'){
     store.set('wolfPlays',store.get('wolfPlays',0)+1);const z=D.wf,E=z.E,we=$('#wend');let dur=0;
     (w<0?[0,1]:[w]).forEach(i=>{dur=Math.max(dur,wfWalk(i,z.L,true))});if(w>=0)$('#wc'+(1-w)).classList.add('sad');
@@ -1030,15 +1044,15 @@ function duelEnd(w,by){
       later(()=>{$('#wc0').classList.add('gone');we.querySelector('.cott').classList.add('shk');we.querySelector('.gmw').classList.add('gone');sfx('gulp');
         we.insertAdjacentHTML('beforeend',`<g class="popg wbub"><rect x="${(E.x-14).toFixed(1)}" y="${(E.y-42).toFixed(1)}" width="24" height="10" rx="5" fill="#fff" stroke="#7f1d1d" stroke-width=".8"/><text x="${(E.x-2).toFixed(1)}" y="${(E.y-34.6).toFixed(1)}" text-anchor="middle">啊嗚！</text></g>`)},dur+750);
       later(()=>{const g=$('#wc0');g.querySelector('svg').innerHTML=wolfSVG({full:1}).replace(/^<svg[^>]*>|<\/svg>$/g,'');wfAt(0,E.x-16,E.y+6);g.classList.remove('gone');g.classList.add('hop');we.querySelector('.wbub')?.remove();sfx('burp');boings(3,500)},dur+1900);
-      later(()=>{sc.insertAdjacentHTML('beforeend',`<div class="banner" style="--bc:${TEAM[0]}">大灰狼把奶奶吃掉了！</div>`);confetti(sc,50,CONF)},dur+2300);
-      D.wfEnd=dur+2900;
+      later(()=>{bannerAt(sc,`<div class="banner" style="--bc:${TEAM[0]}">大灰狼把奶奶吃掉了！</div>`);confetti(sc,50,CONF)},dur+2700);
+      D.wfEnd=dur+3200;
     }else{
       later(()=>{we.querySelector('.gmw').classList.add('gone');
         we.insertAdjacentHTML('beforeend',`<ellipse class="popg" cx="${(E.x-12).toFixed(1)}" cy="${(E.y+12).toFixed(1)}" rx="20" ry="4.5" fill="#fecaca" stroke="#dc2626" stroke-width=".8" stroke-dasharray="2 2"/><g transform="translate(${(E.x-12).toFixed(1)} ${(E.y+12).toFixed(1)})"><g class="popg"><ellipse cx="0" cy="0" rx="6.5" ry="1.8" fill="#fff" stroke="#d1d5db" stroke-width=".6"/><path d="M-4.5 0v-5h9v5z" fill="#fbcfe8" stroke="#db2777" stroke-width=".7"/><path d="M-4.5-5q2.25 2 4.5 0t4.5 0" fill="none" stroke="#fff" stroke-width="1"/><circle cx="0" cy="-6.4" r="1.3" fill="#dc2626"/><circle cx="-9" cy="-.6" r="1.8" fill="#d97706"/><circle cx="9" cy="-.6" r="1.8" fill="#d97706"/></g></g><g transform="translate(${(E.x-2).toFixed(1)} ${(E.y+14).toFixed(1)})"><g class="popg"><svg x="-9" y="-20" width="18" height="21" viewBox="0 0 60 70" overflow="visible">${grandmaSVG().replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg></g></g>`);
         wfAt(1,E.x-23,E.y+14);if(w<0)wfAt(0,E.x+7,E.y+14);sfx('magic')},dur+800);
       later(()=>{[1,0].forEach(i=>{if(i===1||w<0)$('#wc'+i).classList.add('eat')});sfx('chomp');let h='';for(let k=0;k<6;k++)h+=`<g transform="translate(${(E.x-22+Math.random()*24).toFixed(1)} ${(E.y-2+Math.random()*6).toFixed(1)})"><path class="hrt" style="animation-delay:${(k*.25).toFixed(2)}s" d="M0 0c-2-1.4-2.6-3-1.4-3.6.8-.4 1.3.1 1.4.6.1-.5.6-1 1.4-.6 1.2.6.6 2.2-1.4 3.6z" fill="#f43f5e"/></g>`;we.insertAdjacentHTML('beforeend',h)},dur+1600);
       later(()=>sfx('chomp'),dur+2300);
-      later(()=>{sc.insertAdjacentHTML('beforeend',`<div class="banner" style="--bc:${w<0?'#16a34a':TEAM[1]}">${w<0?'平手！大家一起吃點心':'小紅帽和奶奶一起吃點心！'}</div>`);confetti(sc,60,CONF)},dur+2000);
+      later(()=>{bannerAt(sc,`<div class="banner" style="--bc:${w<0?'#16a34a':TEAM[1]}">${w<0?'平手！大家一起吃點心':'小紅帽和奶奶一起吃點心！'}</div>`);confetti(sc,60,CONF)},dur+2000);
       D.wfEnd=dur+2700;
     }
   }else if(D.mode==='fish'){
@@ -1046,26 +1060,26 @@ function duelEnd(w,by){
     [0,1].forEach(i=>{const b=$('#fb'+i);if(w<0||i===w){b.classList.add('hop');let dr='';for(let k=0;k<14;k++){const a=Math.PI+Math.random()*Math.PI,r=40+Math.random()*60;dr+=`<i class="drop" style="left:0;top:0;--dx:${(Math.cos(a)*r).toFixed(0)}px;--dy:${(Math.sin(a)*r).toFixed(0)}px"></i>`}
         fs.insertAdjacentHTML('beforeend',`<div class="bigf ${i?'r':'l'}">${fishSVG('#facc15')}</div><div class="spl ${i?'r':'l'}">${dr}</div>`)}else b.classList.add('sad')});
     sfx('splash');later(()=>sfx(by?'magic':'fanfare'),500);boings(3,600);
-    later(()=>{sc.insertAdjacentHTML('beforeend',`<div class="banner" style="--bc:${w<0?'#1d8fd0':TEAM[w]}">${w<0?(by?'平手！釣得一樣多':'平手！一起釣滿了'):NAMES[w]+(by?'釣得比較多！':'釣滿魚了！')}</div>`);confetti(sc,60,CONF)},700);
+    later(()=>{bannerAt(sc,`<div class="banner" style="--bc:${w<0?'#1d8fd0':TEAM[w]}">${w<0?(by?'平手！釣得一樣多':'平手！一起釣滿了'):NAMES[w]+(by?'釣得比較多！':'釣滿魚了！')}</div>`);confetti(sc,60,CONF)},1400);
   }else if(D.mode==='apple'){
     store.set('applePlays',store.get('applePlays',0)+1);
     [0,1].forEach(i=>{const hp=$('#hp'+i),cr=hp.querySelector('.cr');
       if(w<0||i===w){if(D.items[i]>=D.goal){cr.classList.add('chomp');sfx('chomp');later(()=>{const c=hp.querySelector('.chz');c.classList.add('eaten');crumbs(c)},400);later(()=>{cr.classList.remove('chomp');cr.classList.add('hop')},800)}else cr.classList.add('hop')}
       else cr.classList.add('sad')});
     later(()=>sfx(by?'magic':'fanfare'),850);boings(3,900);
-    later(()=>{sc.insertAdjacentHTML('beforeend',`<div class="banner" style="--bc:${w<0?'#e11d48':TEAM[w]}">${w<0?(by?'平手！吃得一樣多':'平手！一起吃到起司'):NAMES[w]+(by?'吃得比較多！':'吃到起司了！')}</div>`);confetti(sc,60,CONF)},900);
+    later(()=>{bannerAt(sc,`<div class="banner" style="--bc:${w<0?'#e11d48':TEAM[w]}">${w<0?(by?'平手！吃得一樣多':'平手！一起吃到起司'):NAMES[w]+(by?'吃得比較多！':'吃到起司了！')}</div>`);confetti(sc,60,CONF)},900);
   }else if(D.mode==='maze'){
     store.set('mazePlays',store.get('mazePlays',0)+1);
     [0,1].forEach(i=>{if(w<0||i===w){$('#m'+i+'pr').classList.add('hop');if(!by)$('#hp'+i+' .castle').classList.add('party')}});
     sfx(by?'magic':'fanfare');fireworks(sc,6);boings(3,300);
-    later(()=>{sc.insertAdjacentHTML('beforeend',`<div class="banner" style="--bc:${w<0?'#d946ef':TEAM[w]}">${w<0?(by?'平手！走得一樣遠':'平手！一起回到城堡'):NAMES[w]+(by?'走得比較遠！':'回到城堡了！')}</div>`);confetti(sc,60,CONF)},500);
+    later(()=>{bannerAt(sc,`<div class="banner" style="--bc:${w<0?'#d946ef':TEAM[w]}">${w<0?(by?'平手！走得一樣遠':'平手！一起回到城堡'):NAMES[w]+(by?'走得比較遠！':'回到城堡了！')}</div>`);confetti(sc,60,CONF)},500);
   }else if(D.mode==='build'){
     store.set('buildPlays',store.get('buildPlays',0)+1);const bs=$('#scene .bscene');let h='';
     [0,1].forEach(i=>{const hp=$('#hp'+i);if(w<0||i===w){if(!by||D.items[i]>=8)hp.classList.add('done');else hp.querySelector('.bpig').classList.add('hop');
         for(let k=0;k<6;k++)h+=`<svg class="spark" viewBox="0 0 20 20" style="left:${(i?55:3)+Math.random()*38}%;top:${30+Math.random()*45}%;animation-delay:${(Math.random()*.8).toFixed(2)}s"><path d="${star(10,10,9)}" fill="#facc15"/></svg>`}
       else hp.classList.add('sad')});
     bs.insertAdjacentHTML('beforeend',h);sfx(by&&(w<0||D.items[w]<8)?'magic':'bell');if(by)boings(3,200);
-    later(()=>{sc.insertAdjacentHTML('beforeend',`<div class="banner" style="--bc:${w<0?'#f07b1d':TEAM[w]}">${w<0?(by?'平手！答對一樣多':'平手！兩間都蓋好了'):NAMES[w]+(by?(D.items[w]>=8?'的房子蓋好了，答對最多！':'蓋得比較多！'):'的房子蓋好了！')}</div>`);confetti(sc,60,CONF)},500);
+    later(()=>{bannerAt(sc,`<div class="banner" style="--bc:${w<0?'#f07b1d':TEAM[w]}">${w<0?(by?'平手！答對一樣多':'平手！兩間都蓋好了'):NAMES[w]+(by?(D.items[w]>=8?'的房子蓋好了，答對最多！':'蓋得比較多！'):'的房子蓋好了！')}</div>`);confetti(sc,60,CONF)},500);
   }else{
     store.set('halPlays',store.get('halPlays',0)+1);const hs=$('#scene .hscene');let h='';
     [0,1].forEach(i=>{const hp=$('#hp'+i);if(w<0||i===w){hp.querySelector('.pigsvg').classList.add(by&&D.items[i]<8?'hop':'done');h+=`<div class="spot ${i?'r':'l'}"></div>`;
@@ -1073,7 +1087,7 @@ function duelEnd(w,by){
       else hp.classList.add('sad')});
     for(let k=0;k<3;k++)h+=`<svg class="bat" viewBox="0 0 60 24" style="top:${12+k*9}%;--d:${(2.6+k*.5).toFixed(1)}s;--dl:${(k*.4).toFixed(1)}s"><path d="M30 12q-6-10-14-6-6-6-16 2 8 0 10 6 4-4 8 2 4-6 12-4zM30 12q6-10 14-6 6-6 16 2-8 0-10 6-4-4-8 2-4-6-12-4z" fill="#170f2e"/></svg>`;
     hs.insertAdjacentHTML('beforeend',h);sfx('spot');[300,1000,1700].forEach(t=>later(()=>sfx('flap'),t));if(by)boings(3,200);
-    later(()=>{sc.insertAdjacentHTML('beforeend',`<div class="banner" style="--bc:${w<0?'#7c3aed':TEAM[w]}">${w<0?(by?'平手！答對一樣多':'平手！一起變裝完成'):NAMES[w]+(by?(D.items[w]>=8?'變裝完成，答對最多！':'穿得比較多！'):'變裝完成！')}</div>`);confetti(sc,60,['#f97316','#7c3aed','#facc15','#22c55e','#ec4899'])},500);
+    later(()=>{bannerAt(sc,`<div class="banner" style="--bc:${w<0?'#7c3aed':TEAM[w]}">${w<0?(by?'平手！答對一樣多':'平手！一起變裝完成'):NAMES[w]+(by?(D.items[w]>=8?'變裝完成，答對最多！':'穿得比較多！'):'變裝完成！')}</div>`);confetti(sc,60,['#f97316','#7c3aed','#facc15','#22c55e','#ec4899'])},500);
   }
   later(()=>{sfx('win');if(w>=0)later(()=>sfx('sad'),900);
     [0,1].forEach(i=>{const p=D.p[i];
