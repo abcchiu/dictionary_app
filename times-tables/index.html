@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>九九嘉年華</title>
-<meta name="claude:search" content="九九乘法互動遊戲網頁，給小朋友在手機和平板上玩。有三個遊戲：一個人玩的小熊釣魚（只釣算式算對的魚），以及粉藍豬在左、粉紅豬在右的雙人對戰：小豬拔河、小豬萬聖變裝（答對一題穿一件裝扮）和小豬蓋房子（答對一題蓋一樣）。還有雙人公主走迷宮：公主自動走到魔法門，答對才能打開門前進。可練 1 到 10 的乘法。雙人遊戲同一題一起作答，時間到就對答案，作答時間可在首頁設定。畫面是明亮的嘉年華插畫風。">
+<meta name="claude:search" content="九九乘法互動遊戲網頁，給小朋友在手機和平板上玩。有一個人玩的小熊釣魚（只釣算式算對的魚），以及左右雙人對戰：小豬拔河、小豬萬聖變裝（答對一題穿一件裝扮）、小豬蓋房子（答對一題蓋一樣）、公主走迷宮（答對才能打開魔法門前進），還有貓咪老鼠吃起司（一題一顆蘋果，先吃到起司的獲勝）。可設定每次遊戲題數，有音樂和音效。可練 1 到 10 的乘法。雙人遊戲同一題一起作答，時間到就對答案，作答時間可在首頁設定。畫面是明亮的嘉年華插畫風。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Huninn&display=swap" rel="stylesheet">
@@ -272,6 +272,32 @@ footer{color:var(--mut);font-size:13px;text-align:center;margin-top:26px}
 .bat{position:absolute;left:0;width:11%;animation:batf var(--d) linear var(--dl) both;pointer-events:none}
 @keyframes batf{from{transform:translate(-30cqw,0)}25%{transform:translate(15cqw,-4cqh)}50%{transform:translate(50cqw,3cqh)}75%{transform:translate(85cqw,-3cqh)}to{transform:translate(130cqw,0)}}
 
+/* ---------- cat & mouse apples ---------- */
+.ascene{position:absolute;inset:0;background:repeating-conic-gradient(#fbd5d5 0 25%,#fff7f2 0 50%) 0 0/44px 44px}
+.ascene .cap{position:absolute;top:14px;left:60px;right:60px;text-align:center;color:#9f1239;font-weight:700;font-size:clamp(14px,4cqmin,20px);text-shadow:0 0 6px #fff,0 0 6px #fff}
+.ab{position:absolute;top:46px;bottom:8px;width:48%;display:flex;flex-direction:column;align-items:center;gap:4px;background:#fffdf7e6;border:3px solid #f3d9c4;border-radius:22px;padding:6px 4px}
+.ab.l{left:1%}.ab.r{right:1%}
+.agw{position:relative;flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center}
+.ag{display:grid;justify-content:center}
+.ab.r .ag{direction:rtl}
+.ac{position:relative;display:grid;place-items:center}
+.ac>svg{width:94%;height:94%;overflow:visible}
+.ac .core,.ac .bit{display:none}.ac.eaten .full,.ac.eaten .whole{display:none}.ac.eaten .core,.ac.eaten .bit{display:inline}
+.ac.eaten>svg{animation:bite .35s ease-out}
+@keyframes bite{from{transform:scale(1.18)}}
+.cr{position:absolute;left:0;top:0;width:calc(var(--cs,60px)*.95);transition:transform .45s ease-in-out;z-index:3;pointer-events:none}
+.cr svg{width:100%;height:auto;display:block;overflow:visible;transform-origin:50% 100%}
+.cr .mo2{display:none}.cr.chomp .mo2{display:inline}.cr.chomp .mo1{display:none}
+.cr.chomp svg{animation:chomp .16s ease-in-out infinite alternate}
+@keyframes chomp{to{transform:scale(1.06,.92) rotate(-4deg)}}
+.cr.hop svg{animation:hop .42s ease-in-out infinite alternate}
+.cr.sad svg{transition:transform .6s;transform:translateY(4%) rotate(-7deg) scale(.95)}
+.crumb{position:absolute;left:50%;top:40%;width:9px;height:9px;margin:-4px;background:#facc15;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:crumb .75s ease-out forwards;pointer-events:none;z-index:4}
+@keyframes crumb{to{transform:translate(var(--dx),var(--dy)) rotate(200deg);opacity:0}}
+.ab .nm{color:#7c2d12;font-weight:700;font-size:clamp(13px,3.6cqmin,18px);white-space:nowrap}
+.a-apple>.ac{position:absolute}.a-apple>div>svg{width:100%;height:auto;display:block}
+.a-apple{background:repeating-conic-gradient(#fbd5d5 0 25%,#fff7f2 0 50%) 0 0/28px 28px}
+.game[data-g=apple] .go{background:#e11d48;box-shadow:0 4px 0 #9f1239}
 /* ---------- princess maze ---------- */
 .wall{fill:none;stroke:#3f9b45;stroke-width:2.8;stroke-linecap:round}
 .wall2{fill:none;stroke:#7bd36c;stroke-width:1;stroke-linecap:round}
@@ -337,7 +363,7 @@ footer{color:var(--mut);font-size:13px;text-align:center;margin-top:26px}
       <button class="ib" id="musBtn" aria-label="音樂開關" title="背景音樂"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/><path class="x" d="M3 3l18 18"/></svg></button>
     </div>
   </header>
-  <p class="sub">一邊玩一邊練九九乘法（還有 10 的乘法）！一個人釣魚，兩個人拔河、萬聖變裝、蓋房子、走迷宮。</p>
+  <p class="sub">一邊玩一邊練九九乘法（還有 10 的乘法）！一個人釣魚，兩個人拔河、萬聖變裝、蓋房子、走迷宮、貓咪老鼠吃起司。</p>
 
   <section class="panel">
     <div class="row"><h2>練哪幾個數字的乘法？</h2><button class="lnk" id="allBtn">全部取消</button></div>
@@ -385,6 +411,13 @@ footer{color:var(--mut);font-size:13px;text-align:center;margin-top:26px}
         <p>答對一題蓋一樣，看哪隻豬先把房子蓋好</p>
         <p class="stat" id="buildStat">還沒有蓋好的房子</p>
         <div class="meta"><span class="tag">左右對戰</span><button class="go" data-go="build">開始蓋房子 →</button></div>
+      </article>
+      <article class="game" data-g="apple">
+        <div class="art a-apple" id="artApple"></div>
+        <h3>貓咪老鼠吃起司</h3>
+        <p>兩個人比賽：一題一顆蘋果，答對就吃掉，先吃到起司的獲勝</p>
+        <p class="stat" id="appleStat">還沒有吃到起司</p>
+        <div class="meta"><span class="tag">左右對戰</span><button class="go" data-go="apple">開始吃蘋果 →</button></div>
       </article>
     </div>
   </section>
@@ -565,7 +598,8 @@ const SFX={bang(){noise(.1,.35);tone(170,0,.12,'square',.07);tone(170,.16,.12,'s
  timeup(){tone(523,0,.14,'square',.07);tone(392,.16,.32,'square',.07)},
  reel(){for(let i=0;i<8;i++)tone(1700,.1+i*.06,.02,'square',.035)},
  plop(){tone(800,0,.12,'sine',.12,220);noise(.12,.08,0,2500)},
- drip(){tone(1200,0,.06,'sine',.06,600)}};
+ drip(){tone(1200,0,.06,'sine',.06,600)},
+ chomp(){for(let k=0;k<3;k++){noise(.07,.3,k*.13,1600);tone(170,k*.13,.06,'square',.05,110)}}};
 const sfx=n=>{if(sfxOn)try{SFX[n]()}catch(e){}};
 const MEL=[523,0,659,784,659,0,587,698,880,0,698,587,523,659,784,1047,988,0,784,659,698,587,494,0];let mt=null,mi=0,thm='home';
 const THM={home:{ms:230,w:'triangle',m:MEL},
@@ -573,6 +607,7 @@ const THM={home:{ms:230,w:'triangle',m:MEL},
  tug:{ms:160,w:'square',m:[392,392,523,0,392,392,523,0,440,440,587,0,523,494,440,392,349,349,440,0,349,349,440,0,392,440,494,523,587,0,523,0],g:.022},
  hal:{ms:240,w:'triangle',m:[440,0,523,0,659,0,622,0,587,0,523,0,494,0,415,0,440,0,0,523,0,0,659,0,831,0,784,0,659,0,0,0],bw:'sawtooth',bg:.025},
  build:{ms:180,w:'square',m:[523,659,784,659,523,0,523,0,587,698,880,698,587,0,587,0,659,784,988,784,659,0,659,0,784,0,659,0,523,0,0,0],g:.022},
+ apple:{ms:190,w:'triangle',m:[659,0,784,659,523,0,587,0,659,784,880,0,784,0,659,0,587,0,659,587,523,0,494,0,523,659,784,1047,784,0,0,0]},
  maze:{ms:250,w:'sine',m:[784,0,988,1175,988,0,784,0,880,0,1047,1319,1047,0,880,0,698,0,880,1047,880,0,698,0,784,0,659,0,587,0,0,0],g:.05}};
 function startMusic(){const T=THM[thm];if(mt||!musicOn||!T||!actx())return;mi=0;mt=setInterval(()=>{if(!ac||ac.state!=='running')return;const m=T.m,f=m[mi%m.length];if(f)tone(f,0,T.ms/1000*1.1,T.w,T.g||.035);if(mi%4===0){const r=m.slice(mi%m.length,mi%m.length+4).find(x=>x)||m[0];tone(r/2,0,T.ms/1000*3.5,T.bw||'sine',T.bg||.04)}mi++},T.ms)}
 function stopMusic(){clearInterval(mt);mt=null}
@@ -598,11 +633,12 @@ $('#timeSeg').addEventListener('click',e=>{const b=e.target.closest('button');if
 $('#nums').addEventListener('click',e=>{const b=e.target.closest('.nb');if(!b)return;const n=+b.dataset.n;nums=nums.includes(n)?nums.filter(x=>x!==n):[...nums,n].sort();store.set('nums',nums);sfx('tick');paintNums()});
 $('#allBtn').addEventListener('click',()=>{nums=nums.length?[]:[1,2,3,4,5,6,7,8,9,10];store.set('nums',nums);sfx('tick');paintNums()});
 function paintStats(){
-  const best=store.get('fishBest',0),fp=store.get('fishPlays',0),tp=store.get('tugPlays',0),hp=store.get('halPlays',0),bp=store.get('buildPlays',0),mp=store.get('mazePlays',0);
+  const best=store.get('fishBest',0),fp=store.get('fishPlays',0),tp=store.get('tugPlays',0),hp=store.get('halPlays',0),bp=store.get('buildPlays',0),mp=store.get('mazePlays',0),ap=store.get('applePlays',0);
   $('#fishTag').textContent=best?`最佳紀錄 ${best} 條`:'還沒有紀錄';
   $('#fishStat').innerHTML=(fp?`已經出海 <b>${fp}</b> 次・`:'')+(qCount?`釣到 ${qCount} 條就結束`:'60 秒內，看你能釣幾條');
   $('#tugStat').innerHTML=tp?`小豬已洗過 <b>${tp}</b> 次澡`:'還沒有小豬洗過澡';
   $('#mazeStat').innerHTML=mp?`公主已經走出 <b>${mp}</b> 次迷宮`:'還沒有公主走出迷宮';
+  $('#appleStat').innerHTML=ap?`已經吃到 <b>${ap}</b> 次起司`:'還沒有吃到起司';
   $('#buildStat').innerHTML=bp?`已經蓋好 <b>${bp}</b> 間房子`:'還沒有蓋好的房子';
   $('#halStat').innerHTML=hp?`已經舉辦 <b>${hp}</b> 場變裝秀`:'還沒有小豬變裝過';
 }
@@ -629,6 +665,7 @@ $('#helpBtn').addEventListener('click',()=>openModal(`<h2>怎麼玩？</h2>
 <h3>公主走迷宮（2 人）</h3><p>左邊是藍公主，右邊是粉紅公主，兩人走一樣的迷宮。公主會自己走到下一道魔法門前，然後一起作答。對答案時，答對的公主打開魔法門、走到下一道門；先打開全部魔法門回到城堡的公主獲勝！題數選「不限」時有 6 道門；選了題數，門的數量就跟題數一樣。</p>
 <h3>小豬拔河（2 人）</h3><p>左邊是粉藍豬，右邊是粉紅豬，兩人看同一題、各自選一個答案。時間到（或兩人都選好）就一起對答案：答對的小豬把繩子拉過來一格，兩隻都答對就看誰比較快。先把對方拉進澡盆就贏了！</p>
 <h3>小豬萬聖變裝（2 人）</h3><p>一樣左右對戰、同一題一起作答。對答案時，答對的小豬就穿上一件裝扮：${ITEMS.join('、')}。先穿完 8 件的小豬獲勝！</p>
+<h3>貓咪老鼠吃起司（2 人）</h3><p>左邊是小貓咪，右邊是小老鼠，各有一盤蘋果，一題就是一顆蘋果。對答案時，答對的就吃掉一顆蘋果；先把蘋果吃完、吃到盤子最後的起司就獲勝！題數選「不限」時有 10 顆蘋果；選了題數，蘋果數量就跟題數一樣。</p>
 <h3>小豬蓋房子（2 人）</h3><p>一樣左右對戰。對答案時，答對的小豬就蓋上一樣：${PIECES.join('、')}。先把房子蓋好的小豬獲勝！</p>
 <h3>作答時間</h3><p>雙人遊戲每題的作答時間可以在首頁設定（5～20 秒）。</p>
 <h3>每次遊戲題數</h3><p>選「不限」時，雙人遊戲比到有人完成，釣魚玩 60 秒。選 10～30 題時，雙人遊戲一定出滿題數，最後進度比較多的獲勝：拔河看繩子偏向哪邊；變裝、蓋房子完成後，再答對可以多拿星星；迷宮的魔法門數量跟題數一樣。釣魚則是釣到這麼多條魚就結束，不限時間。</p>
@@ -662,7 +699,7 @@ sea.addEventListener('pointerdown',e=>{if(!F.run)return;sfx('drip');F.drag=true;
 sea.addEventListener('pointermove',e=>{if(F.run&&F.drag)fTarget(e)});
 ['pointerup','pointercancel'].forEach(t=>sea.addEventListener(t,()=>F.drag=false));
 document.addEventListener('keydown',e=>{if(!F.run)return;const m={ArrowLeft:[-40,0],ArrowRight:[40,0],ArrowUp:[0,-40],ArrowDown:[0,40]}[e.key];if(!m)return;e.preventDefault();F.tx=clamp(F.tx+m[0],16,F.W-16);F.ty=clamp(F.ty+m[1],F.top+10,F.H-40)});
-const ro=new ResizeObserver(()=>{if(F.run){fMeasure();F.tx=clamp(F.tx,16,F.W-16);F.ty=clamp(F.ty,F.top+10,F.H-40)}if(typeof D!=='undefined'&&D.mode==='tug')tugMeasure()});ro.observe(sea);
+const ro=new ResizeObserver(()=>{if(F.run){fMeasure();F.tx=clamp(F.tx,16,F.W-16);F.ty=clamp(F.ty,F.top+10,F.H-40)}if(typeof D!=='undefined'){if(D.mode==='tug')tugMeasure();if(D.mode==='apple')appleMeasure()}});ro.observe(sea);
 function fToast(msg,cls){const t=$('#ftoast');t.textContent=msg;t.className='ftoast show '+cls;clearTimeout(F.tt);F.tt=setTimeout(()=>t.className='ftoast',1500)}
 function fFloat(x,y,txt,col){const d=document.createElement('div');d.className='float';d.style.cssText=`left:${x}px;top:${y}px;color:${col}`;d.textContent=txt;sea.appendChild(d);setTimeout(()=>d.remove(),950)}
 function move(px,py,qx,qy,sp){const dx=qx-px,dy=qy-py,d=Math.hypot(dx,dy);return d<=sp||d<.001?[qx,qy,true]:[px+dx/d*sp,py+dy/d*sp,false]}
@@ -701,6 +738,45 @@ function fishEnd(){
 }
 
 /* ---------- princess maze ---------- */
+function appleSVG(){return `<svg viewBox="0 0 60 60" aria-hidden="true"><ellipse cx="30" cy="55" rx="17" ry="3.2" fill="#00000022"/>
+  <g class="full"><path d="M30 17c-6-5-20-4-22 9-2 12 6 26 14 27 4 .5 5-1.5 8-1.5s4 2 8 1.5c8-1 16-15 14-27-2-13-16-14-22-9z" fill="#ef4444" stroke="#b91c1c" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M16 25q2-6 8-7.5" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".6"/><circle cx="15" cy="31" r="1.6" fill="#fff" opacity=".6"/>
+  <path d="M30 17q0-6 3-10" stroke="#7c4a1e" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M33 11q8-6 13-1-6 5-13 1z" fill="#4ade80" stroke="#16a34a" stroke-width="1.5" stroke-linejoin="round"/></g>
+  <g class="core"><path d="M21 18q9-5 18 0l-3 5H24z" fill="#ef4444" stroke="#b91c1c" stroke-width="1.6" stroke-linejoin="round"/><path d="M21 51q9 5 18 0l-3-5H24z" fill="#ef4444" stroke="#b91c1c" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M24 23c-3 3-5 5-3 8s2 5 0 8 1 5 3 7h12c2-2 5-4 3-7s-2-5 0-8 0-5-3-8z" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.6" stroke-linejoin="round"/>
+  <ellipse cx="27.5" cy="34" rx="1.6" ry="2.4" fill="#7c4a1e"/><ellipse cx="32.5" cy="34" rx="1.6" ry="2.4" fill="#7c4a1e"/><path d="M30 18q0-6 3-10" stroke="#7c4a1e" stroke-width="2.6" fill="none" stroke-linecap="round"/></g></svg>`}
+function cheeseSVG(){return `<svg viewBox="0 0 60 60" aria-hidden="true"><ellipse cx="31" cy="53" rx="23" ry="3.5" fill="#00000022"/>
+  <g class="whole"><path d="M6 31 36 15l19 15z" fill="#fde68a" stroke="#d97706" stroke-width="2" stroke-linejoin="round"/><path d="M6 31h49v19H6z" fill="#fbbf24" stroke="#d97706" stroke-width="2" stroke-linejoin="round"/>
+  <circle cx="16" cy="41" r="3.6" fill="#f59e0b"/><circle cx="31" cy="38" r="2.6" fill="#f59e0b"/><circle cx="44" cy="44" r="3.2" fill="#f59e0b"/><circle cx="24" cy="46.5" r="1.8" fill="#f59e0b"/><ellipse cx="35" cy="24" rx="3.2" ry="1.6" fill="#f59e0b"/></g>
+  <g class="bit"><path d="M6 31 36 15l3 3c-3 3-3 7-1 12z" fill="#fde68a" stroke="#d97706" stroke-width="2" stroke-linejoin="round"/><path d="M6 31h32c-3 3-3 6 0 9-3 3-3 7 0 10H6z" fill="#fbbf24" stroke="#d97706" stroke-width="2" stroke-linejoin="round"/>
+  <circle cx="16" cy="41" r="3.6" fill="#f59e0b"/><circle cx="28" cy="38" r="2.4" fill="#f59e0b"/><circle cx="24" cy="46.5" r="1.8" fill="#f59e0b"/></g></svg>`}
+function catSVG(){return `<svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="95" rx="25" ry="4" fill="#00000026"/>
+  <path d="M68 86q24-2 18-26" stroke="#f59e0b" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M68 86q24-2 18-26" stroke="#c2730a" stroke-width="2" fill="none" stroke-linecap="round" stroke-dasharray="4 7"/>
+  <ellipse cx="50" cy="77" rx="22" ry="18" fill="#fbbf24" stroke="#c2730a" stroke-width="2.5"/><ellipse cx="50" cy="81" rx="12" ry="11" fill="#fff7e6"/>
+  <ellipse cx="40" cy="93" rx="7" ry="4.5" fill="#fff7e6" stroke="#c2730a" stroke-width="2"/><ellipse cx="60" cy="93" rx="7" ry="4.5" fill="#fff7e6" stroke="#c2730a" stroke-width="2"/>
+  <path d="M23 34 25 8l20 15zM77 34 75 8 55 23z" fill="#fbbf24" stroke="#c2730a" stroke-width="2.5" stroke-linejoin="round"/><path d="M27 27 28 15l9 8zM73 27l-1-12-9 8z" fill="#fda4af"/>
+  <ellipse cx="50" cy="44" rx="30" ry="25" fill="#fbbf24" stroke="#c2730a" stroke-width="2.5"/>
+  <path d="M44 22q6 4 12 0M46.5 28q3.5 2 7 0" stroke="#d97706" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+  <ellipse cx="39" cy="45" rx="5" ry="6" fill="#2b1d14"/><ellipse cx="61" cy="45" rx="5" ry="6" fill="#2b1d14"/><circle cx="40.6" cy="42.6" r="1.9" fill="#fff"/><circle cx="62.6" cy="42.6" r="1.9" fill="#fff"/>
+  <ellipse cx="31" cy="54" rx="5" ry="3" fill="#fb7185" opacity=".5"/><ellipse cx="69" cy="54" rx="5" ry="3" fill="#fb7185" opacity=".5"/>
+  <path d="M47 51h6l-3 3z" fill="#f472b6" stroke="#be185d" stroke-width="1" stroke-linejoin="round"/>
+  <path class="mo1" d="M44 56q3 3 6 0q3 3 6 0" stroke="#2b1d14" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <g class="mo2"><path d="M44 55q6 12 12 0z" fill="#9f1239" stroke="#2b1d14" stroke-width="1.6" stroke-linejoin="round"/><path d="M47 60q3 3 6 0" fill="#fb7185"/></g>
+  <path d="M30 51l-15-3M30 55H14M70 51l15-3M70 55h16" stroke="#2b1d14" stroke-width="1.4" stroke-linecap="round"/>
+  <path d="M30 64q20 9 40 0" stroke="#3b82f6" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="50" cy="69" r="4.2" fill="#facc15" stroke="#ca8a04" stroke-width="1.6"/></svg>`}
+function mouseSVG(){return `<svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="95" rx="24" ry="4" fill="#00000026"/>
+  <path d="M68 88q24 2 20-18q-2-9 7-11" stroke="#f4a3bd" stroke-width="3.6" fill="none" stroke-linecap="round"/>
+  <ellipse cx="50" cy="77" rx="20" ry="17" fill="#b8bec9" stroke="#6b7280" stroke-width="2.5"/><ellipse cx="50" cy="81" rx="11" ry="10" fill="#eef0f4"/>
+  <ellipse cx="41" cy="93" rx="6.5" ry="4" fill="#fbcfe0" stroke="#be7c95" stroke-width="2"/><ellipse cx="59" cy="93" rx="6.5" ry="4" fill="#fbcfe0" stroke="#be7c95" stroke-width="2"/>
+  <circle cx="25" cy="24" r="17" fill="#b8bec9" stroke="#6b7280" stroke-width="2.5"/><circle cx="25" cy="24" r="10.5" fill="#f9a8c4"/><circle cx="75" cy="24" r="17" fill="#b8bec9" stroke="#6b7280" stroke-width="2.5"/><circle cx="75" cy="24" r="10.5" fill="#f9a8c4"/>
+  <ellipse cx="50" cy="47" rx="27" ry="23" fill="#b8bec9" stroke="#6b7280" stroke-width="2.5"/>
+  <path d="M75 10l-9-6v13zM75 10l9-6v13z" fill="#ec4899" stroke="#9d174d" stroke-width="1.6" stroke-linejoin="round"/><circle cx="75" cy="10" r="3" fill="#f472b6" stroke="#9d174d" stroke-width="1.4"/>
+  <ellipse cx="40" cy="46" rx="4.6" ry="5.6" fill="#1f2430"/><ellipse cx="60" cy="46" rx="4.6" ry="5.6" fill="#1f2430"/><circle cx="41.5" cy="43.8" r="1.8" fill="#fff"/><circle cx="61.5" cy="43.8" r="1.8" fill="#fff"/>
+  <ellipse cx="32" cy="55" rx="4.6" ry="2.8" fill="#fb7185" opacity=".55"/><ellipse cx="68" cy="55" rx="4.6" ry="2.8" fill="#fb7185" opacity=".55"/>
+  <circle cx="50" cy="53" r="3.6" fill="#f472b6" stroke="#9d174d" stroke-width="1.2"/>
+  <path class="mo1" d="M45 58q2.5 2.5 5 0q2.5 2.5 5 0" stroke="#1f2430" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <g class="mo2"><path d="M45 57q5 10 10 0z" fill="#9f1239" stroke="#1f2430" stroke-width="1.6" stroke-linejoin="round"/><path d="M47.5 57.5h5v3.4h-5z" fill="#fff"/></g>
+  <path d="M33 53l-14-4M33 57H18M67 53l14-4M67 57h15" stroke="#4b5563" stroke-width="1.3" stroke-linecap="round"/></svg>`}
 function princessSVG(o={}){const dr=o.dr||'#f9a8d4',dd=o.dd||'#db2777',hr=o.hr||'#f6c453',hd=o.hd||'#d79b22';return `<svg viewBox="0 0 100 120" aria-hidden="true">
   <path d="M22 44q-4 26 4 34h48q8-8 4-34z" fill="${hr}" stroke="${hd}" stroke-width="2.5" stroke-linejoin="round"/>
   <path d="M32 70q18-10 36 0l15 40q-33 12-66 0z" fill="${dr}" stroke="${dd}" stroke-width="2.5" stroke-linejoin="round"/>
@@ -753,24 +829,29 @@ function mazeSVG(m,gates=[],stars=[],pre='',po={}){
 }
 function fireworks(box,n){const r=box.getBoundingClientRect();for(let k=0;k<n;k++)setTimeout(()=>{const f=document.createElement('div');f.className='fw';f.style.left=(10+Math.random()*80)+'%';f.style.top=(10+Math.random()*55)+'%';
   const c=CONF[k%CONF.length];f.innerHTML=Array.from({length:14},(_,i)=>`<i style="--a:${i*360/14}deg;--c:${c};--r:${(40+Math.random()*30).toFixed(0)}px"></i>`).join('');box.appendChild(f);sfx('pop');setTimeout(()=>f.remove(),1100)},k*280)}
+$('#artApple').innerHTML=`<div style="left:3%;bottom:8%;width:22%">${catSVG()}</div><div style="right:3%;bottom:8%;width:20%">${mouseSVG()}</div>`+[0,1].map(k=>`<div class="ac${k<1?' eaten':''}" style="left:${25+k*10.5}%;bottom:14%;width:11%;aspect-ratio:1">${appleSVG()}</div>`).join('')+`<div class="ac" style="left:39%;top:12%;width:22%;aspect-ratio:1">${cheeseSVG()}</div>`+[0,1].map(k=>`<div class="ac${k<1?' eaten':''}" style="right:${25+k*10.5}%;bottom:14%;width:11%;aspect-ratio:1">${appleSVG()}</div>`).join('');
 {const m=genMaze(9,5);$('#artMaze').innerHTML=mazeSVG(m,[m.path[6],m.path[14]],[]).replace(/ id="[^"]*"/g,'');}
 
 /* ---------- duel ---------- */
 let NAMES=['粉藍豬','粉紅豬'];const SKIN=['blue','pink'],CHECK=2600,MZS={6:[6,8],10:[6,8],15:[7,10],20:[8,11],30:[10,13]},PRC=[{dr:'#93c5fd',dd:'#2563eb',hr:'#a0622d',hd:'#6b3d17'},{}];
 const D={mode:'',run:false,phase:'',timers:[],p:[]};const duel=$('#duel');const pl=i=>duel.querySelector(`.pl[data-i="${i}"]`);
 const later=(fn,ms)=>{const t=setTimeout(fn,ms);D.timers.push(t);return t};
-function setPlayers(mode){NAMES=mode==='maze'?['藍公主','粉紅公主']:['粉藍豬','粉紅豬'];[0,1].forEach(i=>{pl(i).querySelector('.nmx').textContent=NAMES[i];pl(i).querySelector('.av').innerHTML=mode==='maze'?princessSVG(PRC[i]).replace(/viewBox="[^"]*"/,'viewBox="22 4 56 66"'):pigSVG({skin:SKIN[i]}).replace(/viewBox="[^"]*"/,'viewBox="24 2 72 84"')})}
+function setPlayers(mode){NAMES=mode==='maze'?['藍公主','粉紅公主']:mode==='apple'?['小貓咪','小老鼠']:['粉藍豬','粉紅豬'];[0,1].forEach(i=>{pl(i).querySelector('.nmx').textContent=NAMES[i];pl(i).querySelector('.av').innerHTML=mode==='apple'?(i?mouseSVG():catSVG()).replace(/viewBox="[^"]*"/,'viewBox="12 4 76 70"'):mode==='maze'?princessSVG(PRC[i]).replace(/viewBox="[^"]*"/,'viewBox="22 4 56 66"'):pigSVG({skin:SKIN[i]}).replace(/viewBox="[^"]*"/,'viewBox="24 2 72 84"')})}
 setPlayers('tug');
 const pumpkin=`<svg viewBox="0 0 60 50" aria-hidden="true"><ellipse cx="30" cy="30" rx="27" ry="19" fill="#f97316" stroke="#c2410c" stroke-width="2"/><path d="M30 12q2-8 8-9" stroke="#3f6212" stroke-width="3" fill="none"/><path d="M17 26l5-7 5 7zM33 26l5-7 5 7zM16 34q14 9 28 0l-4 4-3-3-4 4-3-4-4 4-3-3z" fill="#3b1d0a"/></svg>`;
 function setBar(i,f){const t=pl(i).querySelector('.tm');t.firstElementChild.style.width=(f*100)+'%';t.classList.toggle('low',f<.3)}
 function duelStart(mode){
-  D.timers.forEach(clearTimeout);D.timers=[];Object.assign(D,{mode,run:false,phase:'',pos:0,items:[0,0],next:maker(),T:ansTime,Q:qCount,round:0,goal:mode==='maze'?(qCount||6):8});setPlayers(mode);
+  D.timers.forEach(clearTimeout);D.timers=[];Object.assign(D,{mode,run:false,phase:'',pos:0,items:[0,0],next:maker(),T:ansTime,Q:qCount,round:0,goal:mode==='maze'?(qCount||6):mode==='apple'?(qCount||10):8});setPlayers(mode);
   D.p=[0,1].map(()=>({pick:null,t:0,ok:0,bad:0,miss:0}));
   duel.className='screen '+mode;show('duel');$('#endBtns').hidden=true;
   [0,1].forEach(i=>{const h=pl(i);setRnd(i);h.classList.remove('done');h.querySelector('.q').textContent='準備…';h.querySelector('.ch').innerHTML='';h.querySelector('.info').textContent='';setBar(i,1)});
   if(mode==='tug'){
     $('#scene').innerHTML=`<div class="field" id="field"><div class="cloud"></div><div class="cloud"></div><div class="sign">小豬澡堂</div><div class="bush"></div><div class="tub">${tubSVG()}</div><div class="ropeg" id="ropeg"><div class="rope"></div><div class="bow">${bowSVG}</div><div class="tp l" id="tp0">${pigSVG({skin:'blue',hw:'band',pull:1,sweat:1})}</div><div class="tp r" id="tp1">${pigSVG({hw:'cap',pull:1,sweat:1})}</div></div><div class="meter"><i id="mk"></i></div></div>`;
     tugMeasure();
+  }else if(mode==='apple'){
+    const N=D.goal;D.ap=[0,0];
+    $('#scene').innerHTML=`<div class="ascene"><div class="cap">一題一顆蘋果，先吃到起司的獲勝！</div>${[0,1].map(i=>`<div class="ab ${i?'r':'l'}" id="hp${i}"><div class="agw"><div class="ag">${Array.from({length:N},()=>`<div class="ac">${appleSVG()}</div>`).join('')}<div class="ac chz">${cheeseSVG()}</div></div><div class="cr">${i?mouseSVG():catSVG()}</div></div><div class="nm">${NAMES[i]}・<span class="cnt">0</span>/${N}</div></div>`).join('')}</div>`;
+    appleMeasure();
   }else if(mode==='maze'){
     const GM=D.goal,[mc,mr]=MZS[GM]||[6,8];let m=null;for(let t=0;t<80;t++){const x=genMaze(mc,mr);if(!m||x.path.length>m.path.length)m=x;if(m.path.length>=GM*2+4)break}
     const L=m.path.length,gi=[];for(let k=0;k<GM;k++)gi.push(Math.round((k+1)*(L-1)/(GM+1)));
@@ -789,7 +870,7 @@ function duelStart(mode){
 }
 function setRnd(i){pl(i).querySelector('.who small').textContent=D.Q&&D.round?`第 ${D.round}/${D.Q} 題`:(i?'右邊':'左邊')}
 function showRes(i,big,small,win){const r=pl(i).querySelector('.res');r.hidden=false;r.className='res'+(win?' win':'');r.innerHTML=`<b>${big}</b>${small?`<span>${small}</span>`:''}`}
-function askInfo(i){if(D.mode==='tug'){const lead=i===0?D.pos:-D.pos;if(D.Q)return lead>0?`領先 ${lead} 格，撐到最後就贏了！`:lead<0?`落後 ${-lead} 格，加油拉回來！`:'答對又最快，就能拉一格！';return lead>0?`領先 ${lead} 格，再 ${WIN-lead} 格就贏了！`:lead<0?`落後 ${-lead} 格，加油拉回來！`:'答對又最快，就能拉一格！'}if(D.mode!=='maze'&&D.items[i]>=8)return D.mode==='hal'?'全部穿好了！答對可以多拿星星':'房子蓋好了！答對可以多拿星星';return D.mode==='hal'?`答對就穿上：${ITEMS[D.items[i]]}`:D.mode==='maze'?`答對就能打開第 ${D.items[i]+1} 道魔法門`:`答對就蓋：${PIECES[D.items[i]]}`}
+function askInfo(i){if(D.mode==='tug'){const lead=i===0?D.pos:-D.pos;if(D.Q)return lead>0?`領先 ${lead} 格，撐到最後就贏了！`:lead<0?`落後 ${-lead} 格，加油拉回來！`:'答對又最快，就能拉一格！';return lead>0?`領先 ${lead} 格，再 ${WIN-lead} 格就贏了！`:lead<0?`落後 ${-lead} 格，加油拉回來！`:'答對又最快，就能拉一格！'}if(D.mode==='apple')return D.items[i]+1>=D.goal?'答對吃掉最後一顆，就能吃起司！':`答對就能吃第 ${D.items[i]+1} 顆蘋果`;if(D.mode!=='maze'&&D.items[i]>=8)return D.mode==='hal'?'全部穿好了！答對可以多拿星星':'房子蓋好了！答對可以多拿星星';return D.mode==='hal'?`答對就穿上：${ITEMS[D.items[i]]}`:D.mode==='maze'?`答對就能打開第 ${D.items[i]+1} 道魔法門`:`答對就蓋：${PIECES[D.items[i]]}`}
 function nextRound(){
   if(!D.run)return;[D.a,D.b]=D.next();D.ans=D.a*D.b;D.phase='ask';D.round++;const opts=options(D.a,D.b);
   [0,1].forEach(i=>{const p=D.p[i],h=pl(i);p.pick=null;p.t=0;h.classList.remove('done');
@@ -821,6 +902,7 @@ function check(){
     else if(p.pick===null)m=`時間到！答案是 ${n}`;
     else if(!c[i])m=`答錯了，答案是 ${n}`;
     else if(D.mode==='tug')m=win[i]?(c[1-i]?'都答對！你比較快，拉一格！':'答對了！拉過來一格！'):'答對了！可是對手快一點點';
+    else if(D.mode==='apple')m=D.items[i]+1>=D.goal?'答對了！衝向起司！':'答對了！吃掉一顆蘋果！';
     else if(D.mode!=='maze'&&D.items[i]>=8)m='答對了！多拿一顆星！';
     else m=D.mode==='hal'?`答對了！穿上${ITEMS[D.items[i]]}！`:D.mode==='maze'?(D.items[i]+1>=D.goal?'答對了！衝向城堡！':'答對了！魔法門打開了！'):`答對了！蓋好${PIECES[D.items[i]]}！`;
     h.querySelector('.info').textContent=m});
@@ -828,13 +910,19 @@ function check(){
   later(()=>{
     const last=D.Q&&D.round>=D.Q;
     if(D.mode==='tug'){if(win[0]||win[1]){D.pos+=win[0]?1:-1;tugMeasure();sfx('pull')}if(!D.Q&&Math.abs(D.pos)>=WIN)return duelEnd(D.pos>0?0:1);if(last)return later(()=>duelEnd(D.pos>0?0:D.pos<0?1:-1,true),500)}
-    else{let dur=0;[0,1].forEach(i=>{if(win[i])dur=Math.max(dur,dress(i)||0)});const f=D.items.map(k=>k>=D.goal&&(!D.Q||D.mode==='maze'));let r=null,by=false;if(f[0]||f[1])r=f[0]&&f[1]?-1:f[0]?0:1;else if(last){by=true;const [a,b]=D.items;r=a>b?0:b>a?1:-1}
+    else{let dur=0;[0,1].forEach(i=>{if(win[i])dur=Math.max(dur,dress(i)||0)});const f=D.items.map(k=>k>=D.goal&&(!D.Q||D.mode==='maze'||D.mode==='apple'));let r=null,by=false;if(f[0]||f[1])r=f[0]&&f[1]?-1:f[0]?0:1;else if(last){by=true;const [a,b]=D.items;r=a>b?0:b>a?1:-1}
       if(r!==null)return later(()=>duelEnd(r,by),dur?dur+250:by?500:0)}
     later(nextRound,CHECK-400)},400);
 }
 function walkTo(i,t){const z=D.mz,dur=Math.abs(t-z.at[i])*140;z.tg[i]=t;if(z.go[i])return dur;z.go[i]=1;const st=()=>{const a=z.at[i],g=z.tg[i];if(a===g){z.go[i]=0;return}const n=a<g?a+1:a-1;z.at[i]=n;mzPlace(i,z.ms[i].path[n],z.ms[i].path[a]);later(st,140)};st();return dur}
 function mzPlace(i,c,prev){const m=D.mz.ms[i],pre='m'+i,pr=$('#'+pre+'pr');if(!pr)return;pr.style.transform=`translate(${c%m.C*10}px,${(c/m.C|0)*10}px)`;sfx('step');const dx=c%m.C-prev%m.C;if(dx)pr.querySelector('.fg').classList.toggle('fl',dx<0);$('#'+pre+'trail').insertAdjacentHTML('beforeend',`<circle class="vt" cx="${c%m.C*10+5}" cy="${(c/m.C|0)*10+5}" r="1.3"/>`)}
-function dress(i){if(D.mode==='maze'){const k=D.items[i]++,z=D.mz,hp=$('#hp'+i);$('#m'+i+'g'+z.ms[i].path[z.gi[k]]).classList.add('open');sfx('gate');hp.querySelectorAll('.dots i')[k].classList.add('on');hp.querySelector('.cnt').textContent=D.items[i];return walkTo(i,k+1<D.goal?z.gi[k+1]-1:z.ms[i].path.length-1)}
+function crumbs(el){for(let k=0;k<7;k++){const a=Math.random()*Math.PI*2,r=20+Math.random()*26;el.insertAdjacentHTML('beforeend',`<i class="crumb" style="--dx:${(Math.cos(a)*r).toFixed(0)}px;--dy:${(Math.sin(a)*r-10).toFixed(0)}px;animation-delay:${(Math.random()*.15).toFixed(2)}s"></i>`)}setTimeout(()=>el.querySelectorAll('.crumb').forEach(c=>c.remove()),1000)}
+function appleMeasure(){if(D.mode!=='apple')return;[0,1].forEach(i=>{const hp=$('#hp'+i);if(!hp)return;const w=hp.querySelector('.agw'),g=w.querySelector('.ag'),n=g.children.length,W=w.clientWidth*.78,H=w.clientHeight;if(!W||!H)return;let best=0,bc=1;for(let c=1;c<=Math.min(n,10);c++){const cs=Math.min(W/c,H/Math.ceil(n/c));if(cs>best){best=cs;bc=c}}const cs=Math.floor(Math.min(best,130));g.style.gridTemplateColumns=`repeat(${bc},${cs}px)`;g.style.gridAutoRows=cs+'px';w.style.setProperty('--cs',cs+'px');apPlace(i)})}
+function apPlace(i){const hp=$('#hp'+i);if(!hp)return;const w=hp.querySelector('.agw'),g=w.querySelector('.ag'),cell=g.children[Math.min(D.ap[i],g.children.length-1)],cr=w.querySelector('.cr'),cs=cell.offsetWidth;cr.style.transform=`translate(${cell.offsetLeft+(i?cs*.5:-cs*.45)}px,${cell.offsetTop+cs*.08}px)`}
+function dress(i){if(D.mode==='apple'){const k=D.items[i]++,hp=$('#hp'+i),cells=hp.querySelectorAll('.ac'),cr=hp.querySelector('.cr');hp.querySelector('.cnt').textContent=D.items[i];
+    cr.classList.add('chomp');sfx('chomp');later(()=>{cells[k].classList.add('eaten');crumbs(cells[k])},380);
+    later(()=>{cr.classList.remove('chomp');D.ap[i]=k+1;apPlace(i);sfx('step')},760);return 1250}
+  if(D.mode==='maze'){const k=D.items[i]++,z=D.mz,hp=$('#hp'+i);$('#m'+i+'g'+z.ms[i].path[z.gi[k]]).classList.add('open');sfx('gate');hp.querySelectorAll('.dots i')[k].classList.add('on');hp.querySelector('.cnt').textContent=D.items[i];return walkTo(i,k+1<D.goal?z.gi[k+1]-1:z.ms[i].path.length-1)}
   const k=D.items[i]++,hp=$('#hp'+i);if(k>=8){sfx('star');hp.querySelector('.bn').textContent=`★${k-7}`;const w=hp.querySelector('.hwrap,.pigsvg');w.insertAdjacentHTML('beforeend',`<i class="bstar"><svg viewBox="0 0 20 20" width="100%" height="100%"><path d="${star(10,10,9)}" fill="#facc15" stroke="#ca8a04" stroke-width="1"/></svg></i>`);setTimeout(()=>w.querySelector('.bstar')?.remove(),950);return}
   sfx(D.mode==='build'?'bang':'poof');if(D.mode==='build'){const bp=hp.querySelector('.bpig');bp.classList.remove('bang');void bp.offsetWidth;bp.classList.add('bang');hp.querySelector('.hwrap').classList.add('started')}hp.querySelector(`.it${k}`).classList.add('on');hp.querySelectorAll('.dots i')[k].classList.add('on');hp.querySelector('.cnt').textContent=D.items[i]}
 duel.addEventListener('pointerdown',e=>{const b=e.target.closest('.ch button');if(!b)return;e.preventDefault();answer(+b.closest('.pl').dataset.i,b)});
@@ -867,6 +955,13 @@ function duelEnd(w,by){
       h+=[0,1,2,3,4].map(k=>`<i class="rb" style="left:${32+k*8}%;top:52%;animation-delay:${1+k*.35}s"></i>`).join('');
       tub.insertAdjacentHTML('beforeend',h)},1300);
     later(()=>{sc.insertAdjacentHTML('beforeend',`<div class="banner" style="--bc:${TEAM[w]}">${NAMES[w]}贏了！</div>`);confetti(sc,60,CONF)},2000);
+  }else if(D.mode==='apple'){
+    store.set('applePlays',store.get('applePlays',0)+1);
+    [0,1].forEach(i=>{const hp=$('#hp'+i),cr=hp.querySelector('.cr');
+      if(w<0||i===w){if(D.items[i]>=D.goal){cr.classList.add('chomp');sfx('chomp');later(()=>{const c=hp.querySelector('.chz');c.classList.add('eaten');crumbs(c)},400);later(()=>{cr.classList.remove('chomp');cr.classList.add('hop')},800)}else cr.classList.add('hop')}
+      else cr.classList.add('sad')});
+    later(()=>sfx(by?'magic':'fanfare'),850);boings(3,900);
+    later(()=>{sc.insertAdjacentHTML('beforeend',`<div class="banner" style="--bc:${w<0?'#e11d48':TEAM[w]}">${w<0?(by?'平手！吃得一樣多':'平手！一起吃到起司'):NAMES[w]+(by?'吃得比較多！':'吃到起司了！')}</div>`);confetti(sc,60,CONF)},900);
   }else if(D.mode==='maze'){
     store.set('mazePlays',store.get('mazePlays',0)+1);
     [0,1].forEach(i=>{if(w<0||i===w){$('#m'+i+'pr').classList.add('hop');if(!by)$('#hp'+i+' .castle').classList.add('party')}});
@@ -891,11 +986,11 @@ function duelEnd(w,by){
   later(()=>{sfx('win');if(w>=0)later(()=>sfx('sad'),900);
     [0,1].forEach(i=>{const p=D.p[i];
       if(w<0&&(by||D.mode==='tug'))showRes(i,'平手！',`${D.Q} 題做完了，兩邊一樣厲害！<br>`+msg(p),true);
-      else if(w<0)showRes(i,'平手！',({build:'兩間房子同時蓋好了！',maze:'兩位公主同時回到城堡！'}[D.mode]||'兩隻小豬同時變裝完成！')+'<br>'+msg(p),true);
-      else if(i===w&&by&&D.mode!=='tug')showRes(i,'你贏了！',`${D.Q} 題做完了，`+({hal:D.items[i]>8?`你穿好全部裝扮，還多拿 ${D.items[i]-8} 顆星！`:`你穿了 ${D.items[i]} 件，比較多！`,build:D.items[i]>8?`你蓋好房子，還多拿 ${D.items[i]-8} 顆星！`:`你蓋了 ${D.items[i]} 樣，比較多！`,maze:`你打開 ${D.items[i]} 道門，走得最遠！`}[D.mode])+'<br>'+msg(p),true);
-      else if(i===w)showRes(i,'你贏了！',({tug:`${NAMES[1-i]}掉進澡盆囉！`,hal:'你的小豬最先變裝完成！',build:'你的房子最先蓋好！',maze:'你最先回到城堡！'}[D.mode])+'<br>'+msg(p),true);
-      else showRes(i,'差一點點！',({tug:'洗了個泡泡澡，下次再拉回來！',hal:`已經穿了 ${Math.min(8,D.items[i])} 件${D.items[i]>8?`、多拿 ${D.items[i]-8} 顆星`:''}，下次加油！`,build:`已經蓋了 ${Math.min(8,D.items[i])} 樣${D.items[i]>8?`、多拿 ${D.items[i]-8} 顆星`:''}，下次加油！`,maze:`已經打開 ${D.items[i]} 道門，下次加油！`}[D.mode])+'<br>'+msg(p))});
-    duel.classList.add('ended');$('#endBtns').hidden=false},D.mode==='tug'?2400:1100);
+      else if(w<0)showRes(i,'平手！',({build:'兩間房子同時蓋好了！',maze:'兩位公主同時回到城堡！',apple:'兩隻同時吃到起司！'}[D.mode]||'兩隻小豬同時變裝完成！')+'<br>'+msg(p),true);
+      else if(i===w&&by&&D.mode!=='tug')showRes(i,'你贏了！',`${D.Q} 題做完了，`+({hal:D.items[i]>8?`你穿好全部裝扮，還多拿 ${D.items[i]-8} 顆星！`:`你穿了 ${D.items[i]} 件，比較多！`,build:D.items[i]>8?`你蓋好房子，還多拿 ${D.items[i]-8} 顆星！`:`你蓋了 ${D.items[i]} 樣，比較多！`,maze:`你打開 ${D.items[i]} 道門，走得最遠！`,apple:`你吃了 ${D.items[i]} 顆蘋果，比較多！`}[D.mode])+'<br>'+msg(p),true);
+      else if(i===w)showRes(i,'你贏了！',({tug:`${NAMES[1-i]}掉進澡盆囉！`,hal:'你的小豬最先變裝完成！',build:'你的房子最先蓋好！',maze:'你最先回到城堡！',apple:'你最先吃到起司！'}[D.mode])+'<br>'+msg(p),true);
+      else showRes(i,'差一點點！',({tug:'洗了個泡泡澡，下次再拉回來！',hal:`已經穿了 ${Math.min(8,D.items[i])} 件${D.items[i]>8?`、多拿 ${D.items[i]-8} 顆星`:''}，下次加油！`,build:`已經蓋了 ${Math.min(8,D.items[i])} 樣${D.items[i]>8?`、多拿 ${D.items[i]-8} 顆星`:''}，下次加油！`,maze:`已經打開 ${D.items[i]} 道門，下次加油！`,apple:`已經吃了 ${D.items[i]} 顆蘋果，下次加油！`}[D.mode])+'<br>'+msg(p))});
+    duel.classList.add('ended');$('#endBtns').hidden=false},D.mode==='tug'?2400:D.mode==='apple'?1700:1100);
 }
 $('#againBtn').addEventListener('click',()=>duelStart(D.mode));
 
