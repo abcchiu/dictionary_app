@@ -665,7 +665,7 @@ $('#helpBtn').addEventListener('click',()=>openModal(`<h2>怎麼玩？</h2>
 <h3>公主走迷宮（2 人）</h3><p>左邊是藍公主，右邊是粉紅公主，兩人走一樣的迷宮。公主會自己走到下一道魔法門前，然後一起作答。對答案時，答對的公主打開魔法門、走到下一道門；先打開全部魔法門回到城堡的公主獲勝！題數選「不限」時有 6 道門；選了題數，門的數量就跟題數一樣。</p>
 <h3>小豬拔河（2 人）</h3><p>左邊是粉藍豬，右邊是粉紅豬，兩人看同一題、各自選一個答案。時間到（或兩人都選好）就一起對答案：答對的小豬把繩子拉過來一格，兩隻都答對就看誰比較快。先把對方拉進澡盆就贏了！</p>
 <h3>小豬萬聖變裝（2 人）</h3><p>一樣左右對戰、同一題一起作答。對答案時，答對的小豬就穿上一件裝扮：${ITEMS.join('、')}。先穿完 8 件的小豬獲勝！</p>
-<h3>貓咪老鼠吃起司（2 人）</h3><p>左邊是小貓咪，右邊是小老鼠，各有一盤蘋果，一題就是一顆蘋果。對答案時，答對的就吃掉一顆蘋果；先把蘋果吃完、吃到盤子最後的起司就獲勝！題數選「不限」時有 10 顆蘋果；選了題數，蘋果數量就跟題數一樣。</p>
+<h3>貓咪老鼠吃起司（2 人）</h3><p>左邊是小老鼠（藍隊），右邊是小貓咪（粉紅隊），各有一盤蘋果，一題就是一顆蘋果。對答案時，答對的就吃掉一顆蘋果；先把蘋果吃完、吃到盤子最後的起司就獲勝！題數選「不限」時有 10 顆蘋果；選了題數，蘋果數量就跟題數一樣。</p>
 <h3>小豬蓋房子（2 人）</h3><p>一樣左右對戰。對答案時，答對的小豬就蓋上一樣：${PIECES.join('、')}。先把房子蓋好的小豬獲勝！</p>
 <h3>作答時間</h3><p>雙人遊戲每題的作答時間可以在首頁設定（5～20 秒）。</p>
 <h3>每次遊戲題數</h3><p>選「不限」時，雙人遊戲比到有人完成，釣魚玩 60 秒。選 10～30 題時，雙人遊戲一定出滿題數，最後進度比較多的獲勝：拔河看繩子偏向哪邊；變裝、蓋房子完成後，再答對可以多拿星星；迷宮的魔法門數量跟題數一樣。釣魚則是釣到這麼多條魚就結束，不限時間。</p>
@@ -763,14 +763,14 @@ function catSVG(){return `<svg viewBox="0 0 100 100" aria-hidden="true"><ellipse
   <path class="mo1" d="M44 56q3 3 6 0q3 3 6 0" stroke="#2b1d14" stroke-width="2" fill="none" stroke-linecap="round"/>
   <g class="mo2"><path d="M44 55q6 12 12 0z" fill="#9f1239" stroke="#2b1d14" stroke-width="1.6" stroke-linejoin="round"/><path d="M47 60q3 3 6 0" fill="#fb7185"/></g>
   <path d="M30 51l-15-3M30 55H14M70 51l15-3M70 55h16" stroke="#2b1d14" stroke-width="1.4" stroke-linecap="round"/>
-  <path d="M30 64q20 9 40 0" stroke="#3b82f6" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="50" cy="69" r="4.2" fill="#facc15" stroke="#ca8a04" stroke-width="1.6"/></svg>`}
+  <path d="M30 64q20 9 40 0" stroke="#ec4899" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="50" cy="69" r="4.2" fill="#facc15" stroke="#ca8a04" stroke-width="1.6"/></svg>`}
 function mouseSVG(){return `<svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="95" rx="24" ry="4" fill="#00000026"/>
   <path d="M68 88q24 2 20-18q-2-9 7-11" stroke="#f4a3bd" stroke-width="3.6" fill="none" stroke-linecap="round"/>
   <ellipse cx="50" cy="77" rx="20" ry="17" fill="#b8bec9" stroke="#6b7280" stroke-width="2.5"/><ellipse cx="50" cy="81" rx="11" ry="10" fill="#eef0f4"/>
   <ellipse cx="41" cy="93" rx="6.5" ry="4" fill="#fbcfe0" stroke="#be7c95" stroke-width="2"/><ellipse cx="59" cy="93" rx="6.5" ry="4" fill="#fbcfe0" stroke="#be7c95" stroke-width="2"/>
   <circle cx="25" cy="24" r="17" fill="#b8bec9" stroke="#6b7280" stroke-width="2.5"/><circle cx="25" cy="24" r="10.5" fill="#f9a8c4"/><circle cx="75" cy="24" r="17" fill="#b8bec9" stroke="#6b7280" stroke-width="2.5"/><circle cx="75" cy="24" r="10.5" fill="#f9a8c4"/>
   <ellipse cx="50" cy="47" rx="27" ry="23" fill="#b8bec9" stroke="#6b7280" stroke-width="2.5"/>
-  <path d="M75 10l-9-6v13zM75 10l9-6v13z" fill="#ec4899" stroke="#9d174d" stroke-width="1.6" stroke-linejoin="round"/><circle cx="75" cy="10" r="3" fill="#f472b6" stroke="#9d174d" stroke-width="1.4"/>
+  <path d="M75 10l-9-6v13zM75 10l9-6v13z" fill="#3b82f6" stroke="#1e3a8a" stroke-width="1.6" stroke-linejoin="round"/><circle cx="75" cy="10" r="3" fill="#60a5fa" stroke="#1e3a8a" stroke-width="1.4"/>
   <ellipse cx="40" cy="46" rx="4.6" ry="5.6" fill="#1f2430"/><ellipse cx="60" cy="46" rx="4.6" ry="5.6" fill="#1f2430"/><circle cx="41.5" cy="43.8" r="1.8" fill="#fff"/><circle cx="61.5" cy="43.8" r="1.8" fill="#fff"/>
   <ellipse cx="32" cy="55" rx="4.6" ry="2.8" fill="#fb7185" opacity=".55"/><ellipse cx="68" cy="55" rx="4.6" ry="2.8" fill="#fb7185" opacity=".55"/>
   <circle cx="50" cy="53" r="3.6" fill="#f472b6" stroke="#9d174d" stroke-width="1.2"/>
@@ -829,14 +829,14 @@ function mazeSVG(m,gates=[],stars=[],pre='',po={}){
 }
 function fireworks(box,n){const r=box.getBoundingClientRect();for(let k=0;k<n;k++)setTimeout(()=>{const f=document.createElement('div');f.className='fw';f.style.left=(10+Math.random()*80)+'%';f.style.top=(10+Math.random()*55)+'%';
   const c=CONF[k%CONF.length];f.innerHTML=Array.from({length:14},(_,i)=>`<i style="--a:${i*360/14}deg;--c:${c};--r:${(40+Math.random()*30).toFixed(0)}px"></i>`).join('');box.appendChild(f);sfx('pop');setTimeout(()=>f.remove(),1100)},k*280)}
-$('#artApple').innerHTML=`<div style="left:3%;bottom:8%;width:22%">${catSVG()}</div><div style="right:3%;bottom:8%;width:20%">${mouseSVG()}</div>`+[0,1].map(k=>`<div class="ac${k<1?' eaten':''}" style="left:${25+k*10.5}%;bottom:14%;width:11%;aspect-ratio:1">${appleSVG()}</div>`).join('')+`<div class="ac" style="left:39%;top:12%;width:22%;aspect-ratio:1">${cheeseSVG()}</div>`+[0,1].map(k=>`<div class="ac${k<1?' eaten':''}" style="right:${25+k*10.5}%;bottom:14%;width:11%;aspect-ratio:1">${appleSVG()}</div>`).join('');
+$('#artApple').innerHTML=`<div style="left:3%;bottom:8%;width:20%">${mouseSVG()}</div><div style="right:3%;bottom:8%;width:22%">${catSVG()}</div>`+[0,1].map(k=>`<div class="ac${k<1?' eaten':''}" style="left:${25+k*10.5}%;bottom:14%;width:11%;aspect-ratio:1">${appleSVG()}</div>`).join('')+`<div class="ac" style="left:39%;top:12%;width:22%;aspect-ratio:1">${cheeseSVG()}</div>`+[0,1].map(k=>`<div class="ac${k<1?' eaten':''}" style="right:${25+k*10.5}%;bottom:14%;width:11%;aspect-ratio:1">${appleSVG()}</div>`).join('');
 {const m=genMaze(9,5);$('#artMaze').innerHTML=mazeSVG(m,[m.path[6],m.path[14]],[]).replace(/ id="[^"]*"/g,'');}
 
 /* ---------- duel ---------- */
 let NAMES=['粉藍豬','粉紅豬'];const SKIN=['blue','pink'],CHECK=2600,MZS={6:[6,8],10:[6,8],15:[7,10],20:[8,11],30:[10,13]},PRC=[{dr:'#93c5fd',dd:'#2563eb',hr:'#a0622d',hd:'#6b3d17'},{}];
 const D={mode:'',run:false,phase:'',timers:[],p:[]};const duel=$('#duel');const pl=i=>duel.querySelector(`.pl[data-i="${i}"]`);
 const later=(fn,ms)=>{const t=setTimeout(fn,ms);D.timers.push(t);return t};
-function setPlayers(mode){NAMES=mode==='maze'?['藍公主','粉紅公主']:mode==='apple'?['小貓咪','小老鼠']:['粉藍豬','粉紅豬'];[0,1].forEach(i=>{pl(i).querySelector('.nmx').textContent=NAMES[i];pl(i).querySelector('.av').innerHTML=mode==='apple'?(i?mouseSVG():catSVG()).replace(/viewBox="[^"]*"/,'viewBox="12 4 76 70"'):mode==='maze'?princessSVG(PRC[i]).replace(/viewBox="[^"]*"/,'viewBox="22 4 56 66"'):pigSVG({skin:SKIN[i]}).replace(/viewBox="[^"]*"/,'viewBox="24 2 72 84"')})}
+function setPlayers(mode){NAMES=mode==='maze'?['藍公主','粉紅公主']:mode==='apple'?['小老鼠','小貓咪']:['粉藍豬','粉紅豬'];[0,1].forEach(i=>{pl(i).querySelector('.nmx').textContent=NAMES[i];pl(i).querySelector('.av').innerHTML=mode==='apple'?(i?catSVG():mouseSVG()).replace(/viewBox="[^"]*"/,'viewBox="12 4 76 70"'):mode==='maze'?princessSVG(PRC[i]).replace(/viewBox="[^"]*"/,'viewBox="22 4 56 66"'):pigSVG({skin:SKIN[i]}).replace(/viewBox="[^"]*"/,'viewBox="24 2 72 84"')})}
 setPlayers('tug');
 const pumpkin=`<svg viewBox="0 0 60 50" aria-hidden="true"><ellipse cx="30" cy="30" rx="27" ry="19" fill="#f97316" stroke="#c2410c" stroke-width="2"/><path d="M30 12q2-8 8-9" stroke="#3f6212" stroke-width="3" fill="none"/><path d="M17 26l5-7 5 7zM33 26l5-7 5 7zM16 34q14 9 28 0l-4 4-3-3-4 4-3-4-4 4-3-3z" fill="#3b1d0a"/></svg>`;
 function setBar(i,f){const t=pl(i).querySelector('.tm');t.firstElementChild.style.width=(f*100)+'%';t.classList.toggle('low',f<.3)}
@@ -850,7 +850,7 @@ function duelStart(mode){
     tugMeasure();
   }else if(mode==='apple'){
     const N=D.goal;D.ap=[0,0];
-    $('#scene').innerHTML=`<div class="ascene"><div class="cap">一題一顆蘋果，先吃到起司的獲勝！</div>${[0,1].map(i=>`<div class="ab ${i?'r':'l'}" id="hp${i}"><div class="agw"><div class="ag">${Array.from({length:N},()=>`<div class="ac">${appleSVG()}</div>`).join('')}<div class="ac chz">${cheeseSVG()}</div></div><div class="cr">${i?mouseSVG():catSVG()}</div></div><div class="nm">${NAMES[i]}・<span class="cnt">0</span>/${N}</div></div>`).join('')}</div>`;
+    $('#scene').innerHTML=`<div class="ascene"><div class="cap">一題一顆蘋果，先吃到起司的獲勝！</div>${[0,1].map(i=>`<div class="ab ${i?'r':'l'}" id="hp${i}"><div class="agw"><div class="ag">${Array.from({length:N},()=>`<div class="ac">${appleSVG()}</div>`).join('')}<div class="ac chz">${cheeseSVG()}</div></div><div class="cr">${i?catSVG():mouseSVG()}</div></div><div class="nm">${NAMES[i]}・<span class="cnt">0</span>/${N}</div></div>`).join('')}</div>`;
     appleMeasure();
   }else if(mode==='maze'){
     const GM=D.goal,[mc,mr]=MZS[GM]||[6,8];let m=null;for(let t=0;t<80;t++){const x=genMaze(mc,mr);if(!m||x.path.length>m.path.length)m=x;if(m.path.length>=GM*2+4)break}
