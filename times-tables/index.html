@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>九九嘉年華</title>
-<meta name="claude:search" content="九九乘法互動遊戲網頁，給小朋友在手機和平板上玩。有一個人玩的小熊釣魚（只釣算式算對的魚），以及左右雙人對戰：小豬拔河、小豬萬聖變裝（答對一題穿一件裝扮）、小豬蓋房子（答對一題蓋一樣）、公主走迷宮（答對才能打開魔法門前進），還有貓咪老鼠吃起司（一題一顆蘋果，先吃到起司的獲勝）。可設定每次遊戲題數，有音樂和音效。可練 1 到 10 的乘法。雙人遊戲同一題一起作答，時間到就對答案，作答時間可在首頁設定。畫面是明亮的嘉年華插畫風。">
+<meta name="claude:search" content="九九乘法互動遊戲網頁，給小朋友在手機和平板上玩。全部是左右雙人對戰：小熊釣魚（答對釣起一條魚）、小豬拔河、小豬萬聖變裝（答對一題穿一件裝扮）、小豬蓋房子（答對一題蓋一樣）、公主走迷宮（答對打開魔法門）、貓咪老鼠吃起司（一題一顆蘋果）。兩人同一題一起作答，時間到就對答案；可練 1 到 10 的乘法，可設定作答時間和每次遊戲題數，有音樂和音效。明亮的嘉年華插畫風。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Huninn&display=swap" rel="stylesheet">
@@ -71,7 +71,6 @@ h2{margin:0;font-size:19px}
 .art{position:relative;aspect-ratio:16/10;border-radius:16px;overflow:hidden}
 .art>*{position:absolute}
 .a-fish{background:linear-gradient(#aee0ff 0 40%,#56c2ef 40%,#1d8fd0)}
-.a-fish .boat{left:4%;top:12%;width:46%}
 .a-fish .af{width:34%}.a-fish .af b{position:absolute;left:8%;right:20%;top:30%;text-align:center;font:600 clamp(11px,2.6vw,15px)/1.2 Fredoka;color:#1d2a3a}
 .a-tug{background:radial-gradient(circle at 50% 120%,#c58a4e 0 55%,transparent 56%),linear-gradient(#aee8a0,#6fcf6a)}
 .a-hal{background:radial-gradient(circle at 80% 22%,#fff6c9 0 9%,#ffe48a 9.5% 11%,transparent 12%),linear-gradient(#2b1d55,#5b2a7a 70%,#7a3b5c)}
@@ -81,43 +80,49 @@ footer{color:var(--mut);font-size:13px;text-align:center;margin-top:26px}
 /* ---------- shared game screens ---------- */
 .screen{position:fixed;inset:0;height:100dvh;z-index:10;display:flex;flex-direction:column;overflow:hidden;-webkit-user-select:none;user-select:none}
 
-/* ---------- fishing ---------- */
-#fishGame{background:#bfe8ff}
-.fhud{display:flex;align-items:center;gap:12px;padding:8px max(3vw,10px);background:#fff;color:#1d2a3a;border-bottom:3px solid #8fd3f5;flex:none}
-.fhud .ib{border-color:#d5e5f3;background:#fff}
-.tbar{flex:1;height:18px;border-radius:99px;background:#e3eef8;overflow:hidden;position:relative}
-.tbar i{position:absolute;inset:0;right:auto;width:100%;background:linear-gradient(90deg,#ffc53d,#ff8a3d);border-radius:99px;transition:width .2s linear}
-.tbar.low i{background:#ef4b5a}
-.ttxt,.fsc{font:700 20px Fredoka;white-space:nowrap}
-.fsc{background:#fff2cc;border-radius:99px;padding:4px 14px;color:#8a5a00}
-.sea{position:relative;flex:1;overflow:hidden;touch-action:none;cursor:crosshair;
- background:linear-gradient(#bfe8ff 0 24%,#62c8f1 24%,#2ca3d9 62%,#1667ad)}
-.sea .wv{position:absolute;left:0;right:0;top:calc(24% - 10px);height:12px;background:radial-gradient(circle at 12px 0,transparent 11px,#62c8f1 12px) 0 0/24px 12px repeat-x;animation:wv 3s linear infinite}
+/* ---------- bear fishing duel ---------- */
 @keyframes wv{to{background-position:24px 0}}
-.sea .sun{position:absolute;right:7%;top:3%;width:clamp(44px,8vw,70px);aspect-ratio:1;border-radius:50%;background:#ffd84a;box-shadow:0 0 0 10px #ffe9864d}
 .cloud{position:absolute;height:22px;width:90px;background:#fff;border-radius:99px;opacity:.95}
 .cloud::before,.cloud::after{content:"";position:absolute;background:#fff;border-radius:50%}
 .cloud::before{width:40px;height:40px;left:14px;top:-20px}.cloud::after{width:30px;height:30px;left:46px;top:-13px}
-.sea .boat{position:absolute;width:clamp(130px,28vw,220px);left:50%;transform:translateX(-80%);z-index:3;pointer-events:none}
-.weed{position:absolute;bottom:-6px;width:60px;pointer-events:none}
 .bub{position:absolute;bottom:-20px;width:12px;height:12px;border-radius:50%;border:2px solid #ffffff99;animation:bub 7s linear infinite;pointer-events:none}
 @keyframes bub{to{transform:translateY(-70dvh);opacity:0}}
-#lineSvg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
-.hook{position:absolute;left:0;top:0;width:30px;height:42px;z-index:5;pointer-events:none}
-.fish{position:absolute;left:0;top:0;z-index:2;pointer-events:none}
-.fish svg{width:100%;height:100%;display:block}
-.fish.r svg{transform:scaleX(-1)}
-.fish .lbl{position:absolute;left:14%;right:22%;top:50%;transform:translateY(-50%);text-align:center;background:#fffffff0;border-radius:99px;font:700 clamp(15px,2.8vw,24px)/1.5 Fredoka;color:#1d2a3a;white-space:nowrap}
-.fish.r .lbl{left:22%;right:14%}
-.fish.good .lbl{background:#22c55e;color:#fff}
-.fish.bad .lbl{background:#ef4b5a;color:#fff}
-.fish.pop{animation:pop .35s forwards}
-@keyframes pop{to{transform:var(--t) scale(1.4);opacity:0}}
-.float{position:absolute;z-index:6;font:700 28px Fredoka;pointer-events:none;animation:up .9s forwards;text-shadow:0 2px 0 #fff}
-@keyframes up{to{transform:translateY(-60px);opacity:0}}
-.ftoast{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:7;background:#fff;color:#1d2a3a;padding:8px 18px;border-radius:99px;font-weight:700;font-size:17px;box-shadow:0 6px 18px #0003;white-space:nowrap;opacity:0;transition:opacity .2s;pointer-events:none}
-.ftoast.show{opacity:1}.ftoast.good{color:#15803d}.ftoast.bad{color:#c81e33}
-.fhint{flex:none;text-align:center;background:#1667ad;color:#e4f3ff;font-size:14px;padding:6px 10px calc(6px + env(safe-area-inset-bottom))}
+.fscene{position:absolute;inset:0;overflow:hidden;background:linear-gradient(#bfe8ff 0 40%,#62c8f1 40%,#2ca3d9 72%,#1667ad)}
+.fscene .sun{position:absolute;left:46%;top:13%;width:9cqmin;aspect-ratio:1;border-radius:50%;background:#ffd84a;box-shadow:0 0 0 1.6cqmin #ffe9864d}
+.fscene .cloud{z-index:0}
+.fscene .wv{position:absolute;left:0;right:0;top:calc(40% - 10px);height:12px;background:radial-gradient(circle at 12px 0,transparent 11px,#62c8f1 12px) 0 0/24px 12px repeat-x;animation:wv 3s linear infinite;z-index:2}
+.fscene .cap{position:absolute;top:14px;left:60px;right:60px;text-align:center;color:#0b4f7a;font-weight:700;font-size:clamp(14px,4cqmin,20px);z-index:4}
+.fboat{position:absolute;top:calc(40% - min(40cqw,44cqh)*.59);width:min(40cqw,44cqh);z-index:3;animation:bob 2.6s ease-in-out infinite alternate}
+.fboat.l{left:1%}.fboat.r{right:1%}.fboat.r>svg{transform:scaleX(-1)}
+.fboat>svg{width:100%;display:block;overflow:visible;position:relative;z-index:1}
+@keyframes bob{to{translate:0 4px;rotate:-1.2deg}}
+.fboat.hop{animation:fhop .42s ease-in-out infinite alternate}
+@keyframes fhop{to{translate:0 -12px}}
+.fboat.sad{animation:none;transition:rotate .6s,translate .6s;rotate:7deg;translate:0 6px}.fboat.r.sad{rotate:-7deg}
+.fln{position:absolute;top:5.3%;width:2px;margin-left:-1px;background:#3b3b3b;z-index:0;height:40px;transition:height .7s ease-in-out}
+.fboat.l .fln{left:95%}.fboat.r .fln{left:5%}
+.fln .hk{position:absolute;top:100%;left:-11px;width:22px;height:31px}
+.fln .cat{position:absolute;top:calc(100% + 22px);left:50%;transform:translateX(-50%)}
+.cfish{position:relative;width:min(17cqmin,100px);animation:flop .22s ease-in-out infinite alternate}
+.cfish svg{width:100%;display:block}
+.cfish b{position:absolute;left:14%;right:22%;top:50%;transform:translateY(-50%);text-align:center;background:#fffffff0;border-radius:99px;font:700 clamp(12px,3.2cqmin,19px)/1.4 Fredoka;color:#1d2a3a}
+.cfish.got{animation:got .4s forwards}
+@keyframes got{to{transform:translateY(-30px) scale(1.3);opacity:0}}
+@keyframes flop{from{rotate:-12deg}to{rotate:12deg}}
+.cboot{width:min(11cqmin,64px);animation:flop .3s ease-in-out infinite alternate}.cboot svg{width:100%;display:block}
+.sw{position:absolute;left:0;width:10cqmin;z-index:1;opacity:.8;animation:swim var(--d) linear infinite}.sw svg{width:100%;display:block}
+.sw:not(.rv) svg{transform:scaleX(-1)}.sw.rv{animation-name:swimr}
+@keyframes swim{from{transform:translateX(-15cqw)}to{transform:translateX(110cqw)}}
+@keyframes swimr{from{transform:translateX(110cqw)}to{transform:translateX(-15cqw)}}
+.fnm{position:absolute;bottom:8px;width:46%;display:flex;flex-direction:column;align-items:center;gap:3px;z-index:4}
+.fnm.l{left:2%}.fnm.r{right:2%}
+.fnm .nm{color:#0b3b5c;font-weight:700;font-size:clamp(13px,3.6cqmin,18px);white-space:nowrap;background:#ffffffd0;border-radius:99px;padding:0 10px}
+.fscene .dots i{background:#ffffff55}.fscene .dots i.on{background:#ffd43b;box-shadow:none}
+.bigf{position:absolute;bottom:22%;width:26cqmin;z-index:5;animation:jump 1.4s ease-out forwards}
+.bigf.l{left:22%}.bigf.r{right:22%}.bigf.l svg{transform:scaleX(-1)}.bigf svg{width:100%;display:block}
+@keyframes jump{0%{transform:translateY(80%) rotate(30deg);opacity:0}15%{opacity:1}55%{transform:translateY(-110%) rotate(-12deg)}100%{transform:translateY(-55%) rotate(-18deg)}}
+.spl{position:absolute;bottom:26%;width:0;height:0;z-index:5}.spl.l{left:34%}.spl.r{right:34%}
+.a-fish>div>svg{width:100%;display:block}
 
 /* ---------- duel (tug + halloween): 粉藍豬 left, 粉紅豬 right ---------- */
 #duel{background:#fff}
@@ -363,13 +368,13 @@ footer{color:var(--mut);font-size:13px;text-align:center;margin-top:26px}
       <button class="ib" id="musBtn" aria-label="音樂開關" title="背景音樂"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/><path class="x" d="M3 3l18 18"/></svg></button>
     </div>
   </header>
-  <p class="sub">一邊玩一邊練九九乘法（還有 10 的乘法）！一個人釣魚，兩個人拔河、萬聖變裝、蓋房子、走迷宮、貓咪老鼠吃起司。</p>
+  <p class="sub">一邊玩一邊練九九乘法（還有 10 的乘法）！兩個人一起比賽：小熊釣魚、拔河、萬聖變裝、蓋房子、走迷宮、貓咪老鼠吃起司。</p>
 
   <section class="panel">
     <div class="row"><h2>練哪幾個數字的乘法？</h2><button class="lnk" id="allBtn">全部取消</button></div>
     <div class="nums" id="nums"></div>
     <p class="hint" id="numHint" hidden>請至少選一個數字才能開始玩喔！</p>
-    <div class="row set"><h2>雙人遊戲每題作答時間</h2></div>
+    <div class="row set"><h2>每題作答時間</h2></div>
     <div class="seg" id="timeSeg" role="radiogroup" aria-label="每題作答時間"></div>
     <p class="note">時間到或兩位玩家都作答了，就一起對答案。</p>
     <div class="row set"><h2>每次遊戲題數</h2></div>
@@ -380,9 +385,9 @@ footer{color:var(--mut);font-size:13px;text-align:center;margin-top:26px}
       <article class="game" data-g="fish">
         <div class="art a-fish" id="artFish"></div>
         <h3>小熊釣魚</h3>
-        <p>一個人玩：移動魚鉤，只釣算式算對的魚</p>
-        <p class="stat" id="fishStat">60 秒內，看你能釣幾條</p>
-        <div class="meta"><span class="tag" id="fishTag">還沒有紀錄</span><button class="go" data-go="fish">開始釣魚 →</button></div>
+        <p>兩個人比賽：答對就釣起一條魚，先釣滿的小熊獲勝</p>
+        <p class="stat" id="fishStat">還沒有小熊出海</p>
+        <div class="meta"><span class="tag">左右對戰</span><button class="go" data-go="fish">開始釣魚 →</button></div>
       </article>
       <article class="game" data-g="maze">
         <div class="art a-maze" id="artMaze"></div>
@@ -423,26 +428,6 @@ footer{color:var(--mut);font-size:13px;text-align:center;margin-top:26px}
   </section>
   <footer>紀錄只存在這台裝置的瀏覽器裡。</footer>
 </main>
-
-<section id="fishGame" class="screen" hidden>
-  <div class="fhud">
-    <button class="ib" data-exit aria-label="離開遊戲"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-    <div class="tbar" id="tbar"><i id="tfill"></i></div>
-    <span class="ttxt" id="ttxt">60 秒</span>
-    <span class="fsc" id="fsc">0 條</span>
-  </div>
-  <div class="sea" id="sea">
-    <div class="sun"></div>
-    <div class="cloud" style="left:8%;top:9%"></div>
-    <div class="cloud" style="left:62%;top:14%;transform:scale(.8)"></div>
-    <div class="wv"></div>
-    <div class="boat" id="boat"></div>
-    <svg id="lineSvg"><line id="fline" stroke="#3b3b3b" stroke-width="1.6"/></svg>
-    <div class="hook" id="hook"><svg viewBox="0 0 24 34" fill="none" stroke="#5b6573" stroke-width="3" stroke-linecap="round"><path d="M12 0v22a6 6 0 1 1-6-6"/><path d="M6 16l-2 4" stroke-width="2"/></svg></div>
-    <div class="ftoast" id="ftoast"></div>
-  </div>
-  <div class="fhint">點一下海面，魚鉤就會游過去停在那裡。只釣「算式算對」的魚，釣錯扣 1 分！</div>
-</section>
 
 <section id="duel" class="screen tug" hidden>
   <div class="dgrid">
@@ -546,20 +531,20 @@ function houseSVG(k=0){
   </svg>`;
 }
 function fishSVG(c){return `<svg viewBox="0 0 120 60" aria-hidden="true"><path d="M92 30 118 8l-5 22 5 22z" fill="${c}" stroke="#0003" stroke-width="2" stroke-linejoin="round"/><path d="M50 8q14-8 22 6" fill="${c}" stroke="#0003" stroke-width="2"/><ellipse cx="52" cy="31" rx="46" ry="24" fill="${c}" stroke="#0003" stroke-width="2"/><ellipse cx="50" cy="40" rx="30" ry="10" fill="#fff" opacity=".22"/><circle cx="17" cy="25" r="5" fill="#fff"/><circle cx="16" cy="25" r="2.6" fill="#1d2a3a"/><path d="M6 34q4 3 8 1" stroke="#0005" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`}
-function boatSVG(){return `<svg viewBox="0 0 200 150" aria-hidden="true"><path d="M112 88 190 8" stroke="#7a4a22" stroke-width="3.5" stroke-linecap="round"/><circle cx="120" cy="82" r="5" fill="#555"/>
-<ellipse cx="95" cy="96" rx="25" ry="20" fill="#4f8fe8"/><path d="M84 80l11 10 11-10" fill="#fff"/>
+function boatSVG(o={}){return `<svg viewBox="0 0 200 150" aria-hidden="true"><path d="M112 88 190 8" stroke="#7a4a22" stroke-width="3.5" stroke-linecap="round"/><circle cx="120" cy="82" r="5" fill="#555"/>
+<ellipse cx="95" cy="96" rx="25" ry="20" fill="${o.sh||'#4f8fe8'}"/><path d="M84 80l11 10 11-10" fill="#fff"/>
 <circle cx="72" cy="32" r="9" fill="#fff6e8" stroke="#c9a47a" stroke-width="2.5"/><circle cx="118" cy="32" r="9" fill="#fff6e8" stroke="#c9a47a" stroke-width="2.5"/><circle cx="72" cy="32" r="4" fill="#ffc2cf"/><circle cx="118" cy="32" r="4" fill="#ffc2cf"/>
 <circle cx="95" cy="56" r="28" fill="#fff6e8" stroke="#c9a47a" stroke-width="2.5"/><ellipse cx="95" cy="66" rx="12" ry="9" fill="#ffe2bf"/><ellipse cx="95" cy="62" rx="5" ry="3.6" fill="#3b2a20"/><path d="M89 70q6 5 12 0" stroke="#3b2a20" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="84" cy="52" r="3.4" fill="#3b2a20"/><circle cx="106" cy="52" r="3.4" fill="#3b2a20"/><ellipse cx="77" cy="63" rx="4.5" ry="3" fill="#ffb3c4"/><ellipse cx="113" cy="63" rx="4.5" ry="3" fill="#ffb3c4"/>
 <ellipse cx="95" cy="33" rx="42" ry="9" fill="#f2c14e" stroke="#c8952a" stroke-width="2"/><path d="M73 32q2-22 22-22t22 22z" fill="#f2c14e" stroke="#c8952a" stroke-width="2"/><path d="M74 26q21 6 42 0l1 5q-22 6-44 0z" fill="#ef4b5a"/>
 <ellipse cx="114" cy="90" rx="7" ry="6" fill="#fff6e8" stroke="#c9a47a" stroke-width="2"/>
 <path d="M8 100h184q-12 46-92 46T8 100z" fill="#d1803f" stroke="#8a4b1f" stroke-width="3" stroke-linejoin="round"/><path d="M12 108h176" stroke="#8a4b1f" stroke-width="2"/><path d="M20 124h160" stroke="#b5682c" stroke-width="2"/>
 <circle cx="42" cy="118" r="13" fill="none" stroke="#fff" stroke-width="7"/><circle cx="42" cy="118" r="13" fill="none" stroke="#ef4b5a" stroke-width="7" stroke-dasharray="10.2 10.2"/></svg>`}
+const BEAR=[{sh:'#4f8fe8'},{sh:'#ec6f98'}];
 let tubN=0;function tubSVG(){const gid='wtr'+(++tubN);let st='';for(let i=0;i<16;i++){const a=i/16*Math.PI*2;st+=`<path d="M${(100+Math.cos(a)*82).toFixed(1)} ${(100+Math.sin(a)*82).toFixed(1)}L${(100+Math.cos(a)*97).toFixed(1)} ${(100+Math.sin(a)*97).toFixed(1)}"/>`}
  return `<svg viewBox="0 0 200 200" aria-hidden="true"><defs><radialGradient id="${gid}" cx=".45" cy=".4"><stop offset="0" stop-color="#bdeaff"/><stop offset="1" stop-color="#38b6f0"/></radialGradient></defs><circle cx="100" cy="104" r="97" fill="#0002"/><circle cx="100" cy="100" r="97" fill="#c27c3f" stroke="#7a4a22" stroke-width="3"/><g stroke="#8f5527" stroke-width="2">${st}</g><circle cx="100" cy="100" r="82" fill="url(#${gid})" stroke="#7a4a22" stroke-width="3"/><g fill="#fff"><circle cx="62" cy="70" r="13"/><circle cx="74" cy="62" r="10"/><circle cx="140" cy="132" r="14"/><circle cx="128" cy="142" r="9"/><circle cx="150" cy="118" r="8"/><circle cx="58" cy="138" r="7" opacity=".8"/></g><g transform="translate(128 58)"><ellipse cx="0" cy="8" rx="14" ry="9" fill="#ffd43b" stroke="#d9a400" stroke-width="2"/><circle cx="-8" cy="-2" r="8" fill="#ffd43b" stroke="#d9a400" stroke-width="2"/><path d="M-16-2l-7 2 7 2z" fill="#f97316"/><circle cx="-10" cy="-4" r="1.6" fill="#222"/></g></svg>`}
 const bowSVG=`<svg viewBox="0 0 60 40" aria-hidden="true"><path d="M30 20 6 6v28zM30 20 54 6v28z" fill="#ef4b5a" stroke="#a3192a" stroke-width="2" stroke-linejoin="round"/><circle cx="30" cy="20" r="6" fill="#ff7a88" stroke="#a3192a" stroke-width="2"/></svg>`;
-$('#boat').innerHTML=boatSVG();
-$('#artFish').innerHTML=`${boatSVG().replace('<svg','<svg class="boat"')}
- <div class="af" style="left:58%;top:44%">${fishSVG('#ffd43b')}<b>3×4=12</b></div>
+$('#artFish').innerHTML=`<div style="left:0;top:1%;width:44%">${boatSVG(BEAR[0])}</div><div style="right:0;top:1%;width:44%;transform:scaleX(-1)">${boatSVG(BEAR[1])}</div>
+ <div class="af" style="left:36%;top:42%">${fishSVG('#ffd43b')}<b>3×4=12</b></div>
  <div class="af" style="left:30%;top:70%">${fishSVG('#5ec7ff')}<b>6×7=42</b></div>
  <div class="af" style="left:64%;top:72%">${fishSVG('#c39bff')}<b>2×5=10</b></div>`;
 $('#artTug').innerHTML=`<div style="left:50%;top:52%;width:38%;transform:translate(-50%,-50%)">${tubSVG()}</div>
@@ -599,6 +584,8 @@ const SFX={bang(){noise(.1,.35);tone(170,0,.12,'square',.07);tone(170,.16,.12,'s
  reel(){for(let i=0;i<8;i++)tone(1700,.1+i*.06,.02,'square',.035)},
  plop(){tone(800,0,.12,'sine',.12,220);noise(.12,.08,0,2500)},
  drip(){tone(1200,0,.06,'sine',.06,600)},
+ bonk(){tone(150,0,.2,'square',.08,85);noise(.1,.16,0,900)},
+ splash2(){noise(.4,.28,0,1500);tone(260,0,.25,'sine',.08,90)},
  chomp(){for(let k=0;k<3;k++){noise(.07,.3,k*.13,1600);tone(170,k*.13,.06,'square',.05,110)}}};
 const sfx=n=>{if(sfxOn)try{SFX[n]()}catch(e){}};
 const MEL=[523,0,659,784,659,0,587,698,880,0,698,587,523,659,784,1047,988,0,784,659,698,587,494,0];let mt=null,mi=0,thm='home';
@@ -626,26 +613,25 @@ function paintNums(){
   $$('.go').forEach(b=>b.disabled=!nums.length);
 }
 const TIMES=[5,7,8,10,15,20],QNS=[0,10,15,20,30];
-function paintQ(){$('#qSeg').innerHTML=QNS.map(n=>`<button role="radio" aria-checked="${n===qCount}" data-n="${n}">${n?n+' 題':'不限'}</button>`).join('');$('#qNote').textContent=qCount?`雙人遊戲一定出滿 ${qCount} 題，最後進度多的贏；釣魚釣到 ${qCount} 條就結束。`:'雙人遊戲比到有人完成為止；釣魚玩 60 秒。'}
+function paintQ(){$('#qSeg').innerHTML=QNS.map(n=>`<button role="radio" aria-checked="${n===qCount}" data-n="${n}">${n?n+' 題':'不限'}</button>`).join('');$('#qNote').textContent=qCount?`每個遊戲都一定出滿 ${qCount} 題，最後進度多的贏。`:'比到有人先完成為止。'}
 $('#qSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;qCount=+b.dataset.n;store.set('qCount',qCount);sfx('tick');paintQ();paintStats()});
 function paintTime(){$('#timeSeg').innerHTML=TIMES.map(t=>`<button role="radio" aria-checked="${t===ansTime}" data-t="${t}">${t} 秒</button>`).join('')}
 $('#timeSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ansTime=+b.dataset.t;store.set('ansTime',ansTime);sfx('tick');paintTime()});
 $('#nums').addEventListener('click',e=>{const b=e.target.closest('.nb');if(!b)return;const n=+b.dataset.n;nums=nums.includes(n)?nums.filter(x=>x!==n):[...nums,n].sort();store.set('nums',nums);sfx('tick');paintNums()});
 $('#allBtn').addEventListener('click',()=>{nums=nums.length?[]:[1,2,3,4,5,6,7,8,9,10];store.set('nums',nums);sfx('tick');paintNums()});
 function paintStats(){
-  const best=store.get('fishBest',0),fp=store.get('fishPlays',0),tp=store.get('tugPlays',0),hp=store.get('halPlays',0),bp=store.get('buildPlays',0),mp=store.get('mazePlays',0),ap=store.get('applePlays',0);
-  $('#fishTag').textContent=best?`最佳紀錄 ${best} 條`:'還沒有紀錄';
-  $('#fishStat').innerHTML=(fp?`已經出海 <b>${fp}</b> 次・`:'')+(qCount?`釣到 ${qCount} 條就結束`:'60 秒內，看你能釣幾條');
+  const fp=store.get('fishPlays',0),tp=store.get('tugPlays',0),hp=store.get('halPlays',0),bp=store.get('buildPlays',0),mp=store.get('mazePlays',0),ap=store.get('applePlays',0);
+  $('#fishStat').innerHTML=fp?`小熊已經出海 <b>${fp}</b> 次`:'還沒有小熊出海';
   $('#tugStat').innerHTML=tp?`小豬已洗過 <b>${tp}</b> 次澡`:'還沒有小豬洗過澡';
   $('#mazeStat').innerHTML=mp?`公主已經走出 <b>${mp}</b> 次迷宮`:'還沒有公主走出迷宮';
   $('#appleStat').innerHTML=ap?`已經吃到 <b>${ap}</b> 次起司`:'還沒有吃到起司';
   $('#buildStat').innerHTML=bp?`已經蓋好 <b>${bp}</b> 間房子`:'還沒有蓋好的房子';
   $('#halStat').innerHTML=hp?`已經舉辦 <b>${hp}</b> 場變裝秀`:'還沒有小豬變裝過';
 }
-$$('.go').forEach(b=>b.addEventListener('click',()=>{if(!nums.length)return;actx();startMusic();const g=b.dataset.go;g==='fish'?fishStart():duelStart(g)}));
+$$('.go').forEach(b=>b.addEventListener('click',()=>{if(!nums.length)return;actx();startMusic();const g=b.dataset.go;duelStart(g)}));
 
-function show(id){$('#home').hidden=id!=='home';$('.flags').hidden=id!=='home';['fishGame','duel'].forEach(s=>$('#'+s).hidden=s!==id);document.body.classList.toggle('playing',id!=='home');theme(id==='home'?'home':id==='fishGame'?'fish':D.mode);if(id==='home'){paintStats();window.scrollTo(0,0)}}
-function goHome(){F.run=false;D.run=false;D.timers.forEach(clearTimeout);D.timers=[];closeModal();show('home')}
+function show(id){$('#home').hidden=id!=='home';$('.flags').hidden=id!=='home';['duel'].forEach(s=>$('#'+s).hidden=s!==id);document.body.classList.toggle('playing',id!=='home');theme(id==='home'?'home':D.mode);if(id==='home'){paintStats();window.scrollTo(0,0)}}
+function goHome(){D.run=false;D.timers.forEach(clearTimeout);D.timers=[];closeModal();show('home')}
 $$('[data-exit]').forEach(b=>b.addEventListener('click',goHome));
 
 /* ---------- questions ---------- */
@@ -657,85 +643,27 @@ function wrongOf(a,b){const c=near(a,b);return c[Math.random()*c.length|0]}
 /* ---------- modal ---------- */
 function openModal(html){$('#mbox').innerHTML=html;$('#modal').hidden=false;const b=$('#mbox button');b&&b.focus()}
 function closeModal(){$('#modal').hidden=true}
-$('#modal').addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(e.target.id==='modal'&&!document.body.classList.contains('playing'))closeModal();if(!a)return;const act=a.dataset.act;if(act==='close')closeModal();if(act==='home')goHome();if(act==='fish'){closeModal();fishStart()}});
+$('#modal').addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(e.target.id==='modal'&&!document.body.classList.contains('playing'))closeModal();if(!a)return;const act=a.dataset.act;if(act==='close')closeModal();if(act==='home')goHome();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#modal').hidden&&!document.body.classList.contains('playing'))closeModal()});
 $('#helpBtn').addEventListener('click',()=>openModal(`<h2>怎麼玩？</h2>
 <p>先在上面選好要練習哪幾個數字的乘法，再挑一個遊戲。</p>
-<h3>小熊釣魚（1 人）</h3><p>每條魚身上都有一道乘法算式，有的算對、有的算錯。點一下或拖曳海面，魚鉤就會游過去停在那裡，魚碰到停好的魚鉤就會上鉤。只釣算對的魚，算錯的魚游過來時要趕快把魚鉤移開！釣到對的 +1 條，釣到錯的扣 1 條，還會告訴你正確答案。限時 60 秒。</p>
+<h3>小熊釣魚（2 人）</h3><p>左邊是藍小熊，右邊是粉紅小熊，各坐一條小船。兩人看同一題、一起作答，時間到就對答案：答對的小熊釣起一條魚，答錯會釣到舊靴子。先釣滿魚的小熊獲勝！題數選「不限」時要釣 8 條；選了題數，要釣的魚就跟題數一樣多。</p>
 <h3>公主走迷宮（2 人）</h3><p>左邊是藍公主，右邊是粉紅公主，兩人走一樣的迷宮。公主會自己走到下一道魔法門前，然後一起作答。對答案時，答對的公主打開魔法門、走到下一道門；先打開全部魔法門回到城堡的公主獲勝！題數選「不限」時有 6 道門；選了題數，門的數量就跟題數一樣。</p>
 <h3>小豬拔河（2 人）</h3><p>左邊是粉藍豬，右邊是粉紅豬，兩人看同一題、各自選一個答案。時間到（或兩人都選好）就一起對答案：答對的小豬把繩子拉過來一格，兩隻都答對就看誰比較快。先把對方拉進澡盆就贏了！</p>
 <h3>小豬萬聖變裝（2 人）</h3><p>一樣左右對戰、同一題一起作答。對答案時，答對的小豬就穿上一件裝扮：${ITEMS.join('、')}。先穿完 8 件的小豬獲勝！</p>
 <h3>貓咪老鼠吃起司（2 人）</h3><p>左邊是小老鼠（藍隊），右邊是小貓咪（粉紅隊），各有一盤蘋果，一題就是一顆蘋果。對答案時，答對的就吃掉一顆蘋果；先把蘋果吃完、吃到盤子最後的起司就獲勝！題數選「不限」時有 10 顆蘋果；選了題數，蘋果數量就跟題數一樣。</p>
 <h3>小豬蓋房子（2 人）</h3><p>一樣左右對戰。對答案時，答對的小豬就蓋上一樣：${PIECES.join('、')}。先把房子蓋好的小豬獲勝！</p>
-<h3>作答時間</h3><p>雙人遊戲每題的作答時間可以在首頁設定（5～20 秒）。</p>
-<h3>每次遊戲題數</h3><p>選「不限」時，雙人遊戲比到有人完成，釣魚玩 60 秒。選 10～30 題時，雙人遊戲一定出滿題數，最後進度比較多的獲勝：拔河看繩子偏向哪邊；變裝、蓋房子完成後，再答對可以多拿星星；迷宮的魔法門數量跟題數一樣。釣魚則是釣到這麼多條魚就結束，不限時間。</p>
+<h3>作答時間</h3><p>每題的作答時間可以在首頁設定（5～20 秒）。</p>
+<h3>每次遊戲題數</h3><p>選「不限」時，比到有人先完成為止。選 10～30 題時，每個遊戲都一定出滿題數，最後進度比較多的獲勝：拔河看繩子偏向哪邊；變裝、蓋房子完成後，再答對可以多拿星星；釣魚、迷宮、吃蘋果要釣的魚、魔法門、蘋果數量都跟題數一樣。</p>
 <div class="acts"><button class="btn" data-act="close">知道了！</button></div>`));
 
-/* ---------- fishing ---------- */
-const F={run:false};const sea=$('#sea'),hookEl=$('#hook'),fline=$('#fline');
+/* ---------- bear fishing duel ---------- */
 const FCOL=['#ffd43b','#5ec7ff','#c39bff','#ff9fb5','#7ee0a8','#ffb366'];
-function fMeasure(){const r=sea.getBoundingClientRect(),b=$('#boat');F.W=r.width;F.H=r.height;F.top=r.height*.24;const bw=b.offsetWidth;b.style.top=(F.top-bw*.66)+'px';const br=b.getBoundingClientRect();F.tip={x:br.left-r.left+br.width*.95,y:br.top-r.top+br.height*.053};F.rest={x:F.tip.x,y:F.top+24};$('#lineSvg').setAttribute('viewBox',`0 0 ${F.W} ${F.H}`)}
-function fishStart(){
-  closeModal();show('fishGame');sea.querySelectorAll('.fish,.float,.bub,.weed').forEach(e=>e.remove());
-  for(let i=0;i<6;i++)sea.insertAdjacentHTML('beforeend',`<i class="bub" style="left:${8+i*16}%;animation-delay:${-i*1.3}s"></i>`);
-  ['6%','80%'].forEach(l=>sea.insertAdjacentHTML('beforeend',`<svg class="weed" style="left:${l}" viewBox="0 0 60 90"><path d="M15 90q-10-25 4-45t-2-45M30 90q8-30-4-50t6-40M45 90q-6-20 6-40" stroke="#1f9e6b" stroke-width="7" fill="none" stroke-linecap="round"/></svg>`));
-  Object.assign(F,{score:0,ok:0,bad:0,miss:[],t:60,Q:qCount,caught:0,el:0,fish:[],next:maker(),state:'free',carry:null,spawn:.2,drag:false});
-  fMeasure();F.hx=F.rest.x;F.hy=F.rest.y;F.tx=F.hx;F.ty=F.hy;F.last=performance.now();F.run=true;fHud();
-  for(let i=0;i<3;i++)spawnFish(true);
-  requestAnimationFrame(fLoop);
-}
-function fHud(){if(F.Q){$('#tfill').style.width=(F.caught/F.Q*100)+'%';$('#tbar').classList.remove('low');$('#ttxt').textContent=`${F.caught}/${F.Q} 條`}else{$('#tfill').style.width=(F.t/60*100)+'%';$('#tbar').classList.toggle('low',F.t<=10);$('#ttxt').textContent=Math.ceil(F.t)+' 秒'}$('#fsc').textContent=F.score+' 條'}
-function spawnFish(initial){
-  let a,b,tries=0;do{[a,b]=F.next();tries++}while(tries<5&&F.fish.some(f=>f.a===a&&f.b===b));
-  const ok=Math.random()<.5,shown=ok?a*b:wrongOf(a,b),dir=Math.random()<.5?-1:1,w=clamp(F.W*.3,118,210),h=w*.5;
-  let y,t=0;do{y=F.top+50+Math.random()*Math.max(10,F.H-F.top-h-80);t++}while(t<12&&F.fish.some(f=>Math.abs(f.y-y)<h*1.05&&(initial||(dir>0?f.x<F.W*.45:f.x>F.W*.4))));
-  const x=initial?Math.random()*(F.W-w):(dir>0?-w:F.W);
-  const el=document.createElement('div');el.className='fish'+(dir>0?' r':'');el.style.width=w+'px';el.style.height=h+'px';
-  el.innerHTML=fishSVG(FCOL[Math.random()*FCOL.length|0])+`<span class="lbl">${a}×${b}=${shown}</span>`;sea.appendChild(el);
-  F.fish.push({a,b,shown,ok,dir,w,h,x,y,y0:y,ph:Math.random()*6,vx:dir*(48+Math.random()*42),el});
-}
-function fTarget(e){const r=sea.getBoundingClientRect();F.tx=clamp(e.clientX-r.left,16,F.W-16);F.ty=clamp(e.clientY-r.top-24,F.top+10,F.H-40)}
-sea.addEventListener('pointerdown',e=>{if(!F.run)return;sfx('drip');F.drag=true;try{sea.setPointerCapture(e.pointerId)}catch(_){}fTarget(e)});
-sea.addEventListener('pointermove',e=>{if(F.run&&F.drag)fTarget(e)});
-['pointerup','pointercancel'].forEach(t=>sea.addEventListener(t,()=>F.drag=false));
-document.addEventListener('keydown',e=>{if(!F.run)return;const m={ArrowLeft:[-40,0],ArrowRight:[40,0],ArrowUp:[0,-40],ArrowDown:[0,40]}[e.key];if(!m)return;e.preventDefault();F.tx=clamp(F.tx+m[0],16,F.W-16);F.ty=clamp(F.ty+m[1],F.top+10,F.H-40)});
-const ro=new ResizeObserver(()=>{if(F.run){fMeasure();F.tx=clamp(F.tx,16,F.W-16);F.ty=clamp(F.ty,F.top+10,F.H-40)}if(typeof D!=='undefined'){if(D.mode==='tug')tugMeasure();if(D.mode==='apple')appleMeasure()}});ro.observe(sea);
-function fToast(msg,cls){const t=$('#ftoast');t.textContent=msg;t.className='ftoast show '+cls;clearTimeout(F.tt);F.tt=setTimeout(()=>t.className='ftoast',1500)}
-function fFloat(x,y,txt,col){const d=document.createElement('div');d.className='float';d.style.cssText=`left:${x}px;top:${y}px;color:${col}`;d.textContent=txt;sea.appendChild(d);setTimeout(()=>d.remove(),950)}
-function move(px,py,qx,qy,sp){const dx=qx-px,dy=qy-py,d=Math.hypot(dx,dy);return d<=sp||d<.001?[qx,qy,true]:[px+dx/d*sp,py+dy/d*sp,false]}
-function fLoop(now){
-  if(!F.run)return;const dt=clamp((now-F.last)/1000,0,.05);F.last=now;
-  F.el+=dt;if(!F.Q){F.t-=dt;if(F.t<=0){F.t=0;fHud();fishEnd();return}const sec=Math.ceil(F.t);if(sec<=5&&sec!==F.ls){F.ls=sec;sfx('tick')}}
-  F.spawn-=dt;if(F.spawn<=0&&F.fish.length<(F.W<560?5:7)){spawnFish();F.spawn=.8+Math.random()*.9}
-  if(F.state==='free'){[F.hx,F.hy]=move(F.hx,F.hy,F.tx,F.ty,560*dt)}
-  else{let done;[F.hx,F.hy,done]=move(F.hx,F.hy,F.rest.x,F.rest.y,650*dt);if(done)fLand()}
-  const boost=1+(F.Q?F.caught/F.Q:(60-F.t)/60)*.6;
-  for(const f of F.fish){
-    if(f===F.carry){f.x=f.dir<0?F.hx-6:F.hx-f.w+6;f.y=F.hy+32-f.h*.45}
-    else{f.x+=f.vx*dt*boost;f.ph+=dt*2;f.y=f.y0+Math.sin(f.ph)*6}
-  }
-  F.fish=F.fish.filter(f=>{const gone=f!==F.carry&&(f.x<-f.w-20||f.x>F.W+20);if(gone)f.el.remove();return !gone});
-  if(F.state==='free'&&Math.hypot(F.tx-F.hx,F.ty-F.hy)<24){const px=F.hx,py=F.hy+32;for(const f of F.fish){if(px>f.x+8&&px<f.x+f.w-8&&py>f.y+4&&py<f.y+f.h-4){fCatch(f);break}}}
-  for(const f of F.fish){const t=`translate(${f.x}px,${f.y}px)`;f.el.style.transform=t;f.el.style.setProperty('--t',t)}
-  hookEl.style.transform=`translate(${F.hx-15}px,${F.hy}px)`;
-  fline.setAttribute('x1',F.tip.x);fline.setAttribute('y1',F.tip.y);fline.setAttribute('x2',F.hx);fline.setAttribute('y2',F.hy+1);
-  fHud();requestAnimationFrame(fLoop);
-}
-function fCatch(f){
-  F.carry=f;F.state='reel';F.caught++;const ans=f.a*f.b;sfx('plop');sfx('reel');
-  if(f.ok){F.score++;F.ok++;f.el.classList.add('good');sfx('ok');fToast(`答對了！${f.a}×${f.b}=${ans}`,'good');fFloat(F.hx,F.hy,'+1','#15803d')}
-  else{F.score=Math.max(0,F.score-1);F.bad++;F.miss.push(`${f.a}×${f.b}=${ans}（魚上寫 ${f.shown}）`);f.el.classList.add('bad');sfx('bad');fToast(`算錯的魚！${f.a}×${f.b} 應該是 ${ans}`,'bad');fFloat(F.hx,F.hy,'-1','#c81e33')}
-}
-function fLand(){const f=F.carry;if(f){f.el.classList.add('pop');setTimeout(()=>f.el.remove(),400);F.fish=F.fish.filter(x=>x!==f);sfx('pop')}F.carry=null;F.state='free';if(!F.drag){F.tx=F.hx;F.ty=F.hy}if(F.Q&&F.caught>=F.Q&&F.run){fHud();fishEnd()}}
-function fishEnd(){
-  F.run=false;theme(null);if(!F.Q)sfx('timeup');confetti(sea,50,CONF);const best=store.get('fishBest',0),nb=!F.Q&&F.score>best;if(nb)store.set('fishBest',F.score);store.set('fishPlays',store.get('fishPlays',0)+1);sfx('win');
-  const miss=[...new Set(F.miss)];
-  setTimeout(()=>{if(!$('#fishGame').hidden)openModal(html)},900);
-  const html=(`<h2>${F.Q?'釣完了！':nb&&F.score?'新紀錄！':'時間到！'}</h2><div class="big">${F.Q?`${F.ok} / ${F.Q}`:F.score+' 條'}</div>
-  <p style="text-align:center">釣到算對的魚 <b class="num-font">${F.ok}</b> 條，算錯的魚 <b class="num-font">${F.bad}</b> 條<br>${F.Q?`用了 <b class="num-font">${Math.round(F.el)}</b> 秒`:`最佳紀錄 <b class="num-font">${Math.max(best,F.score)}</b> 條`}</p>
-  ${miss.length?`<h3>再看一次這些算式</h3><ul>${miss.map(m=>`<li class="num-font">${m}</li>`).join('')}</ul>`:F.ok?'<p style="text-align:center">一條錯的都沒釣到，眼力超好！</p>':''}
-  <div class="acts"><button class="btn" data-act="fish">再釣一次</button><button class="btn ghost" data-act="home">回首頁</button></div>`);
-}
+const HOOK=`<svg class="hk" viewBox="0 0 24 34" fill="none" stroke="#5b6573" stroke-width="3" stroke-linecap="round"><path d="M12 0v22a6 6 0 1 1-6-6"/><path d="M6 16l-2 4" stroke-width="2"/></svg>`;
+const BOOT=`<svg viewBox="0 0 50 50" aria-hidden="true"><path d="M14 6h14v22l14 6q4 2 4 7v4H10V6z" fill="#7c5a3a" stroke="#4a3220" stroke-width="2.5" stroke-linejoin="round"/><path d="M10 39h36" stroke="#4a3220" stroke-width="2.5"/><path d="M14 12h14M14 18h14" stroke="#a8825c" stroke-width="2"/><path d="M22 47q1 3 0 3" stroke="#7dd3fc" stroke-width="2.5" stroke-linecap="round"/></svg>`;
+const ro=new ResizeObserver(()=>{if(typeof D!=='undefined'){if(D.mode==='tug')tugMeasure();if(D.mode==='apple')appleMeasure();if(D.mode==='fish')fishMeasure()}});
+function fishMeasure(){if(D.mode!=='fish'||!D.fs)return;const sc=$('#scene .fscene');if(!sc)return;const H=sc.clientHeight,fh=Math.min(sc.clientWidth,H)*.085+30;[0,1].forEach(i=>{const b=$('#fb'+i),l=$('#fl'+i);if(!b||!l)return;const tip=b.offsetTop+b.offsetHeight*.053,tg=D.fs.st[i]==='up'?H*.40-fh-30:H*.74;l.style.height=Math.max(12,tg-tip)+'px'})}
+function fishBoot(i){const l=$('#fl'+i);if(!l)return;const c=l.querySelector('.cat');c.innerHTML=`<div class="cboot">${BOOT}</div>`;D.fs.st[i]='up';fishMeasure();sfx('reel');later(()=>sfx('bonk'),760);later(()=>{c.innerHTML='';D.fs.st[i]='down';fishMeasure();sfx('plop')},1700)}
 
 /* ---------- princess maze ---------- */
 function appleSVG(){return `<svg viewBox="0 0 60 60" aria-hidden="true"><ellipse cx="30" cy="55" rx="17" ry="3.2" fill="#00000022"/>
@@ -836,18 +764,26 @@ $('#artApple').innerHTML=`<div style="left:3%;bottom:8%;width:20%">${mouseSVG()}
 let NAMES=['粉藍豬','粉紅豬'];const SKIN=['blue','pink'],CHECK=2600,MZS={6:[6,8],10:[6,8],15:[7,10],20:[8,11],30:[10,13]},PRC=[{dr:'#93c5fd',dd:'#2563eb',hr:'#a0622d',hd:'#6b3d17'},{}];
 const D={mode:'',run:false,phase:'',timers:[],p:[]};const duel=$('#duel');const pl=i=>duel.querySelector(`.pl[data-i="${i}"]`);
 const later=(fn,ms)=>{const t=setTimeout(fn,ms);D.timers.push(t);return t};
-function setPlayers(mode){NAMES=mode==='maze'?['藍公主','粉紅公主']:mode==='apple'?['小老鼠','小貓咪']:['粉藍豬','粉紅豬'];[0,1].forEach(i=>{pl(i).querySelector('.nmx').textContent=NAMES[i];pl(i).querySelector('.av').innerHTML=mode==='apple'?(i?catSVG():mouseSVG()).replace(/viewBox="[^"]*"/,'viewBox="12 4 76 70"'):mode==='maze'?princessSVG(PRC[i]).replace(/viewBox="[^"]*"/,'viewBox="22 4 56 66"'):pigSVG({skin:SKIN[i]}).replace(/viewBox="[^"]*"/,'viewBox="24 2 72 84"')})}
+function setPlayers(mode){NAMES=mode==='maze'?['藍公主','粉紅公主']:mode==='apple'?['小老鼠','小貓咪']:mode==='fish'?['藍小熊','粉紅小熊']:['粉藍豬','粉紅豬'];[0,1].forEach(i=>{pl(i).querySelector('.nmx').textContent=NAMES[i];pl(i).querySelector('.av').innerHTML=mode==='fish'?boatSVG(BEAR[i]).replace(/viewBox="[^"]*"/,'viewBox="52 2 86 90"'):mode==='apple'?(i?catSVG():mouseSVG()).replace(/viewBox="[^"]*"/,'viewBox="12 4 76 70"'):mode==='maze'?princessSVG(PRC[i]).replace(/viewBox="[^"]*"/,'viewBox="22 4 56 66"'):pigSVG({skin:SKIN[i]}).replace(/viewBox="[^"]*"/,'viewBox="24 2 72 84"')})}
 setPlayers('tug');
 const pumpkin=`<svg viewBox="0 0 60 50" aria-hidden="true"><ellipse cx="30" cy="30" rx="27" ry="19" fill="#f97316" stroke="#c2410c" stroke-width="2"/><path d="M30 12q2-8 8-9" stroke="#3f6212" stroke-width="3" fill="none"/><path d="M17 26l5-7 5 7zM33 26l5-7 5 7zM16 34q14 9 28 0l-4 4-3-3-4 4-3-4-4 4-3-3z" fill="#3b1d0a"/></svg>`;
 function setBar(i,f){const t=pl(i).querySelector('.tm');t.firstElementChild.style.width=(f*100)+'%';t.classList.toggle('low',f<.3)}
 function duelStart(mode){
-  D.timers.forEach(clearTimeout);D.timers=[];Object.assign(D,{mode,run:false,phase:'',pos:0,items:[0,0],next:maker(),T:ansTime,Q:qCount,round:0,goal:mode==='maze'?(qCount||6):mode==='apple'?(qCount||10):8});setPlayers(mode);
+  D.timers.forEach(clearTimeout);D.timers=[];Object.assign(D,{mode,run:false,phase:'',pos:0,items:[0,0],next:maker(),T:ansTime,Q:qCount,round:0,goal:mode==='maze'?(qCount||6):mode==='apple'?(qCount||10):mode==='fish'?(qCount||8):8});setPlayers(mode);
   D.p=[0,1].map(()=>({pick:null,t:0,ok:0,bad:0,miss:0}));
   duel.className='screen '+mode;show('duel');$('#endBtns').hidden=true;
   [0,1].forEach(i=>{const h=pl(i);setRnd(i);h.classList.remove('done');h.querySelector('.q').textContent='準備…';h.querySelector('.ch').innerHTML='';h.querySelector('.info').textContent='';setBar(i,1)});
   if(mode==='tug'){
     $('#scene').innerHTML=`<div class="field" id="field"><div class="cloud"></div><div class="cloud"></div><div class="sign">小豬澡堂</div><div class="bush"></div><div class="tub">${tubSVG()}</div><div class="ropeg" id="ropeg"><div class="rope"></div><div class="bow">${bowSVG}</div><div class="tp l" id="tp0">${pigSVG({skin:'blue',hw:'band',pull:1,sweat:1})}</div><div class="tp r" id="tp1">${pigSVG({hw:'cap',pull:1,sweat:1})}</div></div><div class="meter"><i id="mk"></i></div></div>`;
     tugMeasure();
+  }else if(mode==='fish'){
+    const N=D.goal;D.fs={st:['down','down']};
+    $('#scene').innerHTML=`<div class="fscene"><div class="sun"></div><div class="cloud" style="left:6%;top:16%"></div><div class="cloud" style="left:66%;top:20%;transform:scale(.8)"></div><div class="cap">答對就釣起一條魚，先釣滿 ${N} 條的小熊獲勝！</div><div class="wv"></div>
+      ${[[56,24,0],[66,31,-7],[76,27,-14],[62,35,-4],[86,22,-10]].map(([y,d,dl],k)=>`<div class="sw${k%2?' rv':''}" style="top:${y}%;--d:${d}s;animation-delay:${dl}s">${fishSVG(FCOL[k])}</div>`).join('')}
+      ${[0,1,2,3,4].map(k=>`<i class="bub" style="left:${10+k*20}%;animation-delay:${-k*1.4}s"></i>`).join('')}
+      ${[0,1].map(i=>`<div class="fboat ${i?'r':'l'}" id="fb${i}">${boatSVG(BEAR[i])}<div class="fln" id="fl${i}">${HOOK}<div class="cat"></div></div></div>`).join('')}
+      ${[0,1].map(i=>`<div class="fnm ${i?'r':'l'}" id="hp${i}"><div class="nm">${NAMES[i]}・<span class="cnt">0</span>/${N}</div><div class="dots">${N<=15?'<i></i>'.repeat(N):''}</div></div>`).join('')}</div>`;
+    fishMeasure();later(fishMeasure,60);
   }else if(mode==='apple'){
     const N=D.goal;D.ap=[0,0];
     $('#scene').innerHTML=`<div class="ascene"><div class="cap">一題一顆蘋果，先吃到起司的獲勝！</div>${[0,1].map(i=>`<div class="ab ${i?'r':'l'}" id="hp${i}"><div class="agw"><div class="ag">${Array.from({length:N},()=>`<div class="ac">${appleSVG()}</div>`).join('')}<div class="ac chz">${cheeseSVG()}</div></div><div class="cr">${i?catSVG():mouseSVG()}</div></div><div class="nm">${NAMES[i]}・<span class="cnt">0</span>/${N}</div></div>`).join('')}</div>`;
@@ -870,7 +806,7 @@ function duelStart(mode){
 }
 function setRnd(i){pl(i).querySelector('.who small').textContent=D.Q&&D.round?`第 ${D.round}/${D.Q} 題`:(i?'右邊':'左邊')}
 function showRes(i,big,small,win){const r=pl(i).querySelector('.res');r.hidden=false;r.className='res'+(win?' win':'');r.innerHTML=`<b>${big}</b>${small?`<span>${small}</span>`:''}`}
-function askInfo(i){if(D.mode==='tug'){const lead=i===0?D.pos:-D.pos;if(D.Q)return lead>0?`領先 ${lead} 格，撐到最後就贏了！`:lead<0?`落後 ${-lead} 格，加油拉回來！`:'答對又最快，就能拉一格！';return lead>0?`領先 ${lead} 格，再 ${WIN-lead} 格就贏了！`:lead<0?`落後 ${-lead} 格，加油拉回來！`:'答對又最快，就能拉一格！'}if(D.mode==='apple')return D.items[i]+1>=D.goal?'答對吃掉最後一顆，就能吃起司！':`答對就能吃第 ${D.items[i]+1} 顆蘋果`;if(D.mode!=='maze'&&D.items[i]>=8)return D.mode==='hal'?'全部穿好了！答對可以多拿星星':'房子蓋好了！答對可以多拿星星';return D.mode==='hal'?`答對就穿上：${ITEMS[D.items[i]]}`:D.mode==='maze'?`答對就能打開第 ${D.items[i]+1} 道魔法門`:`答對就蓋：${PIECES[D.items[i]]}`}
+function askInfo(i){if(D.mode==='tug'){const lead=i===0?D.pos:-D.pos;if(D.Q)return lead>0?`領先 ${lead} 格，撐到最後就贏了！`:lead<0?`落後 ${-lead} 格，加油拉回來！`:'答對又最快，就能拉一格！';return lead>0?`領先 ${lead} 格，再 ${WIN-lead} 格就贏了！`:lead<0?`落後 ${-lead} 格，加油拉回來！`:'答對又最快，就能拉一格！'}if(D.mode==='fish')return D.items[i]+1>=D.goal?'再釣一條就釣滿了！':`答對就能釣起第 ${D.items[i]+1} 條魚`;if(D.mode==='apple')return D.items[i]+1>=D.goal?'答對吃掉最後一顆，就能吃起司！':`答對就能吃第 ${D.items[i]+1} 顆蘋果`;if(D.mode!=='maze'&&D.items[i]>=8)return D.mode==='hal'?'全部穿好了！答對可以多拿星星':'房子蓋好了！答對可以多拿星星';return D.mode==='hal'?`答對就穿上：${ITEMS[D.items[i]]}`:D.mode==='maze'?`答對就能打開第 ${D.items[i]+1} 道魔法門`:`答對就蓋：${PIECES[D.items[i]]}`}
 function nextRound(){
   if(!D.run)return;[D.a,D.b]=D.next();D.ans=D.a*D.b;D.phase='ask';D.round++;const opts=options(D.a,D.b);
   [0,1].forEach(i=>{const p=D.p[i],h=pl(i);p.pick=null;p.t=0;h.classList.remove('done');
@@ -900,8 +836,9 @@ function check(){
     let m;
     if(!c[0]&&!c[1])m=`沒人答對・答案是 ${n}`;
     else if(p.pick===null)m=`時間到！答案是 ${n}`;
-    else if(!c[i])m=`答錯了，答案是 ${n}`;
+    else if(!c[i])m=D.mode==='fish'?`釣到舊靴子！答案是 ${n}`:`答錯了，答案是 ${n}`;
     else if(D.mode==='tug')m=win[i]?(c[1-i]?'都答對！你比較快，拉一格！':'答對了！拉過來一格！'):'答對了！可是對手快一點點';
+    else if(D.mode==='fish')m=D.items[i]+1>=D.goal?'答對了！釣滿了！':'答對了！釣到一條魚！';
     else if(D.mode==='apple')m=D.items[i]+1>=D.goal?'答對了！衝向起司！':'答對了！吃掉一顆蘋果！';
     else if(D.mode!=='maze'&&D.items[i]>=8)m='答對了！多拿一顆星！';
     else m=D.mode==='hal'?`答對了！穿上${ITEMS[D.items[i]]}！`:D.mode==='maze'?(D.items[i]+1>=D.goal?'答對了！衝向城堡！':'答對了！魔法門打開了！'):`答對了！蓋好${PIECES[D.items[i]]}！`;
@@ -910,7 +847,7 @@ function check(){
   later(()=>{
     const last=D.Q&&D.round>=D.Q;
     if(D.mode==='tug'){if(win[0]||win[1]){D.pos+=win[0]?1:-1;tugMeasure();sfx('pull')}if(!D.Q&&Math.abs(D.pos)>=WIN)return duelEnd(D.pos>0?0:1);if(last)return later(()=>duelEnd(D.pos>0?0:D.pos<0?1:-1,true),500)}
-    else{let dur=0;[0,1].forEach(i=>{if(win[i])dur=Math.max(dur,dress(i)||0)});const f=D.items.map(k=>k>=D.goal&&(!D.Q||D.mode==='maze'||D.mode==='apple'));let r=null,by=false;if(f[0]||f[1])r=f[0]&&f[1]?-1:f[0]?0:1;else if(last){by=true;const [a,b]=D.items;r=a>b?0:b>a?1:-1}
+    else{if(D.mode==='fish')[0,1].forEach(i=>{if(!c[i]&&D.p[i].pick!==null)fishBoot(i)});let dur=0;[0,1].forEach(i=>{if(win[i])dur=Math.max(dur,dress(i)||0)});const f=D.items.map(k=>k>=D.goal&&(!D.Q||D.mode==='maze'||D.mode==='apple'||D.mode==='fish'));let r=null,by=false;if(f[0]||f[1])r=f[0]&&f[1]?-1:f[0]?0:1;else if(last){by=true;const [a,b]=D.items;r=a>b?0:b>a?1:-1}
       if(r!==null)return later(()=>duelEnd(r,by),dur?dur+250:by?500:0)}
     later(nextRound,CHECK-400)},400);
 }
@@ -919,7 +856,11 @@ function mzPlace(i,c,prev){const m=D.mz.ms[i],pre='m'+i,pr=$('#'+pre+'pr');if(!p
 function crumbs(el){for(let k=0;k<7;k++){const a=Math.random()*Math.PI*2,r=20+Math.random()*26;el.insertAdjacentHTML('beforeend',`<i class="crumb" style="--dx:${(Math.cos(a)*r).toFixed(0)}px;--dy:${(Math.sin(a)*r-10).toFixed(0)}px;animation-delay:${(Math.random()*.15).toFixed(2)}s"></i>`)}setTimeout(()=>el.querySelectorAll('.crumb').forEach(c=>c.remove()),1000)}
 function appleMeasure(){if(D.mode!=='apple')return;[0,1].forEach(i=>{const hp=$('#hp'+i);if(!hp)return;const w=hp.querySelector('.agw'),g=w.querySelector('.ag'),n=g.children.length,W=w.clientWidth*.78,H=w.clientHeight;if(!W||!H)return;let best=0,bc=1;for(let c=1;c<=Math.min(n,10);c++){const cs=Math.min(W/c,H/Math.ceil(n/c));if(cs>best){best=cs;bc=c}}const cs=Math.floor(Math.min(best,130));g.style.gridTemplateColumns=`repeat(${bc},${cs}px)`;g.style.gridAutoRows=cs+'px';w.style.setProperty('--cs',cs+'px');apPlace(i)})}
 function apPlace(i){const hp=$('#hp'+i);if(!hp)return;const w=hp.querySelector('.agw'),g=w.querySelector('.ag'),cell=g.children[Math.min(D.ap[i],g.children.length-1)],cr=w.querySelector('.cr'),cs=cell.offsetWidth;cr.style.transform=`translate(${cell.offsetLeft+(i?cs*.5:-cs*.45)}px,${cell.offsetTop+cs*.08}px)`}
-function dress(i){if(D.mode==='apple'){const k=D.items[i]++,hp=$('#hp'+i),cells=hp.querySelectorAll('.ac'),cr=hp.querySelector('.cr');hp.querySelector('.cnt').textContent=D.items[i];
+function dress(i){if(D.mode==='fish'){const k=D.items[i]++,hp=$('#hp'+i),l=$('#fl'+i),c=l.querySelector('.cat');hp.querySelector('.cnt').textContent=D.items[i];const d=hp.querySelectorAll('.dots i')[k];if(d)d.classList.add('on');
+    c.innerHTML=`<div class="cfish">${fishSVG(FCOL[(k+i*3)%FCOL.length])}<b>${D.ans}</b></div>`;D.fs.st[i]='up';fishMeasure();sfx('reel');
+    later(()=>sfx('splash2'),620);later(()=>{c.firstElementChild?.classList.add('got');sfx('pop')},1250);
+    later(()=>{c.innerHTML='';D.fs.st[i]='down';fishMeasure();sfx('plop')},1700);return 1500}
+  if(D.mode==='apple'){const k=D.items[i]++,hp=$('#hp'+i),cells=hp.querySelectorAll('.ac'),cr=hp.querySelector('.cr');hp.querySelector('.cnt').textContent=D.items[i];
     cr.classList.add('chomp');sfx('chomp');later(()=>{cells[k].classList.add('eaten');crumbs(cells[k])},380);
     later(()=>{cr.classList.remove('chomp');D.ap[i]=k+1;apPlace(i);sfx('step')},760);return 1250}
   if(D.mode==='maze'){const k=D.items[i]++,z=D.mz,hp=$('#hp'+i);$('#m'+i+'g'+z.ms[i].path[z.gi[k]]).classList.add('open');sfx('gate');hp.querySelectorAll('.dots i')[k].classList.add('on');hp.querySelector('.cnt').textContent=D.items[i];return walkTo(i,k+1<D.goal?z.gi[k+1]-1:z.ms[i].path.length-1)}
@@ -955,6 +896,12 @@ function duelEnd(w,by){
       h+=[0,1,2,3,4].map(k=>`<i class="rb" style="left:${32+k*8}%;top:52%;animation-delay:${1+k*.35}s"></i>`).join('');
       tub.insertAdjacentHTML('beforeend',h)},1300);
     later(()=>{sc.insertAdjacentHTML('beforeend',`<div class="banner" style="--bc:${TEAM[w]}">${NAMES[w]}贏了！</div>`);confetti(sc,60,CONF)},2000);
+  }else if(D.mode==='fish'){
+    store.set('fishPlays',store.get('fishPlays',0)+1);const fs=$('#scene .fscene');
+    [0,1].forEach(i=>{const b=$('#fb'+i);if(w<0||i===w){b.classList.add('hop');let dr='';for(let k=0;k<14;k++){const a=Math.PI+Math.random()*Math.PI,r=40+Math.random()*60;dr+=`<i class="drop" style="left:0;top:0;--dx:${(Math.cos(a)*r).toFixed(0)}px;--dy:${(Math.sin(a)*r).toFixed(0)}px"></i>`}
+        fs.insertAdjacentHTML('beforeend',`<div class="bigf ${i?'r':'l'}">${fishSVG('#facc15')}</div><div class="spl ${i?'r':'l'}">${dr}</div>`)}else b.classList.add('sad')});
+    sfx('splash');later(()=>sfx(by?'magic':'fanfare'),500);boings(3,600);
+    later(()=>{sc.insertAdjacentHTML('beforeend',`<div class="banner" style="--bc:${w<0?'#1d8fd0':TEAM[w]}">${w<0?(by?'平手！釣得一樣多':'平手！一起釣滿了'):NAMES[w]+(by?'釣得比較多！':'釣滿魚了！')}</div>`);confetti(sc,60,CONF)},700);
   }else if(D.mode==='apple'){
     store.set('applePlays',store.get('applePlays',0)+1);
     [0,1].forEach(i=>{const hp=$('#hp'+i),cr=hp.querySelector('.cr');
@@ -986,11 +933,11 @@ function duelEnd(w,by){
   later(()=>{sfx('win');if(w>=0)later(()=>sfx('sad'),900);
     [0,1].forEach(i=>{const p=D.p[i];
       if(w<0&&(by||D.mode==='tug'))showRes(i,'平手！',`${D.Q} 題做完了，兩邊一樣厲害！<br>`+msg(p),true);
-      else if(w<0)showRes(i,'平手！',({build:'兩間房子同時蓋好了！',maze:'兩位公主同時回到城堡！',apple:'兩隻同時吃到起司！'}[D.mode]||'兩隻小豬同時變裝完成！')+'<br>'+msg(p),true);
-      else if(i===w&&by&&D.mode!=='tug')showRes(i,'你贏了！',`${D.Q} 題做完了，`+({hal:D.items[i]>8?`你穿好全部裝扮，還多拿 ${D.items[i]-8} 顆星！`:`你穿了 ${D.items[i]} 件，比較多！`,build:D.items[i]>8?`你蓋好房子，還多拿 ${D.items[i]-8} 顆星！`:`你蓋了 ${D.items[i]} 樣，比較多！`,maze:`你打開 ${D.items[i]} 道門，走得最遠！`,apple:`你吃了 ${D.items[i]} 顆蘋果，比較多！`}[D.mode])+'<br>'+msg(p),true);
-      else if(i===w)showRes(i,'你贏了！',({tug:`${NAMES[1-i]}掉進澡盆囉！`,hal:'你的小豬最先變裝完成！',build:'你的房子最先蓋好！',maze:'你最先回到城堡！',apple:'你最先吃到起司！'}[D.mode])+'<br>'+msg(p),true);
-      else showRes(i,'差一點點！',({tug:'洗了個泡泡澡，下次再拉回來！',hal:`已經穿了 ${Math.min(8,D.items[i])} 件${D.items[i]>8?`、多拿 ${D.items[i]-8} 顆星`:''}，下次加油！`,build:`已經蓋了 ${Math.min(8,D.items[i])} 樣${D.items[i]>8?`、多拿 ${D.items[i]-8} 顆星`:''}，下次加油！`,maze:`已經打開 ${D.items[i]} 道門，下次加油！`,apple:`已經吃了 ${D.items[i]} 顆蘋果，下次加油！`}[D.mode])+'<br>'+msg(p))});
-    duel.classList.add('ended');$('#endBtns').hidden=false},D.mode==='tug'?2400:D.mode==='apple'?1700:1100);
+      else if(w<0)showRes(i,'平手！',({build:'兩間房子同時蓋好了！',maze:'兩位公主同時回到城堡！',apple:'兩隻同時吃到起司！',fish:'兩隻小熊同時釣滿了！'}[D.mode]||'兩隻小豬同時變裝完成！')+'<br>'+msg(p),true);
+      else if(i===w&&by&&D.mode!=='tug')showRes(i,'你贏了！',`${D.Q} 題做完了，`+({hal:D.items[i]>8?`你穿好全部裝扮，還多拿 ${D.items[i]-8} 顆星！`:`你穿了 ${D.items[i]} 件，比較多！`,build:D.items[i]>8?`你蓋好房子，還多拿 ${D.items[i]-8} 顆星！`:`你蓋了 ${D.items[i]} 樣，比較多！`,maze:`你打開 ${D.items[i]} 道門，走得最遠！`,apple:`你吃了 ${D.items[i]} 顆蘋果，比較多！`,fish:`你釣了 ${D.items[i]} 條魚，比較多！`}[D.mode])+'<br>'+msg(p),true);
+      else if(i===w)showRes(i,'你贏了！',({tug:`${NAMES[1-i]}掉進澡盆囉！`,hal:'你的小豬最先變裝完成！',build:'你的房子最先蓋好！',maze:'你最先回到城堡！',apple:'你最先吃到起司！',fish:'你最先釣滿魚！'}[D.mode])+'<br>'+msg(p),true);
+      else showRes(i,'差一點點！',({tug:'洗了個泡泡澡，下次再拉回來！',hal:`已經穿了 ${Math.min(8,D.items[i])} 件${D.items[i]>8?`、多拿 ${D.items[i]-8} 顆星`:''}，下次加油！`,build:`已經蓋了 ${Math.min(8,D.items[i])} 樣${D.items[i]>8?`、多拿 ${D.items[i]-8} 顆星`:''}，下次加油！`,maze:`已經打開 ${D.items[i]} 道門，下次加油！`,apple:`已經吃了 ${D.items[i]} 顆蘋果，下次加油！`,fish:`已經釣了 ${D.items[i]} 條魚，下次加油！`}[D.mode])+'<br>'+msg(p))});
+    duel.classList.add('ended');$('#endBtns').hidden=false},D.mode==='tug'?2400:D.mode==='apple'?1700:D.mode==='fish'?1500:1100);
 }
 $('#againBtn').addEventListener('click',()=>duelStart(D.mode));
 
