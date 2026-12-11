@@ -303,6 +303,26 @@ footer{color:var(--mut);font-size:13px;text-align:center;margin-top:26px}
 .wnm{position:absolute;bottom:6px;width:46%;display:flex;flex-direction:column;align-items:center;gap:2px}.wnm.l{left:2%}.wnm.r{right:2%}
 .wnm .nm{color:#14532d;font-weight:700;font-size:clamp(13px,3.6cqmin,18px);white-space:nowrap;background:#ffffffc8;border-radius:99px;padding:0 10px}
 .wscene .dots i{background:#16653426}.wscene .dots i.on{background:#e11d48;box-shadow:none}
+/* ---------- relay ---------- */
+.rscene{position:absolute;inset:0;background:repeating-linear-gradient(90deg,#8ad46c 0 36px,#80cc62 36px 72px)}
+.rscene .cap{position:absolute;top:14px;left:60px;right:60px;text-align:center;color:#14532d;font-weight:700;font-size:clamp(14px,4cqmin,20px)}
+.rflags{position:absolute;top:40px;left:-6px;right:-6px;height:12px;display:flex;justify-content:space-between;border-top:2px solid #94a3b8;pointer-events:none}
+.rflags i{width:11px;height:12px;clip-path:polygon(0 0,100% 0,50% 100%);background:var(--c)}
+.rz{position:absolute;top:56px;bottom:36px;left:4px;right:4px}
+.rz>svg{width:100%;height:100%;display:block;overflow:visible}
+.rc{transition:transform .045s linear}.rc.slow{transition:transform .7s ease-in-out}
+.rc .hp2,.rc .fg{transform-box:fill-box;transform-origin:50% 100%}.rc .fg.fl{transform:scaleX(-1)}
+.rc .bt{opacity:0;transition:opacity .2s}.rc.has .bt{opacity:1}
+.rc.run.rab .hp2{animation:prhop .15s ease-in-out infinite alternate}
+.rc.run.tur .hp2{animation:wdl .2s ease-in-out infinite alternate}
+@keyframes wdl{from{transform:rotate(-8deg)}to{transform:rotate(8deg)}}
+.rc.hop .hp2{animation:prhop .38s ease-in-out infinite alternate}
+.rc.done{opacity:.82}
+.rzz{font:700 6px Fredoka,sans-serif;fill:#1e3a8a;animation:zz 1.8s ease-out infinite both}
+@keyframes zz{0%{transform:translate(0,0) scale(.6);opacity:0}25%{opacity:1}100%{transform:translate(5px,-9px) scale(1.2);opacity:0}}
+.rscene .dots i{background:#14532d26}.rscene .dots i.on{background:#ea580c;box-shadow:none}
+.a-relay{background:#86d16a}.a-relay svg{inset:0;width:100%;height:100%}
+.game[data-g=relay] .go{background:#ea580c;box-shadow:0 4px 0 #9a3412}
 .a-wolf{background:linear-gradient(#dcfce7,#a7f3d0)}.a-wolf svg{inset:0;width:100%;height:100%}
 .game[data-g=wolf] .go{background:#16a34a;box-shadow:0 4px 0 #166534}
 /* ---------- cat & mouse apples ---------- */
@@ -458,6 +478,13 @@ footer{color:var(--mut);font-size:13px;text-align:center;margin-top:26px}
         <p>兩個人比賽：通過森林裡的小花、小動物關卡，先到奶奶家的獲勝</p>
         <p class="stat" id="wolfStat">還沒有人到奶奶家</p>
         <div class="meta"><span class="tag">左右對戰</span><button class="go" data-go="wolf">出發去奶奶家 →</button></div>
+      </article>
+      <article class="game" data-g="relay">
+        <div class="art a-relay" id="artRelay"></div>
+        <h3>校慶大隊接力</h3>
+        <p>兔子隊和烏龜隊比賽：答對一題跑一段，四棒接力，先衝過終點的獲勝</p>
+        <p class="stat" id="relayStat">還沒有跑過接力賽</p>
+        <div class="meta"><span class="tag">左右對戰</span><button class="go" data-go="relay">開始接力賽 →</button></div>
       </article>
     </div>
   </section>
@@ -617,6 +644,7 @@ const SFX={bang(){noise(.1,.35);tone(170,0,.12,'square',.07);tone(170,.16,.12,'s
  party(){noise(.15,.22,0,4500);[1047,1319,1568,2093].forEach((f,i)=>tone(f,.05+i*.05,.15,'triangle',.07))},
  timeup(){tone(523,0,.14,'square',.07);tone(392,.16,.32,'square',.07)},
  reel(){for(let i=0;i<8;i++)tone(1700,.1+i*.06,.02,'square',.035)},
+ gun(){noise(.3,.55,0,3500);tone(95,0,.18,'square',.09,40)},snore(){tone(120,0,.55,'sawtooth',.025,95);tone(150,.7,.45,'sine',.05,230)},
  plop(){tone(800,0,.12,'sine',.12,220);noise(.12,.08,0,2500)},
  drip(){tone(1200,0,.06,'sine',.06,600)},
  knock(){[0,.2,.4].forEach(t=>{tone(190,t,.07,'square',.08,120);noise(.05,.16,t,800)})},
@@ -635,6 +663,7 @@ const THM={home:{ms:230,w:'triangle',m:MEL},
  build:{ms:180,w:'square',m:[523,659,784,659,523,0,523,0,587,698,880,698,587,0,587,0,659,784,988,784,659,0,659,0,784,0,659,0,523,0,0,0],g:.022},
  apple:{ms:190,w:'triangle',m:[659,0,784,659,523,0,587,0,659,784,880,0,784,0,659,0,587,0,659,587,523,0,494,0,523,659,784,1047,784,0,0,0]},
  wolf:{ms:220,w:'triangle',m:[523,0,587,659,0,784,659,0,587,0,523,0,440,0,392,0,440,0,523,587,0,659,784,0,880,0,784,0,659,0,0,0]},
+ relay:{ms:170,w:'square',m:[523,0,523,659,784,0,659,0,698,0,698,880,1047,0,880,0,784,0,659,784,698,0,587,0,523,659,587,494,523,0,0,0],g:.022},
  maze:{ms:250,w:'sine',m:[784,0,988,1175,988,0,784,0,880,0,1047,1319,1047,0,880,0,698,0,880,1047,880,0,698,0,784,0,659,0,587,0,0,0],g:.05}};
 function startMusic(){const T=THM[thm];if(mt||!musicOn||!T||!actx())return;mi=0;mt=setInterval(()=>{if(!ac||ac.state!=='running')return;const m=T.m,f=m[mi%m.length];if(f)tone(f,0,T.ms/1000*1.1,T.w,T.g||.035);if(mi%4===0){const r=m.slice(mi%m.length,mi%m.length+4).find(x=>x)||m[0];tone(r/2,0,T.ms/1000*3.5,T.bw||'sine',T.bg||.04)}mi++},T.ms)}
 function stopMusic(){clearInterval(mt);mt=null}
@@ -660,11 +689,12 @@ $('#timeSeg').addEventListener('click',e=>{const b=e.target.closest('button');if
 $('#nums').addEventListener('click',e=>{const b=e.target.closest('.nb');if(!b)return;const n=+b.dataset.n;nums=nums.includes(n)?nums.filter(x=>x!==n):[...nums,n].sort();store.set('nums',nums);sfx('tick');paintNums()});
 $('#allBtn').addEventListener('click',()=>{nums=nums.length?[]:[1,2,3,4,5,6,7,8,9,10];store.set('nums',nums);sfx('tick');paintNums()});
 function paintStats(){
-  const fp=store.get('fishPlays',0),tp=store.get('tugPlays',0),hp=store.get('halPlays',0),bp=store.get('buildPlays',0),mp=store.get('mazePlays',0),ap=store.get('applePlays',0),wp=store.get('wolfPlays',0);
+  const fp=store.get('fishPlays',0),tp=store.get('tugPlays',0),hp=store.get('halPlays',0),bp=store.get('buildPlays',0),mp=store.get('mazePlays',0),ap=store.get('applePlays',0),wp=store.get('wolfPlays',0),rp=store.get('relayPlays',0);
   $('#fishStat').innerHTML=fp?`小熊已經出海 <b>${fp}</b> 次`:'還沒有小熊出海';
   $('#tugStat').innerHTML=tp?`小豬已洗過 <b>${tp}</b> 次澡`:'還沒有小豬洗過澡';
   $('#mazeStat').innerHTML=mp?`公主已經走出 <b>${mp}</b> 次迷宮`:'還沒有公主走出迷宮';
   $('#wolfStat').innerHTML=wp?`已經去了 <b>${wp}</b> 次奶奶家`:'還沒有人到奶奶家';
+  $('#relayStat').innerHTML=rp?`已經跑完 <b>${rp}</b> 場接力賽`:'還沒有跑過接力賽';
   $('#appleStat').innerHTML=ap?`已經吃到 <b>${ap}</b> 次起司`:'還沒有吃到起司';
   $('#buildStat').innerHTML=bp?`已經蓋好 <b>${bp}</b> 間房子`:'還沒有蓋好的房子';
   $('#halStat').innerHTML=hp?`已經舉辦 <b>${hp}</b> 場變裝秀`:'還沒有小豬變裝過';
@@ -783,6 +813,75 @@ function wfWalk(i,t,fast){const z=D.wf,sp=fast?3:1.6,dur=Math.ceil(Math.abs(t-z.
     const pa=z.pt(a),pb=z.pt(b),fg=$('#wc'+i+' .fg');if(fg&&Math.abs(pb.x-pa.x)>.05)fg.classList.toggle('fl',pb.x<pa.x);
     z.cp.forEach((c,j)=>{if(a<c&&b>=c)wfCheer(j)});if(++n%4===0)sfx('step');wfPlace(i);later(st,45)};st();return dur}
 function wfAt(i,x,y){const g=$('#wc'+i);g.classList.add('slow');g.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;g.querySelector('.fg').classList.remove('fl')}
+/* ---------- relay ---------- */
+const RT=['#3b82f6','#ec4899'],svgIn=x=>x.replace(/^<svg[^>]*>|<\/svg>$/g,'');
+const bib=(n,c)=>`<rect x="25" y="47" width="10" height="8.4" rx="1.6" fill="#fff" stroke="${c}" stroke-width=".8"/><text x="30" y="54" text-anchor="middle" font-size="7" font-weight="700" fill="${c}" font-family="Fredoka,sans-serif">${n}</text>`;
+const baton=c=>`<g class="bt"><g transform="rotate(32 45 50)"><rect x="43" y="41" width="4.4" height="16" rx="2" fill="${c}" stroke="#1f2430" stroke-width=".9"/><rect x="43" y="47" width="4.4" height="3.4" fill="#fff"/></g></g>`;
+function rabbitSVG(o={}){const n=o.n||1,c=RT[0],z=o.sleep;return `<svg viewBox="0 0 60 70" aria-hidden="true"><ellipse cx="30" cy="67" rx="13" ry="2.6" fill="#00000026"/>
+  <g transform="rotate(${z?-28:-10} 24 20)"><ellipse cx="24" cy="9" rx="4.6" ry="12" fill="#fff" stroke="#9ca3af" stroke-width="1.6"/><ellipse cx="24" cy="9.5" rx="2" ry="8" fill="#fbcfe8"/></g>
+  <g transform="rotate(${z?28:10} 36 20)"><ellipse cx="36" cy="9" rx="4.6" ry="12" fill="#fff" stroke="#9ca3af" stroke-width="1.6"/><ellipse cx="36" cy="9.5" rx="2" ry="8" fill="#fbcfe8"/></g>
+  <ellipse cx="24" cy="64" rx="5.6" ry="3" fill="#fff" stroke="#9ca3af" stroke-width="1.4"/><ellipse cx="36" cy="64" rx="5.6" ry="3" fill="#fff" stroke="#9ca3af" stroke-width="1.4"/>
+  <path d="M19 44q11-5 22 0l2 16q-13 4.5-26 0z" fill="${c}" stroke="#1e40af" stroke-width="1.6" stroke-linejoin="round"/>${bib(n,'#1e40af')}
+  <ellipse cx="17" cy="50" rx="3" ry="4" fill="#fff" stroke="#9ca3af" stroke-width="1.2"/>${baton(c)}<ellipse cx="43" cy="50" rx="3" ry="4" fill="#fff" stroke="#9ca3af" stroke-width="1.2"/>
+  <circle cx="30" cy="30" r="13" fill="#fff" stroke="#9ca3af" stroke-width="1.6"/>
+  <path d="M17.4 26q12.6-6.5 25.2 0v3.8q-12.6-6.5-25.2 0z" fill="${c}" stroke="#1e40af" stroke-width="1"/><path d="M42 27.5l6.5-3.5-.8 3.2 1.6 2.6z" fill="${c}" stroke="#1e40af" stroke-width=".8" stroke-linejoin="round"/>
+  ${z?'<path d="M22.5 32.5q2.5 2 5 0M32.5 32.5q2.5 2 5 0" stroke="#1f2430" stroke-width="1.4" fill="none" stroke-linecap="round"/>':'<ellipse cx="25" cy="32" rx="2.1" ry="2.6" fill="#1f2430"/><ellipse cx="35" cy="32" rx="2.1" ry="2.6" fill="#1f2430"/><circle cx="25.8" cy="31.1" r=".85" fill="#fff"/><circle cx="35.8" cy="31.1" r=".85" fill="#fff"/>'}
+  <ellipse cx="21.3" cy="36" rx="2.4" ry="1.5" fill="#fb7185" opacity=".5"/><ellipse cx="38.7" cy="36" rx="2.4" ry="1.5" fill="#fb7185" opacity=".5"/>
+  <path d="M28.6 35.2h2.8l-1.4 1.6z" fill="#f472b6"/><path d="M30 36.8v1.4M30 38.2q-1.8 1.7-3.4.4M30 38.2q1.8 1.7 3.4.4" stroke="#6b7280" stroke-width="1" fill="none" stroke-linecap="round"/>
+  <rect x="28.8" y="38.8" width="2.4" height="2.3" rx=".5" fill="#fff" stroke="#9ca3af" stroke-width=".6"/></svg>`}
+function turtleSVG(o={}){const n=o.n||1,c=RT[1];
+  const shell=`<ellipse cx="30" cy="50" rx="19" ry="15" fill="#65a30d" stroke="#3f6212" stroke-width="1.8"/><path d="M13 47q17-7 34 0M14 55q16 6 32 0" stroke="#3f6212" stroke-width="1.2" fill="none"/>`;
+  if(o.hide)return `<svg viewBox="0 0 60 70" aria-hidden="true"><ellipse cx="30" cy="67" rx="17" ry="2.6" fill="#00000026"/>
+  <path d="M10 64q0-24 20-24t20 24z" fill="#65a30d" stroke="#3f6212" stroke-width="1.8" stroke-linejoin="round"/><path d="M23 50h14l3.5 6-3.5 6H23l-3.5-6z" fill="#84cc16" stroke="#3f6212" stroke-width="1.2"/><path d="M14 58l5.5-2M46 58l-5.5-2M23 50l-4-6M37 50l4-6" stroke="#3f6212" stroke-width="1.2"/>
+  <path d="M10 64h40" stroke="#3f6212" stroke-width="1.8" stroke-linecap="round"/><ellipse cx="30" cy="64.5" rx="7" ry="2.6" fill="#1f2430"/><circle cx="27.6" cy="64.3" r=".9" fill="#fff"/><circle cx="32.4" cy="64.3" r=".9" fill="#fff"/><path d="M35 42.5l7-3-.6 3.4 1.8 2.4z" fill="${c}" stroke="#9d174d" stroke-width=".8"/></svg>`;
+  return `<svg viewBox="0 0 60 70" aria-hidden="true"><ellipse cx="30" cy="67" rx="15" ry="2.6" fill="#00000026"/>${shell}
+  <ellipse cx="23" cy="64" rx="5.6" ry="3.2" fill="#86efac" stroke="#15803d" stroke-width="1.4"/><ellipse cx="37" cy="64" rx="5.6" ry="3.2" fill="#86efac" stroke="#15803d" stroke-width="1.4"/>
+  <path d="M20 43q10-4 20 0l1.6 16q-11.6 4.5-23.2 0z" fill="${c}" stroke="#9d174d" stroke-width="1.6" stroke-linejoin="round"/>${bib(n,'#9d174d')}
+  <ellipse cx="15.5" cy="50" rx="3.2" ry="4.2" fill="#86efac" stroke="#15803d" stroke-width="1.2"/>${baton(c)}<ellipse cx="44.5" cy="50" rx="3.2" ry="4.2" fill="#86efac" stroke="#15803d" stroke-width="1.2"/>
+  <ellipse cx="30" cy="29" rx="12.6" ry="11.6" fill="#86efac" stroke="#15803d" stroke-width="1.6"/>
+  <path d="M17.7 25q12.3-6.4 24.6 0v3.7q-12.3-6.4-24.6 0z" fill="${c}" stroke="#9d174d" stroke-width="1"/><path d="M42 26.5l6.5-3.5-.8 3.2 1.6 2.6z" fill="${c}" stroke="#9d174d" stroke-width=".8" stroke-linejoin="round"/>
+  <circle cx="25" cy="30.5" r="2.7" fill="#1f2430"/><circle cx="35" cy="30.5" r="2.7" fill="#1f2430"/><circle cx="25.9" cy="29.5" r="1" fill="#fff"/><circle cx="35.9" cy="29.5" r="1" fill="#fff"/>
+  <ellipse cx="21" cy="34.5" rx="2.4" ry="1.5" fill="#fb7185" opacity=".5"/><ellipse cx="39" cy="34.5" rx="2.4" ry="1.5" fill="#fb7185" opacity=".5"/>
+  <path d="M26 35q4 3.2 8 0" stroke="#15803d" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>`}
+function trophySVG(c){return `<svg viewBox="0 0 40 44" aria-hidden="true"><ellipse cx="20" cy="42" rx="12" ry="2" fill="#00000026"/>
+  <path d="M10 6q-8 0-7 7t10 8M30 6q8 0 7 7t-10 8" fill="none" stroke="#ca8a04" stroke-width="2.6"/>
+  <path d="M9 3h22v8q0 13-11 13T9 11z" fill="#facc15" stroke="#a16207" stroke-width="1.6" stroke-linejoin="round"/><path d="M13 6v6q0 6 4 8" stroke="#fef9c3" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M17 24h6v6h-6z" fill="#eab308" stroke="#a16207" stroke-width="1.2"/><path d="M11 30h18l2 9H9z" fill="${c}" stroke="#1f2430" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="${star(20,11,4.6)}" fill="#fff"/></svg>`}
+const rlArt=(i,k,o={})=>(i?turtleSVG:rabbitSVG)({n:k+1,...o});
+const rSprite=(i,k)=>`<g class="rc ${i?'tur':'rab'}${k?'':' has'}" id="rc${i}${k}"><g class="hp2"><g class="fg"><svg x="-10" y="-22.4" width="20" height="23.3" viewBox="0 0 60 70" overflow="visible">${svgIn(rlArt(i,k))}</svg></g></g></g>`;
+function rlBuild(N){const rz=$('#rz');if(!rz)return;const wide=rz.clientWidth>=rz.clientHeight*.95,[VW,VH]=wide?[200,120]:[120,200],cx=VW/2,cy=wide?62:102,h=wide?44:40;
+  const lane=r=>wide?`M${cx} ${cy+r}H${cx+h}A${r} ${r} 0 0 0 ${cx+h} ${cy-r}H${cx-h}A${r} ${r} 0 0 0 ${cx-h} ${cy+r}Z`:`M${cx+r} ${cy}V${cy-h}A${r} ${r} 0 0 0 ${cx-r} ${cy-h}V${cy+h}A${r} ${r} 0 0 0 ${cx+r} ${cy+h}Z`;
+  rz.innerHTML=`<svg viewBox="0 0 ${VW} ${VH}" preserveAspectRatio="xMidYMid meet"><defs><pattern id="rchk" width="2" height="2" patternUnits="userSpaceOnUse"><rect width="2" height="2" fill="#fff"/><rect width="1" height="1" fill="#1f2430"/><rect x="1" y="1" width="1" height="1" fill="#1f2430"/></pattern></defs>
+    <path d="${lane(44)}" fill="none" stroke="#00000018" stroke-width="20" transform="translate(0 1.4)"/><path d="${lane(44)}" fill="none" stroke="#e0674f" stroke-width="18"/><path d="${lane(35)}" fill="#9be07f"/>
+    ${[35.4,44,52.6].map(r=>`<path d="${lane(r)}" fill="none" stroke="#fff" stroke-width="${r===44?.7:.9}"/>`).join('')}
+    <text x="${cx}" y="${cy-(wide?12:22)}" text-anchor="middle" font-size="${wide?9:8.5}" font-weight="700" fill="#ffffffc0" font-family="Huninn,sans-serif">校慶運動會</text>
+    <path id="rl0" d="${lane(40)}" fill="none"/><path id="rl1" d="${lane(48)}" fill="none"/><g id="rmk"></g><g id="rend"></g><g id="rchars"></g></svg>`;
+  const ps=[0,1].map(i=>$('#rl'+i)),L=ps.map(p=>p.getTotalLength()),pt=[0,1].map(i=>l=>{l=((l%L[i])+L[i])%L[i];return ps[i].getPointAtLength(l)});
+  const B=[1,2,3].map(k=>Math.round(N*k/4)),nrm=(i,l)=>{const a=pt[i](l-.5),b=pt[i](l+.5),dx=b.x-a.x,dy=b.y-a.y,n=Math.hypot(dx,dy)||1;return [-dy/n,dx/n]};
+  let mk='';[0,1].forEach(i=>{for(let s=1;s<N;s++){const l=L[i]*s/N,P=pt[i](l);if(B.includes(s)){const [nx,ny]=nrm(i,l);mk+=`<path d="M${(P.x-nx*4).toFixed(1)} ${(P.y-ny*4).toFixed(1)}L${(P.x+nx*4).toFixed(1)} ${(P.y+ny*4).toFixed(1)}" stroke="#facc15" stroke-width="1.6"/>`}else mk+=`<circle cx="${P.x.toFixed(1)}" cy="${P.y.toFixed(1)}" r=".8" fill="#ffffffa0"/>`}});
+  const a=pt[0](0),b=pt[1](0),ux=(b.x-a.x)/8,uy=(b.y-a.y)/8,P0={x:a.x-ux*5,y:a.y-uy*5},P1={x:b.x+ux*5,y:b.y+uy*5},M={x:(P0.x+P1.x)/2,y:(P0.y+P1.y)/2};
+  mk+=wide?`<rect x="${cx-1.6}" y="${cy+35.4}" width="3.2" height="17.2" fill="url(#rchk)"/>`:`<rect x="${cx+35.4}" y="${cy-1.6}" width="17.2" height="3.2" fill="url(#rchk)"/>`;
+  const f=v=>v.toFixed(1);
+  mk+=`<g id="rtape" style="display:none"><g class="popg">${[P0,P1].map(P=>`<line class="rtp" x1="${f(P.x)}" y1="${f(P.y)}" x2="${f(M.x)}" y2="${f(M.y)}" stroke="#ef4444" stroke-width="1.3" stroke-linecap="round" style="transform-origin:${f(P.x)}px ${f(P.y)}px"/>`).join('')}${[P0,P1].map(P=>`<circle cx="${f(P.x)}" cy="${f(P.y)}" r="1.5" fill="#fff" stroke="#64748b" stroke-width=".7"/>`).join('')}</g></g>`;
+  $('#rmk').innerHTML=mk;
+  let ch='';[1,0].forEach(i=>{for(let k=3;k>=0;k--)ch+=rSprite(i,k)});$('#rchars').innerHTML=ch;
+  D.rl={wide,cx,cy,L,pt,nrm,B,N,gap:6,at:[0,0],tg:[0,0],go:[0,0],r:[0,0],pos:[[],[]]};
+  [0,1].forEach(i=>{for(let k=0;k<4;k++){const l=k?L[i]*B[k-1]/N:0;rlSet(i,k,l);const fg=$(`#rc${i}${k} .fg`),p1=pt[i](l),p2=pt[i](l+1);if(fg&&Math.abs(p2.x-p1.x)>.3)fg.classList.toggle('fl',p2.x<p1.x)}})}
+function rlSet(i,k,l){const z=D.rl,Q=z.pt[i](l),[nx,ny]=z.nrm(i,l),o=i?2.6:-2.6,P={x:Q.x+nx*o,y:Q.y+ny*o},g=$(`#rc${i}${k}`);z.pos[i][k]=P;if(g)g.style.transform=`translate(${P.x.toFixed(2)}px,${P.y.toFixed(2)}px)`;rlZ()}
+function rlZ(){const z=D.rl,c=$('#rchars');if(!c||z.pos[1].length<4)return;const a=[...c.children],y=e=>z.pos[+e.id[2]][+e.id[3]].y,b=[...a].sort((p,q)=>y(p)-y(q));if(b.some((e,n)=>e!==a[n]))b.forEach(e=>c.appendChild(e))}
+function rlRun(i,t,fast){const z=D.rl,sp=fast?3:1.8,dur=Math.ceil(Math.abs(t-z.at[i])/sp)*45;z.tg[i]=t;if(z.go[i])return dur;z.go[i]=1;let n=0;$(`#rc${i}${z.r[i]}`)?.classList.add('run');
+  const st=()=>{const a=z.at[i],g=z.tg[i],el=$(`#rc${i}${z.r[i]}`);if(Math.abs(g-a)<.01){z.go[i]=0;el?.classList.remove('run');return}const b=a<g?Math.min(g,a+sp):Math.max(g,a-sp);z.at[i]=b;
+    const pa=z.pt[i](a),pb=z.pt[i](b),fg=el?.querySelector('.fg');if(fg&&Math.abs(pb.x-pa.x)>.05)fg.classList.toggle('fl',pb.x<pa.x);
+    if(b>=z.L[i]&&a<z.L[i])rlSnap();if(++n%3===0)sfx('step');rlSet(i,z.r[i],b);later(st,45)};st();return dur}
+function rlHand(i){const z=D.rl,o=$(`#rc${i}${z.r[i]}`);if(z.r[i]>=3)return;z.r[i]++;const nx=$(`#rc${i}${z.r[i]}`);o.classList.remove('has','run');o.classList.add('done');nx.classList.add('has','hop');z.at[i]=z.L[i]*z.B[z.r[i]-1]/z.N;
+  sfx('pop');later(()=>sfx('whoosh'),120);later(()=>nx.classList.remove('hop'),700);if(z.r[i]===3){$('#rtape').style.display='';later(()=>sfx('bell'),300)}}
+function rlSnap(){const t=$('#rtape');if(!t||t.dataset.s)return;t.dataset.s=1;t.style.display='';sfx('snap');t.querySelectorAll('.rtp').forEach((e,k)=>{e.style.transition='transform .55s cubic-bezier(.2,.8,.3,1),opacity .4s .5s';e.style.transform=`rotate(${k?62:-62}deg)`;e.style.opacity=0})}
+function rlTrophy(w){const z=D.rl,y=z.cy+(z.wide?16:20),put=(x,c)=>`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><g class="popg rtro"><svg x="-11" y="-24" width="22" height="24" viewBox="0 0 40 44" overflow="visible">${svgIn(trophySVG(c))}</svg></g></g>`;
+  $('#rend').insertAdjacentHTML('beforeend',w<0?put(z.cx-13,TEAM[0])+put(z.cx+13,TEAM[1]):put(z.cx,TEAM[w]))}
+function rlLose(i){const z=D.rl;let h='';for(let k=0;k<4;k++){const e=$(`#rc${i}${k}`);e.classList.remove('run','hop','done');e.querySelector('svg').innerHTML=svgIn(rlArt(i,k,i?{hide:1}:{sleep:1}));e.querySelector('.fg').classList.remove('fl');
+    const P=z.pos[i][k];if(!i)h+=`<g transform="translate(${(P.x+6).toFixed(1)} ${(P.y-20).toFixed(1)})"><text class="rzz">Z</text><text class="rzz" x="3" y="-2" style="animation-delay:.6s">z</text><text class="rzz" x="5" y="-5" style="animation-delay:1.2s">Z</text></g>`}
+  if(h)$('#rend').insertAdjacentHTML('beforeend',h);sfx(i?'plop':'snore');if(!i)later(()=>sfx('snore'),1500)}
 function appleSVG(){return `<svg viewBox="0 0 60 60" aria-hidden="true"><ellipse cx="30" cy="55" rx="17" ry="3.2" fill="#00000022"/>
   <g class="full"><path d="M30 17c-6-5-20-4-22 9-2 12 6 26 14 27 4 .5 5-1.5 8-1.5s4 2 8 1.5c8-1 16-15 14-27-2-13-16-14-22-9z" fill="#ef4444" stroke="#b91c1c" stroke-width="2" stroke-linejoin="round"/>
   <path d="M16 25q2-6 8-7.5" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".6"/><circle cx="15" cy="31" r="1.6" fill="#fff" opacity=".6"/>
@@ -878,24 +977,36 @@ function fireworks(box,n){const r=box.getBoundingClientRect();for(let k=0;k<n;k+
   <svg x="22" y="74" width="9" height="9" viewBox="0 0 20 20">${CPS[0][2]}</svg><svg x="70" y="48" width="9" height="9" viewBox="0 0 20 20">${CPS[1][2]}</svg><svg x="98" y="74" width="9" height="9" viewBox="0 0 20 20">${CPS[3][2]}</svg>
   <svg x="113" y="16" width="30" height="28" viewBox="0 0 60 56">${cottageSVG()}</svg><svg x="30" y="56" width="22" height="26" viewBox="0 0 60 70">${wolfSVG().replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg><svg x="78" y="50" width="20" height="24" viewBox="0 0 60 70">${redSVG().replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg></svg>`.replace(/ id="[^"]*"/g,'')}
 $('#artApple').innerHTML=`<div style="left:3%;bottom:8%;width:20%">${mouseSVG()}</div><div style="right:3%;bottom:8%;width:22%">${catSVG()}</div>`+[0,1].map(k=>`<div class="ac${k<1?' eaten':''}" style="left:${25+k*10.5}%;bottom:14%;width:11%;aspect-ratio:1">${appleSVG()}</div>`).join('')+`<div class="ac" style="left:39%;top:12%;width:22%;aspect-ratio:1">${cheeseSVG()}</div>`+[0,1].map(k=>`<div class="ac${k<1?' eaten':''}" style="right:${25+k*10.5}%;bottom:14%;width:11%;aspect-ratio:1">${appleSVG()}</div>`).join('');
+{const fl=Array.from({length:14},(_,k)=>{const x=4+k*11.4,y=5+Math.sin(k/13*Math.PI)*8;return `<path d="M${x.toFixed(1)} ${y.toFixed(1)}h7l-3.5 6z" fill="${['#ef4b5a','#ffc53d','#13a89e','#4a9be8','#ec6f98','#7c3aed'][k%6]}"/>`}).join('');
+ $('#artRelay').innerHTML=`<svg viewBox="0 0 160 100" aria-hidden="true"><rect x="10" y="16" width="62" height="28" fill="#fde68a" stroke="#b45309" stroke-width="1.2"/><path d="M6 17l35-9 35 9z" fill="#ef4444" stroke="#991b1b" stroke-width="1.2" stroke-linejoin="round"/><circle cx="41" cy="13.5" r="3" fill="#fff" stroke="#991b1b" stroke-width=".8"/>
+  ${[16,28,48,60].map(x=>`<rect x="${x}" y="22" width="7" height="6" fill="#bfdbfe" stroke="#b45309" stroke-width=".7"/>`).join('')}<rect x="33" y="30" width="16" height="7" rx="1" fill="#ef4444"/><text x="41" y="35.6" text-anchor="middle" font-size="5.6" font-weight="700" fill="#fff" font-family="Huninn,sans-serif">校慶</text>
+  <path d="M0 5Q80 21 160 5" stroke="#94a3b8" stroke-width=".8" fill="none"/>${fl}
+  <rect y="54" width="160" height="38" fill="#e0674f"/><path d="M0 54.5h160M0 73h160M0 91.5h160" stroke="#fff" stroke-width="1"/>${[20,46,72,98].map(x=>`<circle cx="${x}" cy="63.7" r="1" fill="#fff9"/><circle cx="${x+10}" cy="82.3" r="1" fill="#fff9"/>`).join('')}
+  <rect x="128" y="54.5" width="5" height="37" fill="url(#rchkA)"/><defs><pattern id="rchkA" width="2.5" height="2.5" patternUnits="userSpaceOnUse"><rect width="2.5" height="2.5" fill="#fff"/><rect width="1.25" height="1.25" fill="#1f2430"/><rect x="1.25" y="1.25" width="1.25" height="1.25" fill="#1f2430"/></pattern></defs>
+  <path d="M138 52v42" stroke="#ef4444" stroke-width="1.6"/><circle cx="138" cy="52" r="2" fill="#fff" stroke="#64748b"/><circle cx="138" cy="94" r="2" fill="#fff" stroke="#64748b"/>
+  <svg x="66" y="38" width="26" height="30" viewBox="0 0 60 70">${svgIn(rabbitSVG()).replace('class="bt"','')}</svg><svg x="94" y="57" width="26" height="30" viewBox="0 0 60 70">${svgIn(turtleSVG()).replace('class="bt"','')}</svg></svg>`}
 {const m=genMaze(9,5);$('#artMaze').innerHTML=mazeSVG(m,[m.path[Math.floor(m.path.length*.3)],m.path[Math.floor(m.path.length*.7)]],[]).replace(/ id="[^"]*"/g,'');}
 
 /* ---------- duel ---------- */
 let NAMES=['粉藍豬','粉紅豬'];const SKIN=['blue','pink'],CHECK=2600,MZS={6:[6,8],10:[6,8],15:[7,10],20:[8,11],30:[10,13]},PRC=[{dr:'#93c5fd',dd:'#2563eb',hr:'#a0622d',hd:'#6b3d17'},{}];
 const D={mode:'',run:false,phase:'',timers:[],p:[]};const duel=$('#duel');const pl=i=>duel.querySelector(`.pl[data-i="${i}"]`);
 const later=(fn,ms)=>{const t=setTimeout(fn,ms);D.timers.push(t);return t};
-function setPlayers(mode){NAMES=mode==='maze'?['藍公主','粉紅公主']:mode==='apple'?['小老鼠','小貓咪']:mode==='fish'?['藍小熊','粉紅小熊']:mode==='wolf'?['大灰狼','小紅帽']:['粉藍豬','粉紅豬'];[0,1].forEach(i=>{pl(i).querySelector('.nmx').textContent=NAMES[i];pl(i).querySelector('.av').innerHTML=mode==='wolf'?(i?redSVG().replace(/viewBox="[^"]*"/,'viewBox="13 7 34 36"'):wolfSVG().replace(/viewBox="[^"]*"/,'viewBox="10 2 40 42"')):mode==='fish'?boatSVG(BEAR[i]).replace(/viewBox="[^"]*"/,'viewBox="52 2 86 90"'):mode==='apple'?(i?catSVG():mouseSVG()).replace(/viewBox="[^"]*"/,'viewBox="12 4 76 70"'):mode==='maze'?princessSVG(PRC[i]).replace(/viewBox="[^"]*"/,'viewBox="22 4 56 66"'):pigSVG({skin:SKIN[i]}).replace(/viewBox="[^"]*"/,'viewBox="24 2 72 84"')})}
+function setPlayers(mode){NAMES=mode==='maze'?['藍公主','粉紅公主']:mode==='apple'?['小老鼠','小貓咪']:mode==='fish'?['藍小熊','粉紅小熊']:mode==='wolf'?['大灰狼','小紅帽']:mode==='relay'?['兔子隊','烏龜隊']:['粉藍豬','粉紅豬'];[0,1].forEach(i=>{pl(i).querySelector('.nmx').textContent=NAMES[i];pl(i).querySelector('.av').innerHTML=mode==='relay'?(i?turtleSVG().replace(/viewBox="[^"]*"/,'viewBox="12 13 36 36"'):rabbitSVG().replace(/viewBox="[^"]*"/,'viewBox="9 -2 42 46"')):mode==='wolf'?(i?redSVG().replace(/viewBox="[^"]*"/,'viewBox="13 7 34 36"'):wolfSVG().replace(/viewBox="[^"]*"/,'viewBox="10 2 40 42"')):mode==='fish'?boatSVG(BEAR[i]).replace(/viewBox="[^"]*"/,'viewBox="52 2 86 90"'):mode==='apple'?(i?catSVG():mouseSVG()).replace(/viewBox="[^"]*"/,'viewBox="12 4 76 70"'):mode==='maze'?princessSVG(PRC[i]).replace(/viewBox="[^"]*"/,'viewBox="22 4 56 66"'):pigSVG({skin:SKIN[i]}).replace(/viewBox="[^"]*"/,'viewBox="24 2 72 84"')})}
 setPlayers('tug');
 const pumpkin=`<svg viewBox="0 0 60 50" aria-hidden="true"><ellipse cx="30" cy="30" rx="27" ry="19" fill="#f97316" stroke="#c2410c" stroke-width="2"/><path d="M30 12q2-8 8-9" stroke="#3f6212" stroke-width="3" fill="none"/><path d="M17 26l5-7 5 7zM33 26l5-7 5 7zM16 34q14 9 28 0l-4 4-3-3-4 4-3-4-4 4-3-3z" fill="#3b1d0a"/></svg>`;
 function setBar(i,f){const t=pl(i).querySelector('.tm');t.firstElementChild.style.width=(f*100)+'%';t.classList.toggle('low',f<.3)}
 function duelStart(mode){
-  D.timers.forEach(clearTimeout);D.timers=[];Object.assign(D,{mode,run:false,phase:'',pos:0,items:[0,0],next:maker(),T:ansTime,Q:qCount,round:0,goal:mode==='maze'?(qCount||6):mode==='apple'?(qCount||10):mode==='fish'?(qCount||8):mode==='wolf'?(qCount||8):8});setPlayers(mode);
+  D.timers.forEach(clearTimeout);D.timers=[];Object.assign(D,{mode,run:false,phase:'',pos:0,items:[0,0],next:maker(),T:ansTime,Q:qCount,round:0,goal:mode==='maze'?(qCount||6):mode==='apple'?(qCount||10):mode==='fish'?(qCount||8):mode==='wolf'?(qCount||8):mode==='relay'?(qCount||12):8});setPlayers(mode);
   D.p=[0,1].map(()=>({pick:null,t:0,ok:0,bad:0,miss:0}));
   duel.className='screen '+mode;show('duel');$('#endBtns').hidden=true;
   [0,1].forEach(i=>{const h=pl(i);setRnd(i);h.classList.remove('done');h.querySelector('.q').textContent='準備…';h.querySelector('.ch').innerHTML='';h.querySelector('.info').textContent='';setBar(i,1)});
   if(mode==='tug'){
     $('#scene').innerHTML=`<div class="field" id="field"><div class="cloud"></div><div class="cloud"></div><div class="sign">小豬澡堂</div><div class="bush"></div><div class="tub">${tubSVG()}</div><div class="ropeg" id="ropeg"><div class="rope"></div><div class="bow">${bowSVG}</div><div class="tp l" id="tp0">${pigSVG({skin:'blue',hw:'band',pull:1,sweat:1})}</div><div class="tp r" id="tp1">${pigSVG({hw:'cap',pull:1,sweat:1})}</div></div><div class="meter"><i id="mk"></i></div></div>`;
     tugMeasure();
+  }else if(mode==='relay'){
+    const N=D.goal;
+    $('#scene').innerHTML=`<div class="rscene"><div class="cap">四棒接力跑 ${N} 段，先衝過終點的獲勝！</div><div class="rflags">${Array.from({length:30},(_,k)=>`<i style="--c:${CONF[k%CONF.length]}"></i>`).join('')}</div><div class="rz" id="rz"></div>${[0,1].map(i=>`<div class="wnm ${i?'r':'l'}" id="hp${i}"><div class="nm">${NAMES[i]}・<span class="cnt">0</span>/${N}</div><div class="dots">${N<=15?'<i></i>'.repeat(N):''}</div></div>`).join('')}</div>`;
+    rlBuild(N);
   }else if(mode==='wolf'){
     const N=D.goal;
     $('#scene').innerHTML=`<div class="wscene"><div class="cap">通過 ${N} 個森林關卡，先到奶奶家的獲勝！</div><div class="wz" id="wz"></div>${[0,1].map(i=>`<div class="wnm ${i?'r':'l'}" id="hp${i}"><div class="nm">${NAMES[i]}・<span class="cnt">0</span>/${N}</div><div class="dots">${N<=15?'<i></i>'.repeat(N):''}</div></div>`).join('')}</div>`;
@@ -924,13 +1035,13 @@ function duelStart(mode){
   }else{
     $('#scene').innerHTML=`<div class="hscene"><div class="cap">先穿好 8 件裝扮的小豬獲勝！</div><div class="ground"></div><div class="pk">${pumpkin}</div>${[0,1].map(i=>`<div class="hp ${i?'r':'l'}" id="hp${i}"><div class="pigsvg">${pigSVG({hal:1,skin:SKIN[i]})}</div><div class="nm">${NAMES[i]}・<span class="cnt">0</span>/8<span class="bn"></span></div><div class="dots">${ITEMS.map(()=>'<i></i>').join('')}</div></div>`).join('')}</div>`;
   }
-  let n=3;const cd=()=>{[0,1].forEach(i=>showRes(i,n>0?String(n):'開始！',n>0?`每題 ${D.T} 秒${D.Q?`・共 ${D.Q} 題`:''}，時間到一起對答案`:''));sfx(n>0?'tick':'go');
+  let n=3;const cd=()=>{[0,1].forEach(i=>showRes(i,n>0?String(n):'開始！',n>0?`每題 ${D.T} 秒${D.Q?`・共 ${D.Q} 題`:''}，時間到一起對答案`:''));sfx(n>0?'tick':D.mode==='relay'?'gun':'go');
     if(n>0){n--;later(cd,800)}else later(()=>{[0,1].forEach(i=>pl(i).querySelector('.res').hidden=true);D.run=true;duel.classList.add('running');nextRound()},500)};
   cd();
 }
 function setRnd(i){pl(i).querySelector('.who small').textContent=D.Q&&D.round?`第 ${D.round}/${D.Q} 題`:(i?'右邊':'左邊')}
 function showRes(i,big,small,win){const r=pl(i).querySelector('.res');r.hidden=false;r.className='res'+(win?' win':'');r.innerHTML=`<b>${big}</b>${small?`<span>${small}</span>`:''}`}
-function askInfo(i){if(D.mode==='tug'){const lead=i===0?D.pos:-D.pos;if(D.Q)return lead>0?`領先 ${lead} 格，撐到最後就贏了！`:lead<0?`落後 ${-lead} 格，加油拉回來！`:'答對又最快，就能拉一格！';return lead>0?`領先 ${lead} 格，再 ${WIN-lead} 格就贏了！`:lead<0?`落後 ${-lead} 格，加油拉回來！`:'答對又最快，就能拉一格！'}if(D.mode==='wolf'){const k=D.items[i];return `答對就能通過第 ${k+1} 關：${CPS[k%CPS.length][0]}`+(k+1>=D.goal?'，然後就到奶奶家！':'')}if(D.mode==='fish')return D.items[i]+1>=D.goal?'再釣一條就釣滿了！':`答對就能釣起第 ${D.items[i]+1} 條魚`;if(D.mode==='apple')return D.items[i]+1>=D.goal?'答對吃掉最後一顆，就能吃起司！':`答對就能吃第 ${D.items[i]+1} 顆蘋果`;if(D.mode!=='maze'&&D.items[i]>=8)return D.mode==='hal'?'全部穿好了！答對可以多拿星星':'房子蓋好了！答對可以多拿星星';return D.mode==='hal'?`答對就穿上：${ITEMS[D.items[i]]}`:D.mode==='maze'?`答對就能打開第 ${D.items[i]+1} 道魔法門`:`答對就蓋：${PIECES[D.items[i]]}`}
+function askInfo(i){if(D.mode==='tug'){const lead=i===0?D.pos:-D.pos;if(D.Q)return lead>0?`領先 ${lead} 格，撐到最後就贏了！`:lead<0?`落後 ${-lead} 格，加油拉回來！`:'答對又最快，就能拉一格！';return lead>0?`領先 ${lead} 格，再 ${WIN-lead} 格就贏了！`:lead<0?`落後 ${-lead} 格，加油拉回來！`:'答對又最快，就能拉一格！'}if(D.mode==='wolf'){const k=D.items[i];return `答對就能通過第 ${k+1} 關：${CPS[k%CPS.length][0]}`+(k+1>=D.goal?'，然後就到奶奶家！':'')}if(D.mode==='relay'){const s=D.items[i]+1;return `第 ${D.rl.r[i]+1} 棒在跑，答對就前進一段`+(s>=D.goal?'，衝過終點！':D.rl.B.includes(s)?'，然後交棒！':'')}if(D.mode==='fish')return D.items[i]+1>=D.goal?'再釣一條就釣滿了！':`答對就能釣起第 ${D.items[i]+1} 條魚`;if(D.mode==='apple')return D.items[i]+1>=D.goal?'答對吃掉最後一顆，就能吃起司！':`答對就能吃第 ${D.items[i]+1} 顆蘋果`;if(D.mode!=='maze'&&D.items[i]>=8)return D.mode==='hal'?'全部穿好了！答對可以多拿星星':'房子蓋好了！答對可以多拿星星';return D.mode==='hal'?`答對就穿上：${ITEMS[D.items[i]]}`:D.mode==='maze'?`答對就能打開第 ${D.items[i]+1} 道魔法門`:`答對就蓋：${PIECES[D.items[i]]}`}
 function nextRound(){
   if(!D.run)return;[D.a,D.b]=D.next();D.ans=D.a*D.b;D.phase='ask';D.round++;const opts=options(D.a,D.b);
   [0,1].forEach(i=>{const p=D.p[i],h=pl(i);p.pick=null;p.t=0;h.classList.remove('done');
@@ -963,6 +1074,7 @@ function check(){
     else if(!c[i])m=D.mode==='fish'?`釣到舊靴子！答案是 ${n}`:`答錯了，答案是 ${n}`;
     else if(D.mode==='tug')m=win[i]?(c[1-i]?'都答對！你比較快，拉一格！':'答對了！拉過來一格！'):'答對了！可是對手快一點點';
     else if(D.mode==='wolf')m=D.items[i]+1>=D.goal?'答對了！衝向奶奶家！':`答對了！通過${CPS[D.items[i]%CPS.length][0]}關卡！`;
+    else if(D.mode==='relay')m=D.items[i]+1>=D.goal?'答對了！衝向終點！':D.rl.B.includes(D.items[i]+1)?'答對了！交棒給下一棒！':'答對了！往前跑一段！';
     else if(D.mode==='fish')m=D.items[i]+1>=D.goal?'答對了！釣滿了！':'答對了！釣到一條魚！';
     else if(D.mode==='apple')m=D.items[i]+1>=D.goal?'答對了！衝向起司！':'答對了！吃掉一顆蘋果！';
     else if(D.mode!=='maze'&&D.items[i]>=8)m='答對了！多拿一顆星！';
@@ -972,7 +1084,7 @@ function check(){
   later(()=>{
     const last=D.Q&&D.round>=D.Q;
     if(D.mode==='tug'){if(win[0]||win[1]){D.pos+=win[0]?1:-1;tugMeasure();sfx('pull')}if(!D.Q&&Math.abs(D.pos)>=WIN)return duelEnd(D.pos>0?0:1);if(last)return later(()=>duelEnd(D.pos>0?0:D.pos<0?1:-1,true),500)}
-    else{if(D.mode==='fish')[0,1].forEach(i=>{if(!c[i]&&D.p[i].pick!==null)fishBoot(i)});let dur=0;[0,1].forEach(i=>{if(win[i])dur=Math.max(dur,dress(i)||0)});const f=D.items.map(k=>k>=D.goal&&(!D.Q||D.mode==='maze'||D.mode==='apple'||D.mode==='fish'||D.mode==='wolf'));let r=null,by=false;if(f[0]||f[1])r=f[0]&&f[1]?-1:f[0]?0:1;else if(last){by=true;const [a,b]=D.items;r=a>b?0:b>a?1:-1}
+    else{if(D.mode==='fish')[0,1].forEach(i=>{if(!c[i]&&D.p[i].pick!==null)fishBoot(i)});let dur=0;[0,1].forEach(i=>{if(win[i])dur=Math.max(dur,dress(i)||0)});const f=D.items.map(k=>k>=D.goal&&(!D.Q||(D.mode!=='hal'&&D.mode!=='build')));let r=null,by=false;if(f[0]||f[1])r=f[0]&&f[1]?-1:f[0]?0:1;else if(last){by=true;const [a,b]=D.items;r=a>b?0:b>a?1:-1}
       if(r!==null)return later(()=>duelEnd(r,by),dur?dur+250:by?500:0)}
     later(nextRound,CHECK-400)},400);
 }
@@ -981,7 +1093,9 @@ function mzPlace(i,c,prev){const m=D.mz.ms[i],pre='m'+i,pr=$('#'+pre+'pr');if(!p
 function crumbs(el){for(let k=0;k<7;k++){const a=Math.random()*Math.PI*2,r=20+Math.random()*26;el.insertAdjacentHTML('beforeend',`<i class="crumb" style="--dx:${(Math.cos(a)*r).toFixed(0)}px;--dy:${(Math.sin(a)*r-10).toFixed(0)}px;animation-delay:${(Math.random()*.15).toFixed(2)}s"></i>`)}setTimeout(()=>el.querySelectorAll('.crumb').forEach(c=>c.remove()),1000)}
 function appleMeasure(){if(D.mode!=='apple')return;[0,1].forEach(i=>{const hp=$('#hp'+i);if(!hp)return;const w=hp.querySelector('.agw'),g=w.querySelector('.ag'),n=g.children.length,W=w.clientWidth*.78,H=w.clientHeight;if(!W||!H)return;let best=0,bc=1;for(let c=1;c<=Math.min(n,10);c++){const cs=Math.min(W/c,H/Math.ceil(n/c));if(cs>best){best=cs;bc=c}}const cs=Math.floor(Math.min(best,130));g.style.gridTemplateColumns=`repeat(${bc},${cs}px)`;g.style.gridAutoRows=cs+'px';w.style.setProperty('--cs',cs+'px');apPlace(i)})}
 function apPlace(i){const hp=$('#hp'+i);if(!hp)return;const w=hp.querySelector('.agw'),g=w.querySelector('.ag'),cell=g.children[Math.min(D.ap[i],g.children.length-1)],cr=w.querySelector('.cr'),cs=cell.offsetWidth;cr.style.transform=`translate(${cell.offsetLeft+(i?cs*.5:-cs*.45)}px,${cell.offsetTop+cs*.08}px)`}
-function dress(i){if(D.mode==='wolf'){const k=D.items[i]++,hp=$('#hp'+i),z=D.wf;hp.querySelector('.cnt').textContent=D.items[i];const d=hp.querySelectorAll('.dots i')[k];if(d)d.classList.add('on');return k+1<D.goal?wfWalk(i,z.cp[k+1]-z.gap):Math.min(wfWalk(i,z.L-.01),900)}
+function dress(i){if(D.mode==='relay'){const k=D.items[i]++,s=k+1,z=D.rl,hp=$('#hp'+i);hp.querySelector('.cnt').textContent=D.items[i];const d=hp.querySelectorAll('.dots i')[k];if(d)d.classList.add('on');
+    const isB=z.B.includes(s),t=s>=z.N?z.L[i]-z.gap:z.L[i]*s/z.N-(isB?z.gap:0),dur=rlRun(i,t);if(isB)later(()=>rlHand(i),dur+60);return s>=z.N?dur:isB?dur+200:Math.min(dur,900)}
+  if(D.mode==='wolf'){const k=D.items[i]++,hp=$('#hp'+i),z=D.wf;hp.querySelector('.cnt').textContent=D.items[i];const d=hp.querySelectorAll('.dots i')[k];if(d)d.classList.add('on');return k+1<D.goal?wfWalk(i,z.cp[k+1]-z.gap):Math.min(wfWalk(i,z.L-.01),900)}
   if(D.mode==='fish'){const k=D.items[i]++,hp=$('#hp'+i),l=$('#fl'+i),c=l.querySelector('.cat');hp.querySelector('.cnt').textContent=D.items[i];const d=hp.querySelectorAll('.dots i')[k];if(d)d.classList.add('on');
     c.innerHTML=`<div class="cfish">${fishSVG(FCOL[(k+i*3)%FCOL.length])}<b>${D.ans}</b></div>`;D.fs.st[i]='up';fishMeasure();sfx('reel');
     later(()=>sfx('splash2'),620);later(()=>{c.firstElementChild?.classList.add('got');sfx('pop')},1250);
@@ -998,7 +1112,7 @@ function tugMeasure(){const f=$('#field');if(!f)return;const t=$('#tp0');D.step=
   const dp=D.Q&&D.phase!=='end'?clamp(D.pos,1-WIN,WIN-1):clamp(D.pos,-WIN,WIN),sh=-dp*D.step,l=Math.max(0,sh),r=Math.min(0,sh);$('#tp0').style.translate=l+'px 0';$('#tp1').style.translate=r+'px 0';
   const rp=$('#ropeg .rope');rp.style.left=`calc(12% + ${l}px)`;rp.style.right=`calc(12% - ${r}px)`;$('#ropeg .bow').style.translate=sh+'px 0';$('#mk').style.left=(50-dp/WIN*50)+'%'}
 ro.observe($('#stage'));
-const FOCUS={tug:'#tp0,#tp1,#scene .tub',hal:'#hp0 .pigsvg,#hp1 .pigsvg',build:'#scene .it4,#scene .it1,#scene .it6,#scene .bpig',maze:'#m0pr,#m1pr,#scene .castle',apple:'#scene .cr,#scene .chz',fish:'#fb0,#fb1,#scene .bigf,#scene .cat',wolf:'#wc0,#wc1,#wend .cott,#wend .popg'};
+const FOCUS={relay:'#scene .rc,#scene .rtro',tug:'#tp0,#tp1,#scene .tub',hal:'#hp0 .pigsvg,#hp1 .pigsvg',build:'#scene .it4,#scene .it1,#scene .it6,#scene .bpig',maze:'#m0pr,#m1pr,#scene .castle',apple:'#scene .cr,#scene .chz',fish:'#fb0,#fb1,#scene .bigf,#scene .cat',wolf:'#wc0,#wc1,#wend .cott,#wend .popg'};
 function bannerAt(sc,html){sc.insertAdjacentHTML('beforeend',html);const b=sc.lastElementChild,P=b.offsetParent||sc,pr=P.getBoundingClientRect();
   let fs=parseFloat(getComputedStyle(b).fontSize);while(b.offsetWidth>pr.width-16&&fs>14){fs-=2;b.style.fontSize=fs+'px'}
   const rect=(q,w)=>[...document.querySelectorAll(q)].map(e=>e.getBoundingClientRect()).filter(r=>r.width&&r.height).map(r=>({left:r.left,right:r.right,top:r.top,bottom:r.bottom,w}));
@@ -1055,6 +1169,12 @@ function duelEnd(w,by){
       later(()=>{bannerAt(sc,`<div class="banner" style="--bc:${w<0?'#16a34a':TEAM[1]}">${w<0?'平手！大家一起吃點心':'小紅帽和奶奶一起吃點心！'}</div>`);confetti(sc,60,CONF)},dur+2000);
       D.wfEnd=dur+2700;
     }
+  }else if(D.mode==='relay'){
+    store.set('relayPlays',store.get('relayPlays',0)+1);const z=D.rl,ws=w<0?[0,1]:[w];let dur=0;
+    if(!by)ws.forEach(i=>{dur=Math.max(dur,rlRun(i,z.L[i]+z.gap*2.4,true))});
+    later(()=>{ws.forEach(i=>{for(let k=0;k<4;k++){const e=$(`#rc${i}${k}`);e.classList.remove('done','run');e.classList.add('hop')}});rlTrophy(w);sfx(by?'magic':'fanfare');boings(3,250);if(w>=0)later(()=>rlLose(1-w),300)},dur+150);
+    later(()=>{bannerAt(sc,`<div class="banner" style="--bc:${w<0?'#ea580c':TEAM[w]}">${w<0?(by?'平手！跑得一樣遠':'平手！一起衝過終點'):NAMES[w]+(by?'跑得比較遠！':'先衝過終點！')}</div>`);confetti(sc,60,CONF)},dur+1000);
+    D.rlEnd=dur+1600;
   }else if(D.mode==='fish'){
     store.set('fishPlays',store.get('fishPlays',0)+1);const fs=$('#scene .fscene');
     [0,1].forEach(i=>{const b=$('#fb'+i);if(w<0||i===w){b.classList.add('hop');let dr='';for(let k=0;k<14;k++){const a=Math.PI+Math.random()*Math.PI,r=40+Math.random()*60;dr+=`<i class="drop" style="left:0;top:0;--dx:${(Math.cos(a)*r).toFixed(0)}px;--dy:${(Math.sin(a)*r).toFixed(0)}px"></i>`}
@@ -1092,11 +1212,11 @@ function duelEnd(w,by){
   later(()=>{sfx('win');if(w>=0)later(()=>sfx('sad'),900);
     [0,1].forEach(i=>{const p=D.p[i];
       if(w<0&&(by||D.mode==='tug'))showRes(i,'平手！',`${D.Q} 題做完了，兩邊一樣厲害！<br>`+msg(p),true);
-      else if(w<0)showRes(i,'平手！',({build:'兩間房子同時蓋好了！',maze:'兩位公主同時回到城堡！',apple:'兩隻同時吃到起司！',fish:'兩隻小熊同時釣滿了！',wolf:'一起到了奶奶家，大家一起吃點心！'}[D.mode]||'兩隻小豬同時變裝完成！')+'<br>'+msg(p),true);
-      else if(i===w&&by&&D.mode!=='tug')showRes(i,'你贏了！',`${D.Q} 題做完了，`+({hal:D.items[i]>8?`你穿好全部裝扮，還多拿 ${D.items[i]-8} 顆星！`:`你穿了 ${D.items[i]} 件，比較多！`,build:D.items[i]>8?`你蓋好房子，還多拿 ${D.items[i]-8} 顆星！`:`你蓋了 ${D.items[i]} 樣，比較多！`,maze:`你打開 ${D.items[i]} 道門，走得最遠！`,apple:`你吃了 ${D.items[i]} 顆蘋果，比較多！`,fish:`你釣了 ${D.items[i]} 條魚，比較多！`,wolf:`你走得比較遠，${i?'和奶奶一起吃點心！':'把奶奶吃掉了！'}`}[D.mode])+'<br>'+msg(p),true);
-      else if(i===w)showRes(i,'你贏了！',({tug:`${NAMES[1-i]}掉進澡盆囉！`,hal:'你的小豬最先變裝完成！',build:'你的房子最先蓋好！',maze:'你最先回到城堡！',apple:'你最先吃到起司！',fish:'你最先釣滿魚！',wolf:i?'你先到奶奶家，和奶奶一起吃點心！':'你先到奶奶家，把奶奶吃掉了！'}[D.mode])+'<br>'+msg(p),true);
-      else showRes(i,'差一點點！',({tug:'洗了個泡泡澡，下次再拉回來！',hal:`已經穿了 ${Math.min(8,D.items[i])} 件${D.items[i]>8?`、多拿 ${D.items[i]-8} 顆星`:''}，下次加油！`,build:`已經蓋了 ${Math.min(8,D.items[i])} 樣${D.items[i]>8?`、多拿 ${D.items[i]-8} 顆星`:''}，下次加油！`,maze:`已經打開 ${D.items[i]} 道門，下次加油！`,apple:`已經吃了 ${D.items[i]} 顆蘋果，下次加油！`,fish:`已經釣了 ${D.items[i]} 條魚，下次加油！`,wolf:i?'大灰狼先到了，下次要走快一點！':'小紅帽先到了，大灰狼只好餓肚子…'}[D.mode])+'<br>'+msg(p))});
-    duel.classList.add('ended');$('#endBtns').hidden=false},D.mode==='tug'?2400:D.mode==='apple'?1700:D.mode==='fish'?1500:D.mode==='wolf'?D.wfEnd:1100);
+      else if(w<0)showRes(i,'平手！',({build:'兩間房子同時蓋好了！',maze:'兩位公主同時回到城堡！',apple:'兩隻同時吃到起司！',fish:'兩隻小熊同時釣滿了！',relay:'兩隊同時衝過終點！',wolf:'一起到了奶奶家，大家一起吃點心！'}[D.mode]||'兩隻小豬同時變裝完成！')+'<br>'+msg(p),true);
+      else if(i===w&&by&&D.mode!=='tug')showRes(i,'你贏了！',`${D.Q} 題做完了，`+({hal:D.items[i]>8?`你穿好全部裝扮，還多拿 ${D.items[i]-8} 顆星！`:`你穿了 ${D.items[i]} 件，比較多！`,build:D.items[i]>8?`你蓋好房子，還多拿 ${D.items[i]-8} 顆星！`:`你蓋了 ${D.items[i]} 樣，比較多！`,maze:`你打開 ${D.items[i]} 道門，走得最遠！`,apple:`你吃了 ${D.items[i]} 顆蘋果，比較多！`,fish:`你釣了 ${D.items[i]} 條魚，比較多！`,relay:`你們跑了 ${D.items[i]} 段，跑得比較遠！`,wolf:`你走得比較遠，${i?'和奶奶一起吃點心！':'把奶奶吃掉了！'}`}[D.mode])+'<br>'+msg(p),true);
+      else if(i===w)showRes(i,'你贏了！',({tug:`${NAMES[1-i]}掉進澡盆囉！`,hal:'你的小豬最先變裝完成！',build:'你的房子最先蓋好！',maze:'你最先回到城堡！',apple:'你最先吃到起司！',fish:'你最先釣滿魚！',relay:i?'烏龜隊一棒接一棒，先衝過終點！':'兔子隊一棒接一棒，先衝過終點！',wolf:i?'你先到奶奶家，和奶奶一起吃點心！':'你先到奶奶家，把奶奶吃掉了！'}[D.mode])+'<br>'+msg(p),true);
+      else showRes(i,'差一點點！',({tug:'洗了個泡泡澡，下次再拉回來！',hal:`已經穿了 ${Math.min(8,D.items[i])} 件${D.items[i]>8?`、多拿 ${D.items[i]-8} 顆星`:''}，下次加油！`,build:`已經蓋了 ${Math.min(8,D.items[i])} 樣${D.items[i]>8?`、多拿 ${D.items[i]-8} 顆星`:''}，下次加油！`,maze:`已經打開 ${D.items[i]} 道門，下次加油！`,apple:`已經吃了 ${D.items[i]} 顆蘋果，下次加油！`,fish:`已經釣了 ${D.items[i]} 條魚，下次加油！`,relay:`跑了 ${D.items[i]} 段，`+(i?'烏龜縮進殼裡休息一下，下次加油！':'兔子跑累睡著了，下次加油！'),wolf:i?'大灰狼先到了，下次要走快一點！':'小紅帽先到了，大灰狼只好餓肚子…'}[D.mode])+'<br>'+msg(p))});
+    duel.classList.add('ended');$('#endBtns').hidden=false},D.mode==='tug'?2400:D.mode==='apple'?1700:D.mode==='fish'?1500:D.mode==='wolf'?D.wfEnd:D.mode==='relay'?D.rlEnd:1100);
 }
 $('#againBtn').addEventListener('click',()=>duelStart(D.mode));
 
