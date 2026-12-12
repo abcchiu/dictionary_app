@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>九九嘉年華</title>
-<meta name="claude:search" content="九九乘法與加法互動遊戲網頁（九九嘉年華、加法嘉年華：兩個 0～10 的數相加，合10～合19），給小朋友在手機和平板上玩。全部是左右雙人對戰：小熊釣魚（答對釣起一條魚）、小豬拔河、小豬萬聖變裝（答對一題穿一件裝扮）、小豬蓋房子（答對一題蓋一樣）、公主走迷宮（答對打開魔法門）、貓咪老鼠吃起司（一題一顆蘋果）、小紅帽與大灰狼（通過森林裡的小花小動物關卡去奶奶家）。兩人同一題一起作答，時間到就對答案；可練 1 到 10 的乘法，可設定作答時間和每次遊戲題數，有音樂和音效。明亮的嘉年華插畫風。">
+<meta name="claude:search" content="九九乘法與加法互動遊戲網頁（九九嘉年華、加法嘉年華：兩個 0～10 的數相加，合10～合19），給小朋友在手機和平板上玩。全部是左右雙人對戰：小熊釣魚（答對釣起一條魚）、小豬拔河、小豬萬聖變裝（答對一題穿一件裝扮）、小豬蓋房子（答對一題蓋一樣）、公主走迷宮（答對打開魔法門）、貓咪老鼠吃起司（一題一顆蘋果）、小紅帽與大灰狼（通過森林裡的小花小動物關卡去奶奶家）。兩人同一題一起作答，時間到就對答案；可練 1 到 12 的乘法，可設定作答時間和每次遊戲題數，有音樂和音效。明亮的嘉年華插畫風。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Huninn&display=swap" rel="stylesheet">
@@ -51,7 +51,7 @@ h2{margin:0;font-size:19px}
 .series small{color:var(--mut);font-size:14px}
 .nums.add .nb b{font-size:32px}.nb b .h{font-family:Huninn,sans-serif;font-style:normal;font-size:.62em;margin-right:2px}
 @media(max-width:600px){.series{gap:8px}.series button{gap:8px;padding:8px 10px}.series i{width:38px;height:38px;font-size:26px}.nums.add .nb{justify-content:flex-end;padding-bottom:7px;min-height:72px}.nums.add .nb b{font-size:21px}}
-.nums{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.nums{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}.nums.add{grid-template-columns:repeat(5,minmax(0,1fr))}@media(max-width:600px){.nums:not(.add){grid-template-columns:repeat(4,minmax(0,1fr))}}
 .nb{position:relative;border:3px solid var(--c);border-radius:18px;background:color-mix(in srgb,var(--c) 12%,var(--card));min-height:72px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:8px 6px;box-shadow:0 5px 0 color-mix(in srgb,var(--c) 70%,#000);transition:transform .12s,box-shadow .12s,opacity .12s}
 .nb b{font-size:34px;line-height:1;color:var(--c);font-weight:700}
 .nb small{font-size:14px}
@@ -472,7 +472,7 @@ footer{color:var(--mut);font-size:13px;text-align:center;margin-top:26px}
   </header>
   <p class="sub" id="subT"></p>
   <div class="series" id="series" role="radiogroup" aria-label="選擇系列">
-    <button role="radio" data-s="mul" style="--sc:#ef4b5a"><i>×</i><span><b>九九嘉年華</b><small>1～10 的乘法</small></span></button>
+    <button role="radio" data-s="mul" style="--sc:#ef4b5a"><i>×</i><span><b>九九嘉年華</b><small>1～12 的乘法</small></span></button>
     <button role="radio" data-s="add" style="--sc:#13a89e"><i>+</i><span><b>加法嘉年華</b><small>合10～合19</small></span></button>
   </div>
 
@@ -588,10 +588,10 @@ footer{color:var(--mut);font-size:13px;text-align:center;margin-top:26px}
 {
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const store={get(k,d){try{const v=localStorage.getItem('tt.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('tt.'+k,JSON.stringify(v))}catch(e){}}};
-const COL=['#e5484d','#f76b15','#c99400','#30a46c','#12a594','#3e63dd','#6e56cf','#8e4ec6','#d6409f','#0e7490'];
+const COL=['#e5484d','#f76b15','#c99400','#30a46c','#12a594','#3e63dd','#6e56cf','#8e4ec6','#d6409f','#0e7490','#b45309','#4d7c0f'];
 const ITEMS=['斗篷','巫師帽','面具','領結','魔法靴','蝙蝠翅膀','南瓜籃','魔法棒'],PIECES=['地基','磚牆','門','窗戶','屋頂','煙囪','圍籬','花朵'];
 const WIN=5;
-let nums=store.get('nums',[1,2,3,4,5,6,7,8,9]).filter(n=>n>=1&&n<=10),sums=store.get('sums',[10,11,12,13,14,15,16,17,18,19]).filter(n=>n>=10&&n<=19),series=store.get('series','mul')==='add'?'add':'mul';
+let nums=store.get('nums',[1,2,3,4,5,6,7,8,9]).filter(n=>n>=1&&n<=12),sums=store.get('sums',[10,11,12,13,14,15,16,17,18,19]).filter(n=>n>=10&&n<=19),series=store.get('series','mul')==='add'?'add':'mul';
 const picks=()=>series==='add'?sums:nums;
 let qCount=store.get('qCount',0),sfxOn=store.get('sfx',true),musicOn=store.get('music',true),ansTime=store.get('ansTime',10);
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -745,7 +745,7 @@ $('#musBtn').addEventListener('click',()=>{musicOn=!musicOn;store.set('music',mu
 /* ---------- home ---------- */
 function paintNums(){const add=series==='add',L=picks();
   $('#nums').classList.toggle('add',add);
-  $('#nums').innerHTML=COL.map((c,i)=>{const n=add?i+10:i+1;return `<button class="nb" style="--c:${c}" data-n="${n}" aria-pressed="${L.includes(n)}"><b>${add?'<i class="h">合</i>'+n:n}</b><small>${add?'的加法':'的乘法'}</small></button>`}).join('');
+  $('#nums').innerHTML=COL.slice(0,add?10:12).map((c,i)=>{const n=add?i+10:i+1;return `<button class="nb" style="--c:${c}" data-n="${n}" aria-pressed="${L.includes(n)}"><b>${add?'<i class="h">合</i>'+n:n}</b><small>${add?'的加法':'的乘法'}</small></button>`}).join('');
   $('#allBtn').textContent=L.length?'全部取消':'全部選取';
   $('#numHint').hidden=L.length>0;$('#numHint').textContent=add?'請至少選一個合才能開始玩喔！':'請至少選一個數字才能開始玩喔！';
   $$('.go').forEach(b=>b.disabled=!L.length);
@@ -754,7 +754,7 @@ const GAMES='小熊釣魚、拔河、萬聖變裝、蓋房子、走迷宮、貓�
 function paintSeries(){const add=series==='add',t=add?'加法嘉年華':'九九嘉年華';
   $$('#series button').forEach(b=>b.setAttribute('aria-checked',b.dataset.s===series));
   $('#ttl').textContent=t;document.title=t;$('.logo text').textContent=add?'9+9':'9×9';
-  $('#subT').textContent=add?`一邊玩一邊練加法：兩個 0～10 的數相加，合是 10～19！兩個人一起比賽：${GAMES}。`:`一邊玩一邊練九九乘法（還有 10 的乘法）！兩個人一起比賽：${GAMES}。`;
+  $('#subT').textContent=add?`一邊玩一邊練加法：兩個 0～10 的數相加，合是 10～19！兩個人一起比賽：${GAMES}。`:`一邊玩一邊練九九乘法（還有 10、11、12 的乘法）！兩個人一起比賽：${GAMES}。`;
   $('#pickT').textContent=add?'練哪幾個合的加法？':'練哪幾個數字的乘法？';
   $$('#artFish .af b').forEach((b,k)=>b.textContent=(add?['3+8=11','6+7=13','9+9=18']:['3×4=12','6×7=42','2×5=10'])[k]);
   paintNums()}
@@ -765,7 +765,7 @@ $('#qSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
 function paintTime(){$('#timeSeg').innerHTML=TIMES.map(t=>`<button role="radio" aria-checked="${t===ansTime}" data-t="${t}">${t} 秒</button>`).join('')}
 $('#timeSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ansTime=+b.dataset.t;store.set('ansTime',ansTime);sfx('tick');paintTime()});
 $('#nums').addEventListener('click',e=>{const b=e.target.closest('.nb');if(!b)return;const n=+b.dataset.n,L=picks(),v=L.includes(n)?L.filter(x=>x!==n):[...L,n].sort((p,q)=>p-q);if(series==='add'){sums=v;store.set('sums',v)}else{nums=v;store.set('nums',v)}sfx('tick');paintNums()});
-$('#allBtn').addEventListener('click',()=>{if(series==='add'){sums=sums.length?[]:[10,11,12,13,14,15,16,17,18,19];store.set('sums',sums)}else{nums=nums.length?[]:[1,2,3,4,5,6,7,8,9,10];store.set('nums',nums)}sfx('tick');paintNums()});
+$('#allBtn').addEventListener('click',()=>{if(series==='add'){sums=sums.length?[]:[10,11,12,13,14,15,16,17,18,19];store.set('sums',sums)}else{nums=nums.length?[]:[1,2,3,4,5,6,7,8,9,10,11,12];store.set('nums',nums)}sfx('tick');paintNums()});
 function paintStats(){
   const fp=store.get('fishPlays',0),tp=store.get('tugPlays',0),hp=store.get('halPlays',0),bp=store.get('buildPlays',0),mp=store.get('mazePlays',0),ap=store.get('applePlays',0),wp=store.get('wolfPlays',0),rp=store.get('relayPlays',0),kp=store.get('blockPlays',0);
   $('#fishStat').innerHTML=fp?`小熊已經出海 <b>${fp}</b> 次`:'還沒有小熊出海';
@@ -797,7 +797,7 @@ function closeModal(){$('#modal').hidden=true}
 $('#modal').addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(e.target.id==='modal'&&!document.body.classList.contains('playing'))closeModal();if(!a)return;const act=a.dataset.act;if(act==='close')closeModal();if(act==='home')goHome();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#modal').hidden&&!document.body.classList.contains('playing'))closeModal()});
 $('#helpBtn').addEventListener('click',()=>openModal(`<h2>怎麼玩？</h2>
-<p>先選系列：<b>九九嘉年華</b>練 1～10 的乘法；<b>加法嘉年華</b>練兩個 0～10 的數相加，合是 10～19（例如 3 + 8 = 11）。再選好要練哪幾個數字或哪幾個合，然後挑一個遊戲。</p>
+<p>先選系列：<b>九九嘉年華</b>練 1～12 的乘法（11、12 乘到 9）；<b>加法嘉年華</b>練兩個 0～10 的數相加，合是 10～19（例如 3 + 8 = 11）。再選好要練哪幾個數字或哪幾個合，然後挑一個遊戲。</p>
 <h3>小熊釣魚（2 人）</h3><p>左邊是藍小熊，右邊是粉紅小熊，各坐一條小船。兩人看同一題、一起作答，時間到就對答案：答對的小熊釣起一條魚，答錯會釣到舊靴子。先釣滿魚的小熊獲勝！題數選「不限」時要釣 8 條；選了題數，要釣的魚就跟題數一樣多。</p>
 <h3>公主走迷宮（2 人）</h3><p>左邊是藍公主，右邊是粉紅公主，兩人走一樣的迷宮。公主會自己走到下一道魔法門前，然後一起作答。對答案時，答對的公主打開魔法門、走到下一道門；先打開全部魔法門回到城堡的公主獲勝！題數選「不限」時有 6 道門；選了題數，門的數量就跟題數一樣。</p>
 <h3>小豬拔河（2 人）</h3><p>左邊是粉藍豬，右邊是粉紅豬，兩人看同一題、各自選一個答案。時間到（或兩人都選好）就一起對答案：答對的小豬把繩子拉過來一格，兩隻都答對就看誰比較快。先把對方拉進澡盆就贏了！</p>
