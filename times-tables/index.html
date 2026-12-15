@@ -326,6 +326,9 @@ footer{color:var(--mut);font-size:13px;text-align:center;margin-top:26px}
 @keyframes dchl{from{transform:rotate(6deg) translateY(3%)}to{transform:rotate(10deg) translateY(6%)}}
 @keyframes dchr{from{transform:rotate(-6deg) translateY(3%)}to{transform:rotate(-10deg) translateY(6%)}}
 .dan .mth{opacity:0}.dan.eat .mth,.dan.hop .mth{opacity:1}
+.dan{--dir:1}.dside.r .dan{--dir:-1}
+.dan.jmp{animation:djmp .62s cubic-bezier(.3,0,.4,1)}
+@keyframes djmp{0%{transform:none}14%{transform:scale(1.08,.88)}50%{transform:translate(calc(var(--dir)*9%),-32%) rotate(calc(var(--dir)*10deg)) scale(.96,1.06)}86%{transform:translateY(0) scale(1.1,.86)}100%{transform:none}}
 .dan.oops .hd{animation:dno .5s ease-in-out}
 @keyframes dno{25%{transform:rotate(-9deg)}75%{transform:rotate(9deg)}}
 .dan.hop{animation:dhop .38s ease-in-out infinite alternate}
@@ -861,7 +864,7 @@ $('#helpBtn').addEventListener('click',()=>openModal(`<h2>怎麼玩？</h2>
 <h3>小紅帽與大灰狼（2 人）</h3><p>左邊是大灰狼（藍隊），右邊是小紅帽（粉紅隊），一起走森林小路去奶奶家。路上每個關卡（小花、小動物）就是一題，答對才能通過。大灰狼先到，就會把奶奶吃掉；小紅帽先到，就和奶奶一起吃點心；一起到就大家一起吃！題數選「不限」時有 8 個關卡；選了題數，關卡數量就跟題數一樣。</p>
 <h3>貓咪老鼠吃起司（2 人）</h3><p>左邊是小老鼠（藍隊），右邊是小貓咪（粉紅隊），各有一盤蘋果，一題就是一顆蘋果。對答案時，答對的就吃掉一顆蘋果；先把蘋果吃完、吃到盤子最後的起司就獲勝！題數選「不限」時有 10 顆蘋果；選了題數，蘋果數量就跟題數一樣。</p>
 <h3>小豬蓋房子（2 人）</h3><p>一樣左右對戰。對答案時，答對的小豬就蓋上一樣：${PIECES.join('、')}。先把房子蓋好的小豬獲勝！</p>
-<h3>柴犬貓咪吃魚 PK（2 人）</h3><p>左邊是柴犬（藍隊），右邊是貓咪（粉紅隊），中間有一桶魚。答對一題，就有一條魚從水桶跳到你的盤子上，柴犬或貓咪會把它吃掉，魚骨頭會堆在旁邊，肚子也會越吃越圓！先把魚吃完的獲勝。題數選「不限」時要吃 10 條；選了題數，魚的數量就跟題數一樣。</p>
+<h3>柴犬貓咪吃魚 PK（2 人）</h3><p>左邊是柴犬（藍隊），右邊是白色花貓（粉紅隊），中間有一桶魚。答對一題，就有一條魚從水桶跳到你的盤子上，柴犬或貓咪會跳起來把它吃掉，魚骨頭會堆在旁邊，肚子也會越吃越圓！先把魚吃完的獲勝。題數選「不限」時要吃 10 條；選了題數，魚的數量就跟題數一樣。</p>
 <h3>方塊跑酷（2 人）</h3><p>左邊是藍方塊，右邊是粉方塊，在方塊世界裡比賽往上跳。答對一題就跳上一個方塊、拿到一顆寶石；答錯會在原地晃一下。路上有木頭屋、石頭屋、磚頭屋、冰塊屋等不同材質的房子，跳到房子前會走進去，出來就得到一個驚喜（蛋糕、小貓咪、皇冠……），驚喜會收集在名字下面。先跳到最高處打開寶箱的獲勝！題數選「不限」時有 10 個方塊；選了題數，方塊數量就跟題數一樣。</p>
 <h3>校慶大隊接力（2 人）</h3><p>左邊是烏龜隊（藍隊），右邊是兔子隊（粉紅隊），各有 4 位選手。答對一題，正在跑的選手就往前跑一段；跑到黃色接力區就交棒給下一棒，最後一棒會響鈴。先衝過終點彩帶的隊伍獲勝！題數選「不限」時要跑 12 段；選了題數，段數就跟題數一樣。</p>
 <h3>作答時間</h3><p>每題的作答時間可以在首頁設定（5～20 秒）。</p>
@@ -965,20 +968,18 @@ function shibaSVG(){return `<svg viewBox="0 0 100 100" aria-hidden="true"><ellip
   <ellipse cx="32.5" cy="44" rx="4" ry="2.4" fill="#fb7185" opacity=".45"/><ellipse cx="67.5" cy="44" rx="4" ry="2.4" fill="#fb7185" opacity=".45"/>
   <path class="mth" d="M46.5 51.5q3.5 8 7 0z" fill="#f472b6" stroke="#be185d" stroke-width="1"/>
   <ellipse cx="50" cy="44.5" rx="4.2" ry="3" fill="#1f2430"/><path d="M50 47.5v3M50 50.5q-4 4-8 1M50 50.5q4 4 8 1" stroke="#1f2430" stroke-width="1.8" fill="none" stroke-linecap="round"/></g></svg>`}
-function dcatSVG(){return `<svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="96" rx="28" ry="4" fill="#00000026"/>
-  <path d="M69 86q26 2 21-24q-2-9-8-8" stroke="#8b95a5" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M84 64l6 1M86 74l6 0" stroke="#5b6575" stroke-width="2.2" stroke-linecap="round"/>
-  <g class="bly"><ellipse cx="50" cy="77" rx="21" ry="19" fill="#a3adbb" stroke="#5b6575" stroke-width="2.4"/><ellipse cx="50" cy="81" rx="12.5" ry="13" fill="#f1f5f9"/><path d="M31 70q4 2 7 0M30 79q4 2 7 0M62 70q4 2 7 0M63 79q4 2 7 0" stroke="#6b7585" stroke-width="2" fill="none" stroke-linecap="round"/></g>
-  <ellipse cx="39" cy="94" rx="7" ry="4" fill="#f1f5f9" stroke="#5b6575" stroke-width="2"/><ellipse cx="61" cy="94" rx="7" ry="4" fill="#f1f5f9" stroke="#5b6575" stroke-width="2"/>
+function dcatSVG(){return `<svg viewBox="0 0 100 100" aria-hidden="true"><defs><clipPath id="dcB"><ellipse cx="50" cy="77" rx="21" ry="19"/></clipPath><clipPath id="dcH"><ellipse cx="50" cy="37" rx="24.5" ry="20.5"/></clipPath></defs><ellipse cx="50" cy="96" rx="28" ry="4" fill="#00000026"/>
+  <path d="M69 86q26 2 21-24q-2-9-8-8" stroke="#8f8379" stroke-width="10.5" fill="none" stroke-linecap="round"/><path d="M69 86q26 2 21-24q-2-9-8-8" stroke="#f6a04d" stroke-width="7.5" fill="none" stroke-linecap="round"/><path d="M90 62q-2-9-8-8" stroke="#3f3a3a" stroke-width="7.5" fill="none" stroke-linecap="round"/>
+  <g class="bly"><ellipse cx="50" cy="77" rx="21" ry="19" fill="#fff"/><g clip-path="url(#dcB)"><path d="M26 64q10-6 16 2-1 11-14 16z" fill="#f6a04d"/><ellipse cx="68" cy="86" rx="8" ry="7" fill="#3f3a3a"/><ellipse cx="62" cy="64" rx="5" ry="4" fill="#f6a04d"/></g><ellipse cx="50" cy="77" rx="21" ry="19" fill="none" stroke="#8f8379" stroke-width="2.4"/></g>
+  <ellipse cx="39" cy="94" rx="7" ry="4" fill="#fff" stroke="#8f8379" stroke-width="2"/><ellipse cx="61" cy="94" rx="7" ry="4" fill="#fff" stroke="#8f8379" stroke-width="2"/>
   <path d="M50 60 37 53v14zM50 60l13-7v14z" fill="#ec4899" stroke="#9d174d" stroke-width="1.6" stroke-linejoin="round"/><circle cx="50" cy="60" r="3.4" fill="#f9a8d4" stroke="#9d174d" stroke-width="1.4"/>
-  <g class="hd"><path d="M28 30 25 6l20 13z" fill="#a3adbb" stroke="#5b6575" stroke-width="2.2" stroke-linejoin="round"/><path d="M72 30 75 6 55 19z" fill="#a3adbb" stroke="#5b6575" stroke-width="2.2" stroke-linejoin="round"/><path d="M30 24l-1-12 10 7z" fill="#fbcfe8"/><path d="M70 24l1-12-10 7z" fill="#fbcfe8"/>
-  <ellipse cx="50" cy="37" rx="24.5" ry="20.5" fill="#a3adbb" stroke="#5b6575" stroke-width="2.4"/>
-  <path d="M44 19l2 6M50 18v7M56 19l-2 6" stroke="#6b7585" stroke-width="2.2" stroke-linecap="round"/><path d="M26 36l6 1M74 36l-6 1" stroke="#6b7585" stroke-width="2" stroke-linecap="round"/>
-  <ellipse cx="50" cy="46" rx="11" ry="7.5" fill="#f1f5f9"/>
+  <g class="hd"><path d="M28 30 25 6l20 13z" fill="#f6a04d" stroke="#8f8379" stroke-width="2.2" stroke-linejoin="round"/><path d="M72 30 75 6 55 19z" fill="#3f3a3a" stroke="#8f8379" stroke-width="2.2" stroke-linejoin="round"/><path d="M30 24l-1-12 10 7z" fill="#fbcfe8"/><path d="M70 24l1-12-10 7z" fill="#f9a8d4"/>
+  <ellipse cx="50" cy="37" rx="24.5" ry="20.5" fill="#fff"/><g clip-path="url(#dcH)"><path d="M24 14h22q2 10-4 17-8 9-18 6z" fill="#f6a04d"/><path d="M60 14h18v16q-8 1-13-3-6-5-5-13z" fill="#3f3a3a"/></g><ellipse cx="50" cy="37" rx="24.5" ry="20.5" fill="none" stroke="#8f8379" stroke-width="2.4"/>
   <ellipse cx="39" cy="35" rx="4.2" ry="4.8" fill="#facc15" stroke="#1f2430" stroke-width="1.2"/><ellipse cx="61" cy="35" rx="4.2" ry="4.8" fill="#facc15" stroke="#1f2430" stroke-width="1.2"/><ellipse cx="39" cy="35.4" rx="1.6" ry="3.8" fill="#1f2430"/><ellipse cx="61" cy="35.4" rx="1.6" ry="3.8" fill="#1f2430"/><circle cx="40.2" cy="33.4" r="1" fill="#fff"/><circle cx="62.2" cy="33.4" r="1" fill="#fff"/>
   <ellipse cx="32" cy="44" rx="4" ry="2.4" fill="#fb7185" opacity=".45"/><ellipse cx="68" cy="44" rx="4" ry="2.4" fill="#fb7185" opacity=".45"/>
   <path class="mth" d="M46.5 50q3.5 7 7 0z" fill="#f472b6" stroke="#be185d" stroke-width="1"/>
   <path d="M47 42.5h6l-3 3.2z" fill="#f472b6"/><path d="M50 45.7v2M50 47.7q-3 3.2-6 1M50 47.7q3 3.2 6 1" stroke="#1f2430" stroke-width="1.6" fill="none" stroke-linecap="round"/>
-  <path d="M38 46 25 44M38 49l-13 2M62 46l13-2M62 49l13 2" stroke="#475569" stroke-width="1" stroke-linecap="round"/></g></svg>`}
+  <path d="M38 46 25 44M38 49l-13 2M62 46l13-2M62 49l13 2" stroke="#9ca3af" stroke-width="1" stroke-linecap="round"/></g></svg>`}
 const plateSVG=`<svg viewBox="0 0 100 50" aria-hidden="true"><ellipse cx="50" cy="30" rx="48" ry="18" fill="#0002"/><ellipse cx="50" cy="26" rx="47" ry="17" fill="#fff" stroke="#cbd5e1" stroke-width="2"/><ellipse cx="50" cy="26" rx="33" ry="10.5" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1.6"/><path d="M14 22q6-8 18-10" stroke="#60a5fa" stroke-width="2" fill="none" stroke-linecap="round" opacity=".5"/></svg>`;
 const boneSVG=`<svg viewBox="0 0 40 20" aria-hidden="true"><path d="M30 10 39 3v14z" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.4" stroke-linejoin="round"/><path d="M8 10h23" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/><path d="M8 10h23" stroke="#f8fafc" stroke-width="2" stroke-linecap="round"/>${[13,18,23,28].map(x=>`<path d="M${x} 4.5v11" stroke="#f8fafc" stroke-width="1.8" stroke-linecap="round"/>`).join('')}<circle cx="6.5" cy="10" r="5.5" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.4"/><circle cx="5" cy="9" r="1.2" fill="#475569"/></svg>`;
 const bucketSVG=()=>`<svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="95" rx="34" ry="5" fill="#0003"/>
@@ -993,12 +994,13 @@ function dFish(i){const sc=$('#scene .dscene'),bk=$('#dbk'),pl=$('#dpl'+i),an=$(
   bk.classList.remove('dsp');bk.getBoundingClientRect();bk.classList.add('dsp');sfx('splash2');const n=20,sg=i?1:-1;
   for(let s=0;s<=n;s++)later(()=>{const t=s/n,x=x0+(x1-x0)*t,y=y0+(y1-y0)*t-H*4*t*(1-t);f.style.transform=`translate(${(x-fw/2).toFixed(1)}px,${(y-fw*.25).toFixed(1)}px) rotate(${(sg*t*360).toFixed(0)}deg) scaleX(${-sg})`},s*30);
   later(()=>{f.remove();pl.querySelector('.dpf').className='dpf';pl.querySelector('.dpf').innerHTML=fishSVG(col).replace('<svg ',`<svg style="transform:scaleX(${-sg})" `);sfx('plop')},n*30+20);
-  later(()=>{an.classList.remove('oops');an.classList.add('eat');sfx('chomp')},n*30+260);
-  later(()=>{sfx('chomp');pl.querySelector('.dpf').classList.add('dgo')},n*30+700);
+  later(()=>{an.classList.remove('oops','jmp');an.getBoundingClientRect();an.classList.add('jmp');sfx('jump')},n*30+40);
+  later(()=>{an.classList.remove('jmp');an.classList.add('eat');sfx('chomp')},n*30+680);
+  later(()=>{sfx('chomp');pl.querySelector('.dpf').classList.add('dgo')},n*30+1000);
   later(()=>{an.classList.remove('eat');const fp=pl.querySelector('.dpf');fp.innerHTML='';fp.className='dpf';
     for(let k=0;k<6;k++){const c=document.createElement('i');c.className='dcr';const a=Math.random()*Math.PI*2,r=14+Math.random()*16;c.style.cssText=`left:50%;top:40%;--dx:${(Math.cos(a)*r).toFixed(0)}px;--dy:${(Math.sin(a)*r-8).toFixed(0)}px`;pl.appendChild(c);setTimeout(()=>c.remove(),800)}
-    $('#dsd'+i+' .dbn').insertAdjacentHTML('beforeend',`<i>${boneSVG}</i>`);dFat(i);sfx(i?'meow':'woof')},n*30+1150);
-  return n*30+1250}
+    $('#dsd'+i+' .dbn').insertAdjacentHTML('beforeend',`<i>${boneSVG}</i>`);dFat(i);sfx(i?'meow':'woof')},n*30+1400);
+  return n*30+1500}
 function dBub(i,t){const sd=$('#dsd'+i);if(!sd)return;sd.querySelector('.dbub')?.remove();const an=$('#dan'+i);sd.insertAdjacentHTML('beforeend',`<div class="dbub" style="bottom:${(sd.clientHeight-an.offsetTop-an.offsetHeight*.04).toFixed(0)}px">${t}</div>`)}
 /* ---------- block parkour ---------- */
 const px=(x,y,w,h,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/>`;
@@ -1450,8 +1452,8 @@ function duelEnd(w,by){
     }
   }else if(D.mode==='shiba'){
     store.set('shibaPlays',store.get('shibaPlays',0)+1);
-    (w<0?[0,1]:[w]).forEach(i=>{const a=$('#dan'+i);a.classList.remove('oops','eat');a.style.setProperty('--fat',1.42);a.classList.add('hop');dBub(i,by?'吃最多！':'吃飽了！')});
-    if(w>=0){const a=$('#dan'+(1-w));a.classList.remove('oops','eat');a.classList.add('sad');dBub(1-w,'還想吃…')}
+    (w<0?[0,1]:[w]).forEach(i=>{const a=$('#dan'+i);a.classList.remove('oops','eat','jmp');a.style.setProperty('--fat',1.42);a.classList.add('hop');dBub(i,by?'吃最多！':'吃飽了！')});
+    if(w>=0){const a=$('#dan'+(1-w));a.classList.remove('oops','eat','jmp');a.classList.add('sad');dBub(1-w,'還想吃…')}
     later(()=>sfx('burp'),300);later(()=>sfx(by?'magic':'fanfare'),900);(w<0?[0,1]:[w]).forEach((i,k)=>later(()=>sfx(i?'meow':'woof'),1300+k*400));
     later(()=>{bannerAt(sc,`<div class="banner" style="--bc:${w<0?'#d97706':TEAM[w]}">${w<0?(by?'平手！吃得一樣多':'平手！一起吃飽了'):NAMES[w]+(by?'吃得比較多！':'吃飽了！')}</div>`);confetti(sc,60,CONF)},900);
   }else if(D.mode==='block'){
