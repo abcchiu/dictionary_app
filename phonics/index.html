@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>自然發音轉盤</title>
+<meta name="claude:search" content="A phonics practice page for young English learners with three colorful ferris-wheel spinners for onset, vowel and ending. Spin to build a word, see it in colored letters on handwriting lines with a big picture and its Chinese meaning with optional Zhuyin, and hear it blended aloud. Includes short vowels, consonant blends and long vowels, nonsense alien words, a listen-and-spell challenge and a star reward row.">
+<meta name="color-scheme" content="light">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Color+Emoji&family=Noto+Sans+TC:wght@500;700;900&display=swap">
+<style>
+@font-face { font-family: "Andika"; font-weight: 400; font-display: block; src: url(fonts/andika-400.woff2) format("woff2"); }
+@font-face { font-family: "Andika"; font-weight: 700; font-display: block; src: url(fonts/andika-700.woff2) format("woff2"); }
+
+:root {
+  color-scheme: light;
+  --ink: #2e2a3a;
+  --muted: #7a6f63;
+  --blue: #2f7cf6;  --blue-d: #1c5fd0;
+  --red: #e5484d;   --red-d: #c0353a;
+  --green: #1fa35b; --green-d: #157a43;
+  --grey: #a3a3ad;
+  --orange: #ff8a1f; --orange-d: #e46d00;
+  --cream: #fffaf0;
+  --card: #fffdf8;
+  --line: #f1d9a8;
+  --wheel: clamp(96px, min(27vw, 44vh), 330px);
+  --en: "Andika", "Comic Sans MS", "Segoe UI", sans-serif;
+  --zh: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
+  --emoji: "Noto Color Emoji", "Apple Color Emoji", "Segoe UI Emoji", sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  font-family: var(--zh);
+  color: var(--ink);
+  min-height: 100vh;
+  background:
+    radial-gradient(1200px 600px at 12% -10%, #ffffff 0%, rgba(255,255,255,0) 60%),
+    radial-gradient(900px 700px at 100% 100%, #ffe2a6 0%, rgba(255,226,166,0) 70%),
+    linear-gradient(135deg, #fffaf0 0%, #fff1d2 55%, #ffe6b0 100%);
+  -webkit-tap-highlight-color: transparent;
+}
+button { font-family: inherit; color: inherit; cursor: pointer; }
+.en { font-family: var(--en); }
+.emoji { font-family: var(--emoji); font-style: normal; }
+
+/* ── header ─────────────────────────────── */
+header {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+  gap: 10px 16px; padding: 12px 20px 4px;
+}
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand .logo { width: 44px; height: 44px; }
+.brand h1 { margin: 0; font-size: 26px; font-weight: 900; letter-spacing: 2px; line-height: 1.1; }
+.brand small { display: block; font-size: 12px; color: var(--muted); letter-spacing: 1px; font-weight: 500; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.seg {
+  display: inline-flex; background: #fff; border: 2px solid #f3d9a6; border-radius: 14px; padding: 3px; gap: 2px;
+  box-shadow: 0 2px 0 #f0cf91;
+}
+.seg button, .pill {
+  border: 0; background: transparent; padding: 7px 12px; border-radius: 10px; font-size: 15px; font-weight: 700; white-space: nowrap;
+  transition: background .15s, color .15s, transform .1s;
+}
+.seg button:hover { background: #fff3dc; }
+.seg button.on { background: var(--orange); color: #fff; box-shadow: inset 0 -3px 0 var(--orange-d); }
+.pill { background: #fff; border: 2px solid #f3d9a6; border-radius: 14px; box-shadow: 0 2px 0 #f0cf91; padding: 8px 13px; }
+.pill.on { background: var(--orange); border-color: var(--orange); color: #fff; box-shadow: 0 2px 0 var(--orange-d); }
+.pill:active, .seg button:active { transform: translateY(1px); }
+
+/* ── stage top: mascot ─────────────────── */
+.top {
+  display: flex; flex-direction: column; align-items: center; gap: 8px; margin-top: -6px;
+}
+.talk-row { display: flex; align-items: center; gap: 8px; min-height: 112px; }
+.mascot { width: 108px; height: 112px; flex: none; transform-origin: 50% 100%; animation: bob 2.6s ease-in-out infinite; cursor: pointer; }
+.mascot.talking .jaw { animation: jaw .22s ease-in-out infinite alternate; }
+.mascot.party { animation: hop .5s ease-in-out 3; }
+@keyframes bob { 0%,100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-4px) rotate(-1.5deg); } }
+@keyframes hop { 0%,100% { transform: translateY(0) scale(1); } 40% { transform: translateY(-22px) scale(1.04, .97); } }
+@keyframes jaw { from { transform: scaleY(.55); } to { transform: scaleY(1.15); } }
+.jaw { transform-box: fill-box; transform-origin: 50% 0; }
+.bubble {
+  position: relative; background: #fff; border: 3px solid #ffc46b; border-radius: 18px; padding: 12px 18px;
+  font-size: 18px; font-weight: 700; min-width: 220px; max-width: min(520px, 70vw); line-height: 1.45;
+  box-shadow: 0 4px 0 #ffd99a, 0 8px 22px rgba(255, 170, 60, .18);
+}
+.bubble::before, .bubble::after { content: ""; position: absolute; top: 50%; border-style: solid; transform: translateY(-50%); }
+.bubble::before { left: -16px; border-width: 10px 16px 10px 0; border-color: transparent #ffc46b transparent transparent; }
+.bubble::after { left: -11px; border-width: 7px 12px 7px 0; border-color: transparent #fff transparent transparent; }
+.bubble b.en { font-size: 1.2em; color: var(--orange-d); }
+.bubble.pop { animation: pop .3s ease-out; }
+@keyframes pop { 0% { transform: scale(.92); } 60% { transform: scale(1.04); } 100% { transform: scale(1); } }
+.playmodes { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+.playmodes button {
+  border: 3px solid #ffc46b; background: #fff; border-radius: 14px; padding: 8px 16px; font-size: 17px; font-weight: 900;
+  box-shadow: 0 3px 0 #ffd99a; transition: transform .1s;
+}
+.playmodes button.on { background: linear-gradient(#ff9a3c, #ff7a12); border-color: #ff7a12; color: #fff; box-shadow: 0 3px 0 var(--orange-d); }
+.playmodes button:active { transform: translateY(2px); }
+
+/* ── wheels ─────────────────────────────── */
+.wheels {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; max-width: 1360px; margin: 6px auto 0; padding: 0 12px;
+}
+.wcol { display: flex; flex-direction: column; align-items: center; }
+.wtitle { font-weight: 900; font-size: 18px; display: flex; align-items: center; gap: 6px; margin-bottom: 2px; }
+.wtitle i { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+.wbox-wrap { position: relative; width: var(--wheel); }
+.wheel-svg { width: 100%; height: auto; display: block; overflow: visible; cursor: pointer; filter: drop-shadow(0 10px 14px rgba(120, 80, 20, .22)); user-select: none; touch-action: manipulation; }
+.wheel-svg text { font-family: var(--en); font-weight: 700; pointer-events: none; }
+.seg-path { transition: filter .2s; }
+.seg-path.win { animation: segwin .7s ease-in-out infinite alternate; }
+@keyframes segwin { from { filter: brightness(1.05); } to { filter: brightness(1.35) saturate(1.15); } }
+.bulb { fill: #fff6c9; animation: twinkle 1.8s ease-in-out infinite; }
+.bulb.b2 { animation-delay: -.9s; }
+.spinning .bulb { animation-duration: .36s; }
+@keyframes twinkle { 0%,100% { fill: #fff6c9; opacity: 1; } 50% { fill: #ffd34d; opacity: .55; } }
+.pointer { transform-box: fill-box; transform-origin: 50% 15%; }
+.pointer.flick { animation: flick .12s ease-out; }
+@keyframes flick { 0% { transform: rotate(0); } 40% { transform: rotate(-16deg); } 100% { transform: rotate(0); } }
+
+.label-row { display: flex; align-items: center; gap: 10px; margin-top: -4px; position: relative; z-index: 2; }
+.lbox {
+  min-width: 92px; min-height: 74px; padding: 6px 16px; border-radius: 16px; background: #fff; border: 4px solid;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  font-family: var(--en); font-weight: 700; font-size: 48px; line-height: 1; box-shadow: 0 4px 0 rgba(0,0,0,.08);
+}
+.lbox small { font-family: var(--zh); font-size: 12px; font-weight: 700; color: var(--muted); margin-top: 6px; letter-spacing: 1px; }
+.lbox.pop { animation: pop .35s ease-out; }
+.lbox.bad { animation: shake .45s; background: #ffecec; }
+.lbox.good { background: #ecfff1; }
+@keyframes shake { 0%,100% { transform: translateX(0); } 20%,60% { transform: translateX(-8px); } 40%,80% { transform: translateX(8px); } }
+.wcol.o .lbox { border-color: var(--blue); }  .wcol.o .wtitle i { background: var(--blue); }
+.wcol.v .lbox { border-color: var(--red); }   .wcol.v .wtitle i { background: var(--red); }
+.wcol.c .lbox { border-color: var(--green); } .wcol.c .wtitle i { background: var(--green); }
+.step {
+  display: none; width: 46px; height: 46px; border-radius: 50%; border: 3px solid #ffc46b; background: #fff; font-size: 20px; font-weight: 900;
+  box-shadow: 0 3px 0 #ffd99a; align-items: center; justify-content: center;
+}
+.step:active { transform: translateY(2px); }
+body.challenge .step { display: inline-flex; }
+
+/* ── result ─────────────────────────────── */
+.result { display: flex; flex-direction: column; align-items: center; gap: 10px; margin: 18px auto 0; padding: 0 12px; scroll-margin-bottom: 20px; }
+.lines {
+  position: relative; font-family: var(--en); font-weight: 700;
+  font-size: clamp(64px, 9vw, 112px); line-height: 1.6113; height: 1.6113em; padding: 0 .35em; min-width: 3.6em; text-align: center;
+  cursor: pointer;
+}
+.lines .ln { position: absolute; left: 0; right: 0; height: 0; pointer-events: none; }
+.lines .l1 { top: .44em;   border-top: 2px solid #a9c4f5; }
+.lines .l2 { top: .713em;  border-top: 2px dashed #a9c4f5; }
+.lines .l3 { top: 1.2207em; border-top: 3px solid #ef6f73; }
+.lines .l4 { top: 1.45em;  border-top: 2px solid #a9c4f5; }
+.word { position: relative; z-index: 1; white-space: nowrap; letter-spacing: .02em; display: inline-block; }
+.word span { display: inline-block; transition: opacity .2s, transform .2s; }
+.word .p-o { color: var(--blue); }
+.word .p-v { color: var(--red); }
+.word .p-c { color: var(--green); }
+.word .p-m { color: var(--grey); position: relative; }
+.word .p-m::after { content: "✨"; font-family: var(--emoji); position: absolute; font-size: .26em; left: 50%; top: .1em; transform: translateX(-50%); }
+.word.hl span { opacity: .25; }
+.word.hl span.lit { opacity: 1; transform: translateY(-.06em); }
+.word.q span { color: #c9c3b8; }
+.word.enter span { animation: letterin .45s cubic-bezier(.2,1.6,.4,1) both; }
+@keyframes letterin { from { transform: translateY(.3em) scale(.6); opacity: 0; } to { transform: none; opacity: 1; } }
+.alien-tag { display: inline-block; font-size: 14px; background: #efe6ff; color: #6a3fc9; border-radius: 999px; padding: 2px 10px; font-weight: 700; }
+
+.meaning {
+  display: flex; align-items: center; gap: 16px; padding: 10px 26px 10px 18px; min-height: 108px;
+  background: #fff; border: 3px solid #ffd99a; border-radius: 22px; box-shadow: 0 4px 0 #ffe7bd;
+  font-size: 40px; font-weight: 700;
+}
+.meaning .pic { font-size: 84px; line-height: 1; filter: drop-shadow(0 4px 4px rgba(0,0,0,.12)); cursor: pointer; }
+.meaning .pic.bounce { animation: picin .6s cubic-bezier(.2,1.5,.4,1); }
+@keyframes picin { from { transform: scale(.2) rotate(-25deg); } to { transform: none; } }
+.meaning .zh { display: flex; align-items: center; flex-wrap: wrap; letter-spacing: 2px; }
+.meaning .sub { font-size: 16px; color: var(--muted); font-weight: 500; }
+.meaning.empty { opacity: .65; font-size: 20px; }
+/* zhuyin, written to the right of each character */
+.zc { display: inline-flex; align-items: center; margin-right: .08em; }
+.zy { display: none; position: relative; align-items: center; font-size: .37em; line-height: 1; margin-left: .1em; margin-right: .55em; font-weight: 700; letter-spacing: 0; color: #5a5160; }
+body.zy-on .zy { display: inline-flex; }
+.zy .sy { display: flex; flex-direction: column; align-items: center; }
+.zy .sy span { display: block; height: 1em; }
+.zy .sy .yi { transform: rotate(90deg); }
+.zy .tn { position: absolute; left: 100%; margin-left: -.02em; font-style: normal; line-height: 1; font-weight: 900; color: var(--ink); }
+.zy .tn.t1 { top: 50%; transform: translateY(-60%); } .zy .tn.t2 { top: 20%; } .zy .tn.t3 { top: 45%; }
+.zy .lt { position: absolute; top: -.75em; font-weight: 900; left: 50%; transform: translateX(-50%); font-style: normal; }
+
+.controls { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin-top: 6px; }
+.btn {
+  border: 0; border-radius: 16px; padding: 14px 22px; font-size: 20px; font-weight: 900; color: #fff;
+  background: linear-gradient(#4b90ff, #2f7cf6); box-shadow: 0 5px 0 var(--blue-d); display: inline-flex; align-items: center; gap: 8px;
+  transition: transform .08s, box-shadow .08s, opacity .2s;
+}
+.btn:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--blue-d); }
+.btn:disabled { opacity: .45; cursor: default; }
+.btn .emoji { font-size: 1.1em; }
+.btn.go { background: linear-gradient(#ffa047, #ff7a12); box-shadow: 0 6px 0 var(--orange-d); font-size: 28px; padding: 14px 34px; }
+.btn.go:active { box-shadow: 0 1px 0 var(--orange-d); }
+.btn.ok { background: linear-gradient(#34c274, #1fa35b); box-shadow: 0 5px 0 var(--green-d); }
+.btn.ok:active { box-shadow: 0 1px 0 var(--green-d); }
+.btn.soft { background: linear-gradient(#b78cff, #9361f0); box-shadow: 0 5px 0 #6e3fcc; }
+.btn.soft:active { box-shadow: 0 1px 0 #6e3fcc; }
+.btn.glow { animation: glow 1s ease-in-out infinite alternate; }
+@keyframes glow { to { filter: brightness(1.15); transform: scale(1.04); } }
+.free-only, .ch-only { display: contents; }
+body.challenge .free-only { display: none; }
+body:not(.challenge) .ch-only { display: none; }
+
+.stars { display: flex; align-items: center; gap: 14px; margin: 14px 0 6px; flex-wrap: wrap; justify-content: center; }
+.stars .row { display: flex; gap: 4px; }
+.stars svg { width: 34px; height: 34px; }
+.stars svg.new { animation: starin .6s cubic-bezier(.2,1.6,.4,1); }
+@keyframes starin { from { transform: scale(0) rotate(-120deg); } to { transform: none; } }
+.stars .count { font-size: 22px; font-weight: 700; }
+.stars .count b { font-family: var(--en); font-size: 28px; color: var(--orange-d); margin: 0 4px; }
+
+footer { max-width: 1200px; margin: 10px auto 0; padding: 8px 20px 18px; font-size: 12px; color: var(--muted); line-height: 1.6; text-align: center; }
+
+/* ── help dialog ────────────────────────── */
+dialog { border: 0; border-radius: 22px; padding: 0; max-width: min(620px, 92vw); box-shadow: 0 20px 60px rgba(0,0,0,.25); color: var(--ink); }
+dialog::backdrop { background: rgba(60, 40, 10, .35); }
+.help { padding: 22px 26px 18px; font-size: 16px; line-height: 1.7; }
+.help h2 { margin: 0 0 8px; font-size: 22px; }
+.help ol { padding-left: 1.3em; margin: 8px 0; }
+.help li { margin: 4px 0; }
+.help .dots { display: inline-flex; gap: 4px; vertical-align: middle; }
+.help .row { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+.help .link { background: none; border: 0; color: var(--muted); text-decoration: underline; font-size: 14px; }
+
+.toast {
+  position: fixed; left: 50%; top: 40%; transform: translate(-50%, -50%) scale(.6); opacity: 0; pointer-events: none;
+  background: #fff; border: 4px solid #ffc46b; border-radius: 26px; padding: 18px 30px; font-size: 30px; font-weight: 900; z-index: 50;
+  box-shadow: 0 16px 40px rgba(200, 120, 0, .3); transition: transform .35s cubic-bezier(.2,1.6,.4,1), opacity .25s; text-align: center;
+}
+.toast.show { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+#confetti { position: fixed; inset: 0; pointer-events: none; z-index: 40; }
+
+@media (max-width: 900px) {
+  .brand h1 { font-size: 22px; }
+  .seg button, .pill { padding: 6px 9px; font-size: 14px; }
+  .lbox { font-size: 36px; min-height: 60px; min-width: 70px; padding: 4px 10px; }
+  .btn { font-size: 17px; padding: 12px 16px; }
+  .btn.go { font-size: 22px; padding: 12px 22px; }
+  .meaning { font-size: 30px; }
+  .meaning .pic { font-size: 64px; }
+  .step { width: 38px; height: 38px; font-size: 16px; }
+}
+@media (max-width: 560px) {
+  header { padding: 10px 10px 0; }
+  .wheels { gap: 2px; padding: 0 4px; }
+  .wtitle { font-size: 14px; }
+  .lbox { font-size: 26px; min-height: 48px; min-width: 50px; padding: 3px 6px; border-width: 3px; border-radius: 12px; }
+  .lbox small { font-size: 10px; }
+  .label-row { gap: 3px; }
+  .step { width: 30px; height: 30px; font-size: 13px; border-width: 2px; }
+  .bubble { font-size: 15px; min-width: 0; }
+  .mascot { width: 80px; height: 84px; }
+  .talk-row { min-height: 86px; }
+  :root { --wheel: 30vw; }
+  .stars svg { width: 26px; height: 26px; }
+  .stars .row { gap: 2px; }
+  .meaning { font-size: 26px; padding: 8px 16px; }
+  .meaning .pic { font-size: 54px; }
+}
+html, body { overflow-x: hidden; }
+@media (prefers-reduced-motion: reduce) {
+  .mascot, .bulb { animation: none; }
+}
+</style>
+</head>
+<body class="zy-on">
+
+<header>
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 64 64" aria-hidden="true">
+      <circle cx="32" cy="30" r="25" fill="#fff" stroke="#ff8a1f" stroke-width="4"/>
+      <g stroke="#ffc46b" stroke-width="3"><line x1="32" y1="30" x2="32" y2="8"/><line x1="32" y1="30" x2="51" y2="41"/><line x1="32" y1="30" x2="13" y2="41"/></g>
+      <path d="M32 30 L32 5 A25 25 0 0 1 53.7 42.5Z" fill="#2f7cf6" opacity=".9"/>
+      <path d="M32 30 L53.7 42.5 A25 25 0 0 1 10.3 42.5Z" fill="#e5484d" opacity=".9"/>
+      <path d="M32 30 L10.3 42.5 A25 25 0 0 1 32 5Z" fill="#1fa35b" opacity=".9"/>
+      <circle cx="32" cy="30" r="6" fill="#fff" stroke="#ff8a1f" stroke-width="3"/>
+      <path d="M22 60 L32 32 L42 60" fill="none" stroke="#c98a3a" stroke-width="4" stroke-linecap="round"/>
+    </svg>
+    <div><h1>自然發音轉盤</h1><small>自學版・自己轉、自己聽</small></div>
+  </div>
+  <div class="toolbar">
+    <div class="seg" id="modeSeg" role="tablist" aria-label="關卡">
+      <button data-mode="short">① 短母音</button>
+      <button data-mode="blend">② 子音組合</button>
+      <button data-mode="long">③ 長母音</button>
+    </div>
+    <div class="seg" id="poolSeg" aria-label="字庫">
+      <button data-alien="0">真的字</button>
+      <button data-alien="1">+ <span class="emoji">👽</span> 外星字</button>
+    </div>
+    <button class="pill" id="zyBtn" aria-pressed="true">注音</button>
+    <button class="pill" id="helpBtn"><span class="emoji">❔</span> 怎麼用</button>
+  </div>
+</header>
+
+<section class="top">
+  <div class="talk-row">
+    <svg class="mascot" id="mascot" viewBox="0 0 120 124" aria-label="拼拼龍">
+      <!-- tail -->
+      <path d="M30 96 C12 98 6 86 10 74 C14 86 22 88 34 84 Z" fill="#5fbf5f" stroke="#3f8f3f" stroke-width="2.5" stroke-linejoin="round"/>
+      <!-- back spikes -->
+      <g fill="#ffb43a" stroke="#e08a12" stroke-width="2" stroke-linejoin="round">
+        <path d="M30 40 L20 34 L28 50 Z"/><path d="M28 56 L16 54 L28 66 Z"/><path d="M30 72 L18 74 L32 82 Z"/>
+        <path d="M44 16 L40 4 L52 13 Z"/><path d="M58 11 L60 0 L68 11 Z"/>
+      </g>
+      <!-- body -->
+      <ellipse cx="62" cy="88" rx="30" ry="27" fill="#6cc96c" stroke="#3f8f3f" stroke-width="2.5"/>
+      <ellipse cx="66" cy="93" rx="18" ry="17" fill="#e3f7c9"/>
+      <path d="M56 86 h20 M55 94 h22 M58 102 h16" stroke="#c7e6a6" stroke-width="2" stroke-linecap="round"/>
+      <!-- feet -->
+      <ellipse cx="48" cy="114" rx="11" ry="7" fill="#6cc96c" stroke="#3f8f3f" stroke-width="2.5"/>
+      <ellipse cx="80" cy="114" rx="11" ry="7" fill="#6cc96c" stroke="#3f8f3f" stroke-width="2.5"/>
+      <!-- arms -->
+      <path d="M86 78 C96 74 100 66 98 60" fill="none" stroke="#3f8f3f" stroke-width="9" stroke-linecap="round"/>
+      <path d="M86 78 C96 74 100 66 98 60" fill="none" stroke="#6cc96c" stroke-width="5" stroke-linecap="round"/>
+      <path d="M42 80 C36 84 34 90 36 94" fill="none" stroke="#3f8f3f" stroke-width="9" stroke-linecap="round"/>
+      <path d="M42 80 C36 84 34 90 36 94" fill="none" stroke="#6cc96c" stroke-width="5" stroke-linecap="round"/>
+      <!-- head -->
+      <path d="M34 44 C32 22 50 12 68 13 C90 14 100 28 99 44 C98 60 84 66 66 66 C46 66 35 60 34 44 Z" fill="#6cc96c" stroke="#3f8f3f" stroke-width="2.5"/>
+      <!-- party hat -->
+      <g transform="rotate(14 74 10)">
+        <path d="M64 16 L74 -10 L84 16 Z" fill="#4b90ff" stroke="#1c5fd0" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M67 8 L81 8 M70 0 L78 0" stroke="#fff" stroke-width="2.2"/>
+        <circle cx="74" cy="-11" r="4" fill="#ff6b6b" stroke="#c0353a" stroke-width="1.5"/>
+      </g>
+      <!-- eyes -->
+      <ellipse cx="57" cy="35" rx="9" ry="10" fill="#fff" stroke="#3f8f3f" stroke-width="2"/>
+      <ellipse cx="80" cy="35" rx="9" ry="10" fill="#fff" stroke="#3f8f3f" stroke-width="2"/>
+      <circle cx="59" cy="37" r="5" fill="#2e2a3a"/><circle cx="82" cy="37" r="5" fill="#2e2a3a"/>
+      <circle cx="61" cy="34.5" r="1.8" fill="#fff"/><circle cx="84" cy="34.5" r="1.8" fill="#fff"/>
+      <!-- cheeks -->
+      <ellipse cx="47" cy="49" rx="5" ry="3" fill="#ff9aa2" opacity=".75"/>
+      <ellipse cx="92" cy="48" rx="5" ry="3" fill="#ff9aa2" opacity=".75"/>
+      <!-- nostrils -->
+      <circle cx="94" cy="30" r="1.3" fill="#3f8f3f"/><circle cx="97" cy="31" r="1.3" fill="#3f8f3f"/>
+      <!-- mouth -->
+      <path d="M58 50 Q70 52 84 49" fill="none" stroke="#3f8f3f" stroke-width="2.4" stroke-linecap="round"/>
+      <g class="jaw">
+        <path d="M60 51 Q71 64 83 50 Q71 54 60 51 Z" fill="#c0353a" stroke="#3f8f3f" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M66 56 Q71 61 77 55 Q72 57 66 56 Z" fill="#ff8a9a"/>
+      </g>
+    </svg>
+    <div class="bubble" id="bubble">嗨！我是拼拼龍 🦕 按「轉！」一起來拼字吧！</div>
+  </div>
+  <div class="playmodes">
+    <button id="freeBtn" class="on"><span class="emoji">🎡</span> 自己轉轉看</button>
+    <button id="chBtn"><span class="emoji">👂</span> 聽音拼字挑戰</button>
+  </div>
+</section>
+
+<section class="wheels" id="wheels">
+  <div class="wcol o"><div class="wtitle"><i></i>字首</div><div class="wbox-wrap" data-w="0"></div>
+    <div class="label-row"><button class="step" data-w="0" data-d="-1" aria-label="上一個">◀</button><div class="lbox" id="box0">?</div><button class="step" data-w="0" data-d="1" aria-label="下一個">▶</button></div></div>
+  <div class="wcol v"><div class="wtitle"><i></i>母音</div><div class="wbox-wrap" data-w="1"></div>
+    <div class="label-row"><button class="step" data-w="1" data-d="-1" aria-label="上一個">◀</button><div class="lbox" id="box1">?</div><button class="step" data-w="1" data-d="1" aria-label="下一個">▶</button></div></div>
+  <div class="wcol c"><div class="wtitle"><i></i>字尾</div><div class="wbox-wrap" data-w="2"></div>
+    <div class="label-row"><button class="step" data-w="2" data-d="-1" aria-label="上一個">◀</button><div class="lbox" id="box2">?</div><button class="step" data-w="2" data-d="1" aria-label="下一個">▶</button></div></div>
+</section>
+
+<section class="result" id="result">
+  <div class="lines" id="lines" title="點我再聽一次">
+    <div class="ln l1"></div><div class="ln l2"></div><div class="ln l3"></div><div class="ln l4"></div>
+    <div class="word" id="word"></div>
+  </div>
+  <div class="meaning empty" id="meaning"><span class="pic emoji">🎡</span><div><div class="zh">按「轉！」開始</div></div></div>
+  <div class="controls">
+    <div class="free-only">
+      <button class="btn go" id="spinBtn"><span class="emoji">🎡</span> 轉！</button>
+      <button class="btn" id="blendBtn"><span class="emoji">🔊</span> 再拼一次</button>
+      <button class="btn" id="slowBtn"><span class="emoji">🐢</span> 慢慢拼</button>
+      <button class="btn" id="againBtn"><span class="emoji">🔁</span> 再聽一次</button>
+    </div>
+    <div class="ch-only">
+      <button class="btn" id="qListenBtn"><span class="emoji">🔊</span> 再聽一次</button>
+      <button class="btn" id="qSlowBtn"><span class="emoji">🐢</span> 慢慢聽</button>
+      <button class="btn ok" id="checkBtn"><span class="emoji">✅</span> 對答案</button>
+      <button class="btn soft" id="hintBtn"><span class="emoji">💡</span> 提示</button>
+      <button class="btn go" id="nextBtn"><span class="emoji">⏭️</span> 下一題</button>
+    </div>
+  </div>
+  <div class="stars" id="stars"></div>
+</section>
+
+<footer>本工具為教師自製的免費教學工具，字庫依常見自然發音規則（短母音、子音組合、長母音）自行整理，未使用任何教科書內容。英文發音是預錄的開源 Kokoro 自然語音，拼讀時先念字首＋母音（ca），再加上字尾念整個字（cat）。建議用 Chrome 或 Edge 開啟。</footer>
+
+<dialog id="help">
+  <div class="help">
+    <h2><span class="emoji">🦕</span> 怎麼用？</h2>
+    <ol>
+      <li>右上角先選關卡：<b>① 短母音</b>（cat）、<b>② 子音組合</b>（ship、frog）、<b>③ 長母音</b>（cake、rain）。</li>
+      <li>按 <b>「轉！」</b>（或空白鍵），三個摩天輪會轉出 <b style="color:var(--blue)">字首</b>＋<b style="color:var(--red)">母音</b>＋<b style="color:var(--green)">字尾</b>。</li>
+      <li>聽拼拼龍拼讀：先念 <b>字首＋母音</b>（ca），再念 <b>整個字</b>（cat），跟著念一次！</li>
+      <li><b>再拼一次</b>：再聽一次拼讀；<b>慢慢拼</b>：用慢速拼讀；<b>再聽一次</b>：只聽整個字。點單字或圖片也會念。</li>
+      <li>選 <b>「+ 👽 外星字」</b>，會轉出沒有意思、但照規則可以念出來的字，練習真正的拼讀能力。</li>
+      <li><b>聽音拼字挑戰</b>：先聽一個字，再用 ◀ ▶ 或直接點轉盤上的字母，把三個轉盤轉到正確位置，按 <b>✅ 對答案</b>。</li>
+      <li>每完成一次拼讀或答對一題，就得到一顆 ⭐，集滿 10 顆有驚喜！</li>
+    </ol>
+    <div class="row">
+      <button class="link" id="resetStars">星星歸零</button>
+      <button class="btn" id="helpClose">知道了！</button>
+    </div>
+  </div>
+</dialog>
+
+<div class="toast" id="toast"></div>
+<canvas id="confetti"></canvas>
+
+<script src="data.js"></script>
+<script>
+"use strict";
+/* ════════════ audio clips (loaded per mode from audio/<mode>.js) ════════════ */
+window.PhonicsAudio = {
+  clips: {}, waiters: {}, loading: {},
+  add(mode, obj) { this.clips[mode] = obj; (this.waiters[mode] || []).forEach(f => f()); this.waiters[mode] = []; },
+  load(mode) {
+    if (this.clips[mode]) return Promise.resolve(true);
+    if (!this.loading[mode]) {
+      this.loading[mode] = new Promise(res => {
+        (this.waiters[mode] = this.waiters[mode] || []).push(() => res(true));
+        const s = document.createElement("script");
+        s.src = "audio/" + mode + ".js";
+        s.onerror = () => { this.loading[mode] = null; res(false); };
+        document.head.appendChild(s);
+      });
+    }
+    return this.loading[mode];
+  },
+  src(mode, ph, slow) {
+    const c = this.clips[mode] && this.clips[mode][ph];
+    return c ? "data:audio/mpeg;base64," + c[slow ? 1 : 0] : null;
+  }
+};
+</script>
+<script>
+"use strict";
+const D = window.PHONICS_DATA;
+const $ = s => document.querySelector(s);
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const store = {
+  get(k, d) { try { const v = localStorage.getItem("phonics." + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem("phonics." + k, JSON.stringify(v)); } catch (e) {} }
+};
+
+const S = {
+  mode: store.get("mode", "short"), alien: store.get("alien", false), zhuyin: store.get("zhuyin", true),
+  challenge: false, busy: false, cur: null, q: null, recent: [], stars: store.get("stars", 0),
+  seq: 0, tries: 0, hintUsed: false, solved: false
+};
+if (!D.modes[S.mode]) S.mode = "short";
+
+/* ════════════ sound effects (Web Audio) ════════════ */
+let AC = null;
+function ac() {
+  if (!AC) { try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return null; } }
+  if (AC.state === "suspended") AC.resume();
+  return AC;
+}
+function tone(freq, t0, dur, type = "sine", vol = .12) {
+  const a = ac(); if (!a) return;
+  const o = a.createOscillator(), g = a.createGain();
+  o.type = type; o.frequency.value = freq;
+  g.gain.setValueAtTime(0, a.currentTime + t0);
+  g.gain.linearRampToValueAtTime(vol, a.currentTime + t0 + .005);
+  g.gain.exponentialRampToValueAtTime(.0001, a.currentTime + t0 + dur);
+  o.connect(g).connect(a.destination); o.start(a.currentTime + t0); o.stop(a.currentTime + t0 + dur + .02);
+}
+const sfx = {
+  tick(p = 0) { tone(1500 + p * 260, 0, .035, "triangle", .05); },
+  stop() { tone(880, 0, .12, "sine", .09); tone(1320, .06, .14, "sine", .07); },
+  ding() { [523, 659, 784, 1047].forEach((f, i) => tone(f, i * .09, .35, "sine", .09)); },
+  star() { tone(1568, 0, .18, "sine", .07); tone(2093, .08, .25, "sine", .06); },
+  oops() { tone(330, 0, .16, "square", .04); tone(262, .13, .22, "square", .04); },
+  fanfare() { [523, 659, 784, 659, 784, 1047].forEach((f, i) => tone(f, i * .12, .3, "triangle", .08)); }
+};
+
+/* ════════════ speech playback ════════════ */
+let curAudio = null;
+function stopAudio() {
+  if (curAudio) { curAudio.onended = null; curAudio.pause(); curAudio = null; }
+  if (window.speechSynthesis) speechSynthesis.cancel();
+}
+function speakFallback(text, slow) {
+  return new Promise(res => {
+    if (!window.speechSynthesis || !text) return res();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = "en-US"; u.rate = slow ? .55 : .85;
+    u.onend = u.onerror = () => res();
+    speechSynthesis.speak(u);
+    setTimeout(res, 4000);
+  });
+}
+function playPh(ph, slow, fallbackText) {
+  const src = PhonicsAudio.src(S.mode, ph, slow);
+  if (!src) return fallbackText ? speakFallback(fallbackText, slow) : Promise.resolve();
+  return new Promise(res => {
+    stopAudio();
+    const a = new Audio(src);
+    curAudio = a;
+    let done = false;
+    const fin = () => { if (!done) { done = true; res(); } };
+    a.onended = fin; a.onerror = fin;
+    a.play().catch(fin);
+    setTimeout(fin, 6000);
+  });
+}
+
+/* ════════════ wheels ════════════ */
+const PALETTES = [
+  { base: ["#2f7cf6", "#4f95ff", "#1f66db", "#6aa8ff"], dark: "#174fb0", stand: "#8fb6f5", text: "#0d3c8f" },
+  { base: ["#e5484d", "#f26b6b", "#c93a3f", "#ff8780"], dark: "#9e2a2f", stand: "#f3a3a5", text: "#7d1d22" },
+  { base: ["#1fa35b", "#35c072", "#15864a", "#52cf8b"], dark: "#0f6a38", stand: "#8fd6ae", text: "#0b4f2a" },
+];
+const NS = "http://www.w3.org/2000/svg";
+function el(tag, attrs = {}, parent) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function mod(a, n) { return ((a % n) + n) % n; }
+function itemText(kind, t) { return t === "" ? "—" : t; }
+
+class Wheel {
+  constructor(host, n, kind) {
+    this.host = host; this.n = n; this.kind = kind; this.pal = PALETTES[n];
+    this.rot = 0; this.items = []; this.anim = null; this.lastTick = 0; this.onTick = null;
+    this.svg = el("svg", { viewBox: "-124 -126 248 274", class: "wheel-svg", role: "img", "aria-label": ["字首", "母音", "字尾"][n] + "轉盤" });
+    host.appendChild(this.svg);
+    this.svg.addEventListener("pointerdown", e => this.onPointer(e));
+  }
+  setItems(items) {
+    this.items = items;
+    this.cancel();
+    const svg = this.svg, p = this.pal, id = "w" + this.n;
+    svg.innerHTML = "";
+    const defs = el("defs", {}, svg);
+    const rim = el("linearGradient", { id: id + "rim", x1: 0, y1: 0, x2: 0, y2: 1 }, defs);
+    el("stop", { offset: 0, "stop-color": "#fff7dc" }, rim);
+    el("stop", { offset: .5, "stop-color": "#ffc65a" }, rim);
+    el("stop", { offset: 1, "stop-color": "#e8951e" }, rim);
+    const shade = el("radialGradient", { id: id + "sh", cx: 0, cy: 0, r: 100, gradientUnits: "userSpaceOnUse" }, defs);
+    el("stop", { offset: 0, "stop-color": "#fff", "stop-opacity": .28 }, shade);
+    el("stop", { offset: .35, "stop-color": "#fff", "stop-opacity": 0 }, shade);
+    el("stop", { offset: .82, "stop-color": "#000", "stop-opacity": 0 }, shade);
+    el("stop", { offset: 1, "stop-color": "#000", "stop-opacity": .2 }, shade);
+    const hub = el("radialGradient", { id: id + "hub", cx: .38, cy: .32, r: .75 }, defs);
+    el("stop", { offset: 0, "stop-color": "#ffffff" }, hub);
+    el("stop", { offset: 1, "stop-color": "#e9e4da" }, hub);
+    const gloss = el("linearGradient", { id: id + "gl", x1: 0, y1: 0, x2: 0, y2: 1 }, defs);
+    el("stop", { offset: 0, "stop-color": "#fff", "stop-opacity": .42 }, gloss);
+    el("stop", { offset: 1, "stop-color": "#fff", "stop-opacity": 0 }, gloss);
+
+    // ferris-wheel stand (behind)
+    const stand = el("g", {}, svg);
+    el("path", { d: "M0 0 L-66 140 M0 0 L66 140", stroke: p.dark, "stroke-width": 11, "stroke-linecap": "round", fill: "none" }, stand);
+    el("path", { d: "M0 0 L-66 140 M0 0 L66 140", stroke: p.stand, "stroke-width": 6, "stroke-linecap": "round", fill: "none" }, stand);
+    el("path", { d: "M-44 104 L44 104", stroke: p.dark, "stroke-width": 6, "stroke-linecap": "round" }, stand);
+    el("rect", { x: -88, y: 136, width: 176, height: 10, rx: 5, fill: p.dark }, stand);
+
+    // rim
+    el("circle", { r: 111, fill: "url(#" + id + "rim)", stroke: "#c97a10", "stroke-width": 1.5 }, svg);
+
+    // rotor
+    const rotor = this.rotor = el("g", {}, svg);
+    const n = items.length, a = 360 / n;
+    this.segAngle = a;
+    this.paths = [];
+    const R = 100;
+    const pt = (deg, r) => { const t = (deg - 90) * Math.PI / 180; return [r * Math.cos(t), r * Math.sin(t)]; };
+    const radial = n > 14;
+    const fs = radial ? Math.min(17, (2 * Math.PI * 78 / n) * .9) : (n <= 10 ? 21 : 17);
+    items.forEach((it, i) => {
+      const [x1, y1] = pt(i * a, R), [x2, y2] = pt((i + 1) * a, R);
+      // 4 shades in turn; the last slice must not match the first one
+      const col = p.base[i === n - 1 && i % 4 === 0 ? 2 : i % 4];
+      const path = el("path", { d: `M0 0 L${x1.toFixed(2)} ${y1.toFixed(2)} A${R} ${R} 0 0 1 ${x2.toFixed(2)} ${y2.toFixed(2)} Z`,
+        fill: col, stroke: "rgba(255,255,255,.85)", "stroke-width": n > 30 ? .8 : 1.4, class: "seg-path" }, rotor);
+      this.paths.push(path);
+      const mid = i * a + a / 2;
+      const label = itemText(this.kind, it.t);
+      const txt = el("text", {
+        "font-size": fs.toFixed(1), fill: "#fff", stroke: p.text, "stroke-width": radial ? 2 : 2.6, "paint-order": "stroke",
+        "stroke-linejoin": "round", "dominant-baseline": "central",
+        "text-anchor": radial ? "end" : "middle",
+        transform: radial ? `rotate(${mid}) translate(0 -${R - 8}) rotate(-90)` : `rotate(${mid}) translate(0 -${n <= 10 ? 70 : 74})`
+      }, rotor);
+      txt.textContent = label;
+    });
+    // spokes ring
+    el("circle", { r: 34, fill: "none", stroke: "rgba(255,255,255,.55)", "stroke-width": 1.5 }, rotor);
+
+    // static overlays
+    el("circle", { r: R, fill: "url(#" + id + "sh)", "pointer-events": "none" }, svg);
+    el("circle", { r: R, fill: "none", stroke: "#fff", "stroke-width": 2.5, "pointer-events": "none" }, svg);
+    const bulbs = el("g", { "pointer-events": "none" }, svg);
+    const nb = 24;
+    for (let k = 0; k < nb; k++) {
+      const [bx, by] = pt(k * 360 / nb, 105.5);
+      el("circle", { cx: bx.toFixed(2), cy: by.toFixed(2), r: 3.3, class: "bulb" + (k % 2 ? " b2" : ""), stroke: "#d08a1c", "stroke-width": .8 }, bulbs);
+    }
+    el("path", { d: "M-86 -40 A94 94 0 0 1 86 -40 Q0 -12 -86 -40 Z", fill: "url(#" + id + "gl)", "pointer-events": "none" }, svg);
+    // hub
+    el("circle", { r: 22, fill: p.dark, opacity: .25, cy: 2, "pointer-events": "none" }, svg);
+    el("circle", { r: 20, fill: "url(#" + id + "hub)", stroke: "#fff", "stroke-width": 3, "pointer-events": "none" }, svg);
+    el("circle", { r: 8, fill: p.base[0], stroke: p.dark, "stroke-width": 2, "pointer-events": "none" }, svg);
+    el("circle", { r: 2.6, cx: -2, cy: -2.5, fill: "#fff", opacity: .9, "pointer-events": "none" }, svg);
+    // pointer
+    const pg = this.pointer = el("g", { class: "pointer", "pointer-events": "none" }, svg);
+    el("path", { d: "M-15 -122 L15 -122 L0 -90 Z", fill: "#ff8a1f", stroke: "#5b3200", "stroke-width": 3.2, "stroke-linejoin": "round" }, pg);
+    el("path", { d: "M-8 -117 L3 -117 L-2 -105 Z", fill: "#ffc27d", "pointer-events": "none" }, pg);
+
+    this.rot = mod(this.rot, 360);
+    this.apply();
+  }
+  apply() { this.rotor.setAttribute("transform", `rotate(${this.rot.toFixed(3)})`); }
+  // index of the segment under the pointer
+  get idx() { return Math.floor(mod(-this.rot, 360) / this.segAngle) % this.items.length; }
+  get item() { return this.items[this.idx]; }
+  baseFor(i, jitter = 0) { return -(i * this.segAngle + this.segAngle / 2) + jitter; }
+  clearWin() { this.paths.forEach(p => p.classList.remove("win")); }
+  setWin() { this.clearWin(); const p = this.paths[this.idx]; if (p) p.classList.add("win"); }
+  cancel() {
+    if (!this.anim) return;
+    cancelAnimationFrame(this.anim.raf);
+    const r = this.anim.res; this.anim = null; this.host.classList.remove("spinning"); r();
+  }
+  animateTo(target, dur, ease) {
+    this.cancel();
+    const from = this.rot, delta = target - from;
+    return new Promise(res => {
+      const t0 = performance.now();
+      let lastIdx = this.idx;
+      const frame = now => {
+        const t = Math.min(1, (now - t0) / dur);
+        this.rot = from + delta * ease(t);
+        this.apply();
+        const ix = this.idx;
+        if (ix !== lastIdx) { lastIdx = ix; this.tick(); }
+        if (t < 1) this.anim.raf = requestAnimationFrame(frame);
+        else { this.anim = null; res(); }
+      };
+      this.anim = { raf: requestAnimationFrame(frame), res };
+    });
+  }
+  tick() {
+    const now = performance.now();
+    if (now - this.lastTick > 45) {
+      this.lastTick = now;
+      sfx.tick(this.n);
+      this.pointer.classList.remove("flick"); void this.pointer.getBBox(); this.pointer.classList.add("flick");
+    }
+    if (this.onTick) this.onTick(this);
+  }
+  spinTo(i, turns, dur) {
+    this.clearWin();
+    const jitter = (Math.random() - .5) * this.segAngle * .55;
+    const base = this.baseFor(i, jitter);
+    let target = this.rot + mod(base - this.rot, 360) + 360 * turns;
+    this.host.classList.add("spinning");
+    return this.animateTo(target, dur, t => 1 - Math.pow(1 - t, 3.2)).then(() => {
+      this.host.classList.remove("spinning"); this.setWin();
+    });
+  }
+  stepTo(i, dur = 380) {
+    this.clearWin();
+    const base = this.baseFor(i);
+    let d = mod(base - this.rot, 360); if (d > 180) d -= 360;
+    return this.animateTo(this.rot + d, dur, t => 1 - Math.pow(1 - t, 3)).then(() => this.setWin());
+  }
+  onPointer(e) {
+    ac();
+    if (!S.challenge) { spin(); return; }
+    if (S.busy || S.solved) return;
+    const r = this.svg.getBoundingClientRect();
+    const vb = this.svg.viewBox.baseVal;
+    const x = (e.clientX - r.left) / r.width * vb.width + vb.x;
+    const y = (e.clientY - r.top) / r.height * vb.height + vb.y;
+    if (Math.hypot(x, y) > 100 || Math.hypot(x, y) < 22) return;
+    const ang = Math.atan2(x, -y) * 180 / Math.PI;      // clockwise from top
+    const i = Math.floor(mod(ang - this.rot, 360) / this.segAngle) % this.items.length;
+    this.stepTo(i).then(() => onChallengeChange());
+    if (this.onTick) this.onTick(this);
+  }
+}
+
+const wheels = [0, 1, 2].map(n => new Wheel(document.querySelector(`.wbox-wrap[data-w="${n}"]`), n, ["o", "v", "c"][n]));
+const boxes = [0, 1, 2].map(n => $("#box" + n));
+
+function boxHTML(n, it) {
+  if (!it) return "?";
+  if (n === 2 && it.t === "") return `—<small>沒有字尾</small>`;
+  if (n === 1) {
+    const h = D.vowelHint[it.t];
+    return `${it.t}${h ? `<small>${h.replace(/^(\S+) /, '<span class="emoji">$1</span> ')}</small>` : ""}`;
+  }
+  return it.t;
+}
+function showBox(n, pop) {
+  const it = wheels[n].item;
+  boxes[n].innerHTML = boxHTML(n, it);
+  boxes[n].classList.remove("bad", "good");
+  if (pop) { boxes[n].classList.remove("pop"); void boxes[n].offsetWidth; boxes[n].classList.add("pop"); }
+}
+wheels.forEach(w => { w.onTick = () => showBox(w.n, false); });
+
+/* ════════════ mode / pool ════════════ */
+function M() { return D.modes[S.mode]; }
+function buildWheels() {
+  const m = M();
+  wheels[0].setItems(m.onsets); wheels[1].setItems(m.vowels); wheels[2].setItems(m.codas);
+  // start at a random spot
+  wheels.forEach(w => { w.rot = w.baseFor(Math.floor(Math.random() * w.items.length)); w.apply(); showBox(w.n, false); });
+}
+function indexOf(n, t) { return wheels[n].items.findIndex(x => x.t === t); }
+
+function pickWord() {
+  const m = M();
+  let pool = m.words;
+  if (S.alien && Math.random() < .45) pool = m.aliens;
+  let w, guard = 0;
+  do { w = pool[Math.floor(Math.random() * pool.length)]; } while (S.recent.includes(w.w) && guard++ < 40);
+  S.recent.push(w.w); if (S.recent.length > 12) S.recent.shift();
+  return w;
+}
+function isAlien(w) { return !w.zh; }
+
+/* ════════════ word + meaning display ════════════ */
+function wordParts(o, v, c) {
+  const parts = [];
+  const add = (txt, cls) => { for (const ch of txt) parts.push([ch, cls]); };
+  add(o, "o");
+  if (v.includes("_")) { add(v[0], "v"); add(c, "c"); add("e", "m"); }
+  else { add(v, "v"); add(c, "c"); }
+  return parts;
+}
+function renderWord(o, v, c, opts = {}) {
+  const wEl = $("#word");
+  wEl.className = "word" + (opts.q ? " q" : "") + (opts.enter ? " enter" : "");
+  wEl.innerHTML = wordParts(o, v, c).map(([ch, cls], i) =>
+    `<span class="p-${cls}" data-p="${cls}" style="animation-delay:${i * 60}ms">${ch}</span>`).join("");
+}
+function light(parts) {
+  const wEl = $("#word");
+  if (!parts) { wEl.classList.remove("hl"); wEl.querySelectorAll("span").forEach(s => s.classList.remove("lit")); return; }
+  wEl.classList.add("hl");
+  wEl.querySelectorAll("span").forEach(s => s.classList.toggle("lit", parts.includes(s.dataset.p)));
+}
+function zhHTML(w) {
+  return w.zy.map(([ch, z]) => {
+    let lt = false, tn = "";
+    if (z[0] === "˙") { lt = true; z = z.slice(1); }
+    const last = z.slice(-1);
+    if ("ˊˇˋ".includes(last)) { tn = last; z = z.slice(0, -1); }
+    const syms = [...z];
+    const tpos = "t" + Math.min(3, syms.length);
+    return `<span class="zc"><span class="hz">${ch}</span><span class="zy">${lt ? '<i class="lt">˙</i>' : ""}<span class="sy">${syms.map(s => `<span${s === "ㄧ" ? ' class="yi"' : ""}>${s}</span>`).join("")}</span>${tn ? `<i class="tn ${tpos}">${tn}</i>` : ""}</span></span>`;
+  }).join("");
+}
+function renderMeaning(w, anim) {
+  const m = $("#meaning");
+  m.classList.remove("empty");
+  if (isAlien(w)) {
+    m.innerHTML = `<span class="pic emoji${anim ? " bounce" : ""}">👽</span><div><div class="zh">外星字</div><div class="sub">沒有意思，但照規則可以念出來！</div></div>`;
+  } else {
+    m.innerHTML = `<span class="pic emoji${anim ? " bounce" : ""}">${w.e}</span><div class="zh">${zhHTML(w)}</div>`;
+  }
+  m.querySelector(".pic").onclick = () => listen();
+}
+function meaningPlaceholder(pic, text) {
+  const m = $("#meaning");
+  m.classList.add("empty");
+  m.innerHTML = `<span class="pic emoji">${pic}</span><div><div class="zh">${text}</div></div>`;
+}
+
+/* ════════════ mascot ════════════ */
+function say(html) {
+  const b = $("#bubble");
+  b.innerHTML = html;
+  b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop");
+}
+function talk(on) { $("#mascot").classList.toggle("talking", on); }
+function party() { const m = $("#mascot"); m.classList.remove("party"); void m.getBBox(); m.classList.add("party"); }
+const en = w => `<b class="en">${w}</b>`;
+
+/* ════════════ free play ════════════ */
+function setBusy(b) {
+  S.busy = b;
+  ["#spinBtn", "#blendBtn", "#slowBtn", "#againBtn", "#checkBtn", "#hintBtn", "#nextBtn"].forEach(s => { $(s).disabled = b; });
+  if (!S.cur) ["#blendBtn", "#slowBtn", "#againBtn"].forEach(s => { $(s).disabled = true; });
+}
+
+async function spin() {
+  if (S.busy || S.challenge) return;
+  ac();
+  const tok = ++S.seq; stopAudio(); talk(false);
+  const w = pickWord();
+  S.cur = null; setBusy(true);
+  PhonicsAudio.load(S.mode);
+  say("轉呀轉～ <span class='emoji'>🎡</span> 會轉出什麼字呢？");
+  renderWord("?", "", "", { q: true });
+  $("#word").innerHTML = `<span style="color:#d8d0c2">? ? ?</span>`;
+  meaningPlaceholder("🤔", "猜猜看…");
+  const ids = [indexOf(0, w.o), indexOf(1, w.v), indexOf(2, w.c)];
+  await Promise.all(wheels.map((wh, i) =>
+    wh.spinTo(ids[i], 3 + i, 2200 + i * 700).then(() => { showBox(i, true); sfx.stop(); })));
+  if (tok !== S.seq) return;
+  S.cur = w; setBusy(false);
+  renderWord(w.o, w.v, w.c, { enter: true });
+  renderMeaning(w, true);
+  sfx.ding();
+  say(isAlien(w) ? `<span class="emoji">👽</span> 外星字！跟著念：${en(w.w)}` : `跟著念一次：${en(w.w)}！`);
+  scrollResult();
+  await sleep(450);
+  await blend(false, tok);
+  if (tok === S.seq) addStar();
+}
+
+async function blend(slow, tok = ++S.seq) {
+  const w = S.challenge ? S.q : S.cur;
+  if (!w) return;
+  stopAudio();
+  await PhonicsAudio.load(S.mode);
+  if (tok !== S.seq) return;
+  talk(true);
+  if (w.c && w.k !== w.p) {
+    light(["o", "v"]);
+    await playPh(w.k, slow);
+    if (tok !== S.seq) return;
+    await sleep(slow ? 500 : 300);
+    if (tok !== S.seq) return;
+  }
+  light(["o", "v", "c", "m"]);
+  await playPh(w.p, slow, w.w);
+  if (tok !== S.seq) return;
+  talk(false); light(null);
+}
+async function listen(slow = false) {
+  const w = S.challenge ? S.q : S.cur;
+  if (!w || S.busy) return;
+  if (S.challenge && !S.solved) return askAgain(slow);
+  const tok = ++S.seq; stopAudio();
+  await PhonicsAudio.load(S.mode);
+  if (tok !== S.seq) return;
+  talk(true); light(["o", "v", "c", "m"]);
+  await playPh(w.p, slow, w.w);
+  if (tok === S.seq) { talk(false); light(null); }
+}
+
+/* ════════════ stars ════════════ */
+const STAR_PATH = "M12 2.2l2.9 6.2 6.8.8-5 4.7 1.3 6.7L12 17.3l-6 3.3 1.3-6.7-5-4.7 6.8-.8z";
+function renderStars(newOne) {
+  const filled = S.stars === 0 ? 0 : (S.stars % 10 || 10);
+  let html = '<div class="row">';
+  for (let i = 0; i < 10; i++) {
+    const on = i < filled;
+    html += `<svg viewBox="0 0 24 24" class="${newOne && i === filled - 1 ? "new" : ""}"><path d="${STAR_PATH}" fill="${on ? "#ffc83d" : "#fff"}" stroke="${on ? "#e39a00" : "#e8cf9a"}" stroke-width="1.6" stroke-linejoin="round"/>${on ? '<path d="M9 7.5l1.2-2.4" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity=".8"/>' : ""}</svg>`;
+  }
+  html += `</div><div class="count">共<b>${S.stars}</b>顆星</div>`;
+  $("#stars").innerHTML = html;
+}
+function addStar() {
+  S.stars++; store.set("stars", S.stars);
+  renderStars(true); sfx.star();
+  if (S.stars % 10 === 0) {
+    setTimeout(() => { toast(`<span class="emoji">🏆</span> 太厲害了！<br>集滿 ${S.stars} 顆星！`); confetti(); sfx.fanfare(); party(); }, 400);
+  }
+}
+function toast(html) {
+  const t = $("#toast"); t.innerHTML = html; t.classList.add("show");
+  clearTimeout(toast.tm); toast.tm = setTimeout(() => t.classList.remove("show"), 2200);
+}
+
+/* ════════════ listen & spell challenge ════════════ */
+function rulePh(o, v, c) {
+  const m = M();
+  const O = m.onsets.find(x => x.t === o), V = m.vowels.find(x => x.t === v), C = m.codas.find(x => x.t === c);
+  let vp = V ? V.p : "";
+  if (v === "u_e" && D.uYu.includes(o)) vp = "ju";
+  return (O ? O.p : "") + vp + (C ? C.p : "");
+}
+function targetIdx() { const q = S.q; return [indexOf(0, q.o), indexOf(1, q.v), indexOf(2, q.c)]; }
+function selected() { return wheels.map(w => w.item.t); }
+
+async function enterChallenge() {
+  if (S.challenge) return;
+  S.challenge = true; document.body.classList.add("challenge");
+  $("#chBtn").classList.add("on"); $("#freeBtn").classList.remove("on");
+  newQuestion();
+}
+function exitChallenge() {
+  if (!S.challenge) return;
+  ++S.seq; stopAudio(); talk(false);
+  S.challenge = false; S.q = null; S.busy = false; document.body.classList.remove("challenge");
+  $("#freeBtn").classList.add("on"); $("#chBtn").classList.remove("on");
+  boxes.forEach(b => b.classList.remove("bad", "good"));
+  wheels.forEach(w => w.clearWin());
+  idleView();
+}
+function idleView() {
+  S.cur = null; setBusy(false);
+  $("#word").innerHTML = "";
+  meaningPlaceholder("🎡", "按「轉！」開始");
+  say("嗨！我是拼拼龍 <span class='emoji'>🦕</span> 按「轉！」一起來拼字吧！");
+}
+async function newQuestion() {
+  const tok = ++S.seq; stopAudio(); talk(false);
+  ac();
+  S.q = pickWord(); S.tries = 0; S.hintUsed = false; S.solved = false;
+  $("#hintBtn").classList.remove("glow"); $("#nextBtn").classList.remove("glow");
+  boxes.forEach(b => b.classList.remove("bad", "good"));
+  setBusy(true);
+  say("<span class='emoji'>🎧</span> 仔細聽，轉動三個轉盤，拼出你聽到的字！");
+  meaningPlaceholder("🎧", "聽到什麼字呢？");
+  const t = targetIdx();
+  await Promise.all(wheels.map((wh, i) => {
+    let r, g = 0;
+    do { r = Math.floor(Math.random() * wh.items.length); } while (r === t[i] && wh.items.length > 1 && g++ < 20);
+    return wh.spinTo(r, 1, 800 + i * 250).then(() => { wh.clearWin(); showBox(i, true); });
+  }));
+  if (tok !== S.seq) return;
+  setBusy(false);
+  onChallengeChange();
+  await PhonicsAudio.load(S.mode);
+  if (tok !== S.seq) return;
+  talk(true);
+  await playPh(S.q.p, false, S.q.w);
+  if (tok === S.seq) talk(false);
+}
+async function askAgain(slow) {
+  const tok = ++S.seq; stopAudio();
+  await PhonicsAudio.load(S.mode);
+  if (tok !== S.seq) return;
+  talk(true);
+  await playPh(S.q.p, slow, S.q.w);
+  if (tok === S.seq) talk(false);
+}
+function onChallengeChange() {
+  if (!S.challenge || S.solved) return;
+  const [o, v, c] = selected();
+  renderWord(o, v, c, {});
+  boxes.forEach(b => b.classList.remove("bad", "good"));
+}
+async function stepWheel(n, d) {
+  if (!S.challenge || S.busy || S.solved) return;
+  ac();
+  const w = wheels[n];
+  const i = mod(w.idx + d, w.items.length);
+  const p = w.stepTo(i, 260);
+  showBox(n, false);
+  await p;
+  onChallengeChange();
+}
+async function check() {
+  if (!S.challenge || S.busy || S.solved || !S.q) return;
+  const sel = selected(), q = S.q, tgt = [q.o, q.v, q.c];
+  const norm = s => s.replace(/[ˈˌ]/g, "");
+  const exact = sel.every((t, i) => t === tgt[i]);
+  const sameSound = !exact && norm(rulePh(...sel)) === norm(rulePh(...tgt));
+  if (exact || sameSound) {
+    S.solved = true;
+    const tok = ++S.seq;
+    setBusy(true);
+    if (sameSound) {
+      say(`<span class="emoji">👍</span> 聲音拼對了！不過這個字要拼成 ${en(q.w)} 喔！`);
+      const t = targetIdx();
+      await Promise.all(wheels.map((w, i) => w.idx === t[i] ? null : w.stepTo(t[i], 500).then(() => showBox(i, true))));
+    } else {
+      say(`<span class="emoji">🎉</span> 答對了！就是 ${en(q.w)}！${S.hintUsed ? "" : "好棒！"}`);
+    }
+    if (tok !== S.seq) return;
+    wheels.forEach(w => w.setWin());
+    boxes.forEach(b => b.classList.add("good"));
+    renderWord(q.o, q.v, q.c, { enter: true });
+    renderMeaning(q, true);
+    sfx.fanfare(); confetti(); party();
+    setBusy(false);
+    $("#nextBtn").classList.add("glow");
+    if (!S.hintUsed) addStar();
+    await sleep(600);
+    S.cur = q;
+    await blend(false, tok);
+  } else {
+    S.tries++;
+    sfx.oops();
+    sel.forEach((t, i) => {
+      if (t !== tgt[i]) { boxes[i].classList.remove("bad"); void boxes[i].offsetWidth; boxes[i].classList.add("bad"); }
+      else boxes[i].classList.add("good");
+    });
+    const wrong = sel.map((t, i) => t !== tgt[i] ? ["字首", "母音", "字尾"][i] : null).filter(Boolean);
+    say(S.tries >= 2
+      ? `再聽一次看看～ 不會的話可以按 <span class="emoji">💡</span> 提示喔！`
+      : `差一點點！<b style="color:var(--red)">${wrong.join("、")}</b> 再試試看 <span class="emoji">💪</span>`);
+    if (S.tries >= 2) $("#hintBtn").classList.add("glow");
+  }
+}
+async function hint() {
+  if (!S.challenge || S.busy || S.solved || !S.q) return;
+  const t = targetIdx();
+  const i = wheels.findIndex((w, k) => w.idx !== t[k]);
+  if (i < 0) { say("三個轉盤都對了，按 <span class='emoji'>✅</span> 對答案！"); $("#checkBtn").classList.add("glow"); setTimeout(() => $("#checkBtn").classList.remove("glow"), 2500); return; }
+  S.hintUsed = true;
+  $("#hintBtn").classList.remove("glow");
+  await wheels[i].stepTo(t[i], 600);
+  showBox(i, true);
+  boxes[i].classList.add("good");
+  onChallengeChange();
+  boxes[i].classList.add("good");
+  say(`<span class="emoji">💡</span> ${["字首", "母音", "字尾"][i]}是 ${en(wheels[i].item.t || "（沒有字尾）")}，其他的你來試試！`);
+}
+
+/* ════════════ confetti ════════════ */
+function confetti() {
+  const cv = $("#confetti"), cx = cv.getContext("2d");
+  const W = cv.width = innerWidth, H = cv.height = innerHeight;
+  const cols = ["#2f7cf6", "#e5484d", "#1fa35b", "#ffc83d", "#ff8a1f", "#b78cff"];
+  const ps = Array.from({ length: 140 }, () => ({
+    x: W / 2 + (Math.random() - .5) * W * .3, y: H * .45, vx: (Math.random() - .5) * 16, vy: -Math.random() * 16 - 6,
+    r: Math.random() * 6 + 4, c: cols[Math.floor(Math.random() * cols.length)], a: Math.random() * 6, va: (Math.random() - .5) * .4
+  }));
+  const t0 = performance.now();
+  (function f(now) {
+    cx.clearRect(0, 0, W, H);
+    ps.forEach(p => {
+      p.vy += .45; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.a += p.va;
+      cx.save(); cx.translate(p.x, p.y); cx.rotate(p.a); cx.fillStyle = p.c; cx.fillRect(-p.r / 2, -p.r / 4, p.r, p.r / 2); cx.restore();
+    });
+    if (now - t0 < 2600) requestAnimationFrame(f); else cx.clearRect(0, 0, W, H);
+  })(t0);
+}
+
+function scrollResult() {
+  const r = $("#result").getBoundingClientRect();
+  if (r.top > innerHeight * .75) $("#lines").scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+/* ════════════ wiring ════════════ */
+function syncUI() {
+  document.querySelectorAll("#modeSeg button").forEach(b => b.classList.toggle("on", b.dataset.mode === S.mode));
+  document.querySelectorAll("#poolSeg button").forEach(b => b.classList.toggle("on", (b.dataset.alien === "1") === S.alien));
+  document.body.classList.toggle("zy-on", S.zhuyin);
+  $("#zyBtn").classList.toggle("on", S.zhuyin);
+  $("#zyBtn").setAttribute("aria-pressed", S.zhuyin);
+}
+function setMode(mode) {
+  if (mode === S.mode && wheels[0].items.length) return;
+  ++S.seq; stopAudio(); talk(false);
+  S.mode = mode; store.set("mode", mode); S.recent = [];
+  syncUI(); buildWheels();
+  PhonicsAudio.load(mode);
+  if (S.challenge) newQuestion();
+  else { idleView(); say(`來練習 <b>${M().name}</b>！按「轉！」開始 <span class="emoji">🎡</span>`); }
+}
+document.querySelectorAll("#modeSeg button").forEach(b => b.onclick = () => setMode(b.dataset.mode));
+document.querySelectorAll("#poolSeg button").forEach(b => b.onclick = () => {
+  S.alien = b.dataset.alien === "1"; store.set("alien", S.alien); syncUI();
+  say(S.alien ? "<span class='emoji'>👽</span> 外星字加入囉！外星字沒有意思，但是照規則可以念出來！" : "只轉出真的英文字 <span class='emoji'>📘</span>");
+  if (S.challenge) newQuestion();
+});
+$("#zyBtn").onclick = () => { S.zhuyin = !S.zhuyin; store.set("zhuyin", S.zhuyin); syncUI(); };
+$("#helpBtn").onclick = () => $("#help").showModal();
+$("#helpClose").onclick = () => $("#help").close();
+$("#resetStars").onclick = e => {
+  const b = e.currentTarget;
+  if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = "再按一次就歸零"; setTimeout(() => { delete b.dataset.sure; b.textContent = "星星歸零"; }, 3000); return; }
+  delete b.dataset.sure; b.textContent = "星星歸零";
+  S.stars = 0; store.set("stars", 0); renderStars();
+};
+$("#help").addEventListener("click", e => { if (e.target === $("#help")) $("#help").close(); });
+$("#spinBtn").onclick = spin;
+$("#blendBtn").onclick = () => { if (!S.busy) blend(false); };
+$("#slowBtn").onclick = () => { if (!S.busy) blend(true); };
+$("#againBtn").onclick = () => listen(false);
+$("#lines").onclick = () => listen(false);
+$("#mascot").onclick = () => { party(); if (S.cur || S.q) listen(false); };
+$("#freeBtn").onclick = exitChallenge;
+$("#chBtn").onclick = enterChallenge;
+$("#qListenBtn").onclick = () => listen(false);
+$("#qSlowBtn").onclick = () => S.solved ? blend(true) : listen(true);
+$("#checkBtn").onclick = check;
+$("#hintBtn").onclick = hint;
+$("#nextBtn").onclick = () => { if (!S.busy) newQuestion(); };
+document.querySelectorAll(".step").forEach(b => b.onclick = () => stepWheel(+b.dataset.w, +b.dataset.d));
+document.addEventListener("keydown", e => {
+  if (e.target.closest("dialog") || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.code === "Space" || e.code === "Enter") {
+    if (e.target.tagName === "BUTTON" && e.code === "Enter") return;
+    e.preventDefault();
+    if (S.challenge) { S.solved ? newQuestion() : check(); } else spin();
+  }
+});
+
+syncUI();
+buildWheels();
+renderStars();
+setBusy(false);
+PhonicsAudio.load(S.mode);
+</script>
+</body>
+</html>
