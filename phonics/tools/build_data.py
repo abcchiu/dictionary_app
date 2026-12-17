@@ -175,11 +175,35 @@ sub s u b 🥪 潛艇堡
 bud b u d 🌷 花苞
 tug t u g 🪢 拉
 hum h u m 🎵 哼歌
+ram r a m 🐏 公羊
+dam d a m 🦫 水壩
+wag w a g 🦮 搖尾巴
+zap z a p ⚡ 電一下
+mat m a t 🧘 墊子
+fax f a x 📠 傳真
+bad b a d 👎 壞的
+yap y a p 🐩 汪汪叫
+wed w e d 💒 結婚
+keg k e g 🛢️ 小桶子
+yen y e n 💴 日圓
+rib r i b 🦴 肋骨
+dip d i p 🫕 沾醬
+rim r i m 🏀 籃框
+dim d i m 🔅 暗暗的
+fit f i t 💪 健康的
+rot r o t 🤢 腐爛
+jot j o t ✏️ 記下來
+sob s o b 😭 啜泣
+cod c o d 🐟 鱈魚
+pod p o d 🫛 豆莢
+sum s u m ➕ 總和
+rub r u b 🧼 搓一搓
+tux t u x 🤵 燕尾服
 """,
     },
     "blend": {
         "name": "子音組合",
-        "onsets": "b c d f h j k l m n p r s t v w sh ch th wh bl cl fl gl pl sl br cr dr fr gr pr tr sk sm sn sp st sw tw",
+        "onsets": "b c d f h j k l m n p r s t v w y sh ch th wh bl cl fl gl pl sl br cr dr fr gr pr tr sk sm sn sp st sw tw",
         "vowels": "a e i o u",
         "codas": "b d g m n p t ck sh tch th ng nk nd nt mp st ll ss",
         "words": """
@@ -284,6 +308,82 @@ glad gl a d 😊 高興
 drop dr o p 💧 水滴
 twin tw i n 👯 雙胞胎
 skip sk i p ⏭️ 跳過
+shot sh o t 💉 打針
+shock sh o ck 😱 嚇一跳
+chimp ch i mp 🐵 黑猩猩
+chill ch i ll 🥶 好冷
+champ ch a mp 🏅 冠軍
+lick l i ck 👅 舔
+sack s a ck 🛍️ 大袋子
+peck p e ck 🐦 啄
+dock d o ck ⚓ 碼頭
+flock fl o ck 🐑 一群羊
+stack st a ck 🥞 一疊
+crack cr a ck 🥚 裂開
+trick tr i ck 🎩 把戲
+click cl i ck 🖱️ 點一下
+luck l u ck 🍀 運氣
+puck p u ck 🏒 冰球
+buck b u ck 🦌 公鹿
+stuck st u ck 😣 卡住了
+mash m a sh 🥔 搗成泥
+hush h u sh 🤫 噓
+blush bl u sh ☺️ 臉紅
+flush fl u sh 🚽 沖馬桶
+patch p a tch 🩹 補丁
+fetch f e tch 🎾 撿回來
+sketch sk e tch ✏️ 素描
+stitch st i tch 🪡 縫
+hutch h u tch 🐰 兔籠
+crutch cr u tch 🩼 柺杖
+hatch h a tch 🐣 孵出來
+broth br o th 🍲 高湯
+fang f a ng 🧛 尖牙
+hang h a ng 🪝 掛起來
+sting st i ng 🐝 叮
+lung l u ng 🫁 肺
+rink r i nk ⛸️ 溜冰場
+clink cl i nk 🥂 乾杯
+dunk d u nk 🏀 灌籃
+plank pl a nk 🪵 木板
+prank pr a nk 😜 惡作劇
+send s e nd 📤 寄出
+stand st a nd 🧍 站
+blond bl o nd 👱 金髮
+spend sp e nd 💸 花錢
+hunt h u nt 🏹 打獵
+bump b u mp 🤕 撞到
+ramp r a mp 🛹 斜坡
+rest r e st 😌 休息
+test t e st 💯 考試
+list l i st 📋 清單
+crust cr u st 🍕 餅皮
+lost l o st 🧭 迷路
+frost fr o st ❄️ 霜
+fast f a st 🏎️ 快的
+blast bl a st 🚀 發射
+pill p i ll 💊 藥丸
+spill sp i ll 🫗 打翻
+tell t e ll 🗣️ 告訴
+yell y e ll 📢 大叫
+spell sp e ll 🔤 拼字
+skull sk u ll 💀 頭骨
+boss b o ss 👔 老闆
+floss fl o ss 🦷 牙線
+cross cr o ss ❌ 叉叉
+class cl a ss 🏫 班級
+brass br a ss 🎺 銅管樂器
+hiss h i ss 🐍 嘶嘶叫
+press pr e ss 👇 按
+club cl u b ♣️ 社團
+clam cl a m 🦪 蛤蜊
+tram tr a m 🚋 電車
+snap sn a p 🫰 彈手指
+trip tr i p 🧳 旅行
+slip sl i p 🍌 滑倒
+clip cl i p 📎 迴紋針
+spot sp o t 🐞 斑點
+snot sn o t 🤧 鼻涕
 """,
     },
     "long": {
@@ -421,6 +521,107 @@ rule r u_e l 📏 規則
 dune d u_e n 🏜️ 沙丘
 tune t u_e n 🎶 曲調
 mute m u_e t 🔇 靜音
+rake r a_e k 🍂 耙子
+make m a_e k 🛠️ 做
+wake w a_e k 🌅 醒來
+shake sh a_e k 🥤 奶昔
+flake fl a_e k ❄️ 雪花
+same s a_e m 🟰 一樣的
+frame fr a_e m 🖼️ 相框
+mane m a_e n 🦁 鬃毛
+crane cr a_e n 🏗️ 起重機
+cane c a_e n 🦯 手杖
+brave br a_e v 🛡️ 勇敢的
+shave sh a_e v 🪒 刮鬍子
+crate cr a_e t 📦 木箱
+grade gr a_e d 🅰️ 成績
+shade sh a_e d ⛱️ 陰涼處
+spade sp a_e d ♠️ 黑桃
+blade bl a_e d 🔪 刀刃
+safe s a_e f 🔐 安全的
+sale s a_e l 🏷️ 特價
+maze m a_e z 🌀 迷宮
+graze gr a_e z 🐄 吃草
+pail p ai l 🪣 水桶
+hail h ai l 🌨️ 冰雹
+pain p ai n 🤕 痛
+drain dr ai n 🚰 排水孔
+grain gr ai n 🍚 穀物
+saint s ai nt 😇 聖人
+bait b ai t 🪱 魚餌
+braid br ai d 👧 辮子
+lay l ay - 🥚 下蛋
+jay j ay - 🐦 松鴉
+pray pr ay - 🙏 禱告
+stray str ay - 🐈 流浪
+vine v i_e n 🌿 藤蔓
+shine sh i_e n ✨ 發光
+fine f i_e n 👌 很好
+tile t i_e l 🔲 磁磚
+file f i_e l 📁 檔案
+bite b i_e t 😬 咬
+sprite spr i_e t 🧚 小精靈
+chime ch i_e m 🎐 風鈴
+ripe r i_e p 🥭 成熟的
+like l i_e k 👍 喜歡
+spike sp i_e k 🌵 尖刺
+wide w i_e d ↔️ 寬的
+glide gl i_e d 🪂 滑翔
+dive d i_e v 🤿 潛水
+hive h i_e v 🍯 蜂窩
+size s i_e z 📐 尺寸
+wise w i_e s 🦉 聰明的
+sight s igh t 👁️ 視力
+fright fr igh t 😱 驚嚇
+thigh th igh - 🍗 大腿
+doze d o_e z 😪 打瞌睡
+hope h o_e p 🌈 希望
+slope sl o_e p ⛷️ 斜坡
+poke p o_e k ☝️ 戳
+broke br o_e k 💔 壞掉了
+code c o_e d 💻 程式碼
+clove cl o_e v 🧄 一瓣蒜
+goal g oa l 🥅 球門
+foal f oa l 🐴 小馬
+groan gr oa n 😩 唉唉叫
+soak s oa k 🛀 泡澡
+moat m oa t 🏰 護城河
+peep p ee p 🐥 吱吱叫
+steep st ee p ⛰️ 陡峭的
+seek s ee k 🔍 尋找
+peek p ee k 🫣 偷看
+cheek ch ee k 😊 臉頰
+leek l ee k 🥬 青蒜
+heel h ee l 👠 腳跟
+reel r ee l 🎣 捲線器
+steel st ee l 🔩 鋼鐵
+teen t ee n 🧑 青少年
+feed f ee d 🍼 餵
+speed sp ee d 🏎️ 速度
+bleed bl ee d 🩸 流血
+reef r ee f 🪸 珊瑚礁
+sheet sh ee t 🛏️ 床單
+greet gr ee t 👋 打招呼
+beef b ee f 🍖 牛肉
+mean m ea n 😠 兇的
+beak b ea k 🦜 鳥嘴
+leak l ea k 💧 漏水
+peak p ea k 🏔️ 山頂
+speak sp ea k 🗣️ 說話
+sneak sn ea k 🥷 偷偷溜
+heal h ea l 🩹 痊癒
+meal m ea l 🍱 一餐
+steal st ea l 🦹 偷
+beam b ea m 🔦 光束
+leap l ea p 🦘 跳躍
+cheap ch ea p 💲 便宜的
+seat s ea t 💺 座位
+beat b ea t 🥁 打拍子
+treat tr ea t 🍭 點心
+bead b ea d 📿 珠子
+beast b ea st 👹 野獸
+rude r u_e d 😤 沒禮貌
+plume pl u_e m 🪶 羽毛
 """,
     },
 }
@@ -437,6 +638,8 @@ ZHUYIN_FIX = {
     "長笛": ["ㄔㄤˊ", "ㄉㄧˊ"], "長的": ["ㄔㄤˊ", "˙ㄉㄜ"], "爸爸": ["ㄅㄚˋ", "˙ㄅㄚ"],
     "媽媽": ["ㄇㄚ", "˙ㄇㄚ"], "謝謝": ["ㄒㄧㄝˋ", "˙ㄒㄧㄝ"], "娃娃": ["ㄨㄚˊ", "˙ㄨㄚ"],
     "乾草": ["ㄍㄢ", "ㄘㄠˇ"], "乾淨的": ["ㄍㄢ", "ㄐㄧㄥˋ", "˙ㄉㄜ"], "睡覺": ["ㄕㄨㄟˋ", "ㄐㄧㄠˋ"],
+    "乾杯": ["ㄍㄢ", "ㄅㄟ"], "流血": ["ㄌㄧㄡˊ", "ㄒㄩㄝˋ"], "便宜的": ["ㄆㄧㄢˊ", "ㄧˊ", "˙ㄉㄜ"],
+    "縫": ["ㄈㄥˊ"], "銅管樂器": ["ㄊㄨㄥˊ", "ㄍㄨㄢˇ", "ㄩㄝˋ", "ㄑㄧˋ"],
 }
 # misaki lexicon reading we do not want for teaching the rule
 PH_FIX = {"catch": "kˈæʧ"}
@@ -463,7 +666,20 @@ def zhuyin(text):
     return out
 
 
+def load_prev_aliens():
+    f = ROOT / "data.js"
+    if not f.exists():
+        return {}
+    d = json.loads(f.read_text(encoding="utf-8").split("=", 1)[1].strip().rstrip(";"))
+    return {m: {a["w"] for a in v["aliens"]} for m, v in d["modes"].items()}
+
+
+PREV_ALIENS = {}
+
+
 def main():
+    global PREV_ALIENS
+    PREV_ALIENS = load_prev_aliens()
     gold = json.load(open(sys.argv[1], encoding="utf-8"))
     lex = {}
     for w, p in gold.items():
@@ -553,6 +769,12 @@ def main():
         for cd in cands:
             by_v.setdefault(cd["v"], []).append(cd)
         aliens, used_o = [], {}
+        keep = PREV_ALIENS.get(mode, set())
+        for v in vowels:
+            for cd in [d for d in by_v.get(v, []) if d["w"] in keep]:
+                by_v[v].remove(cd)
+                aliens.append(cd)
+                used_o[cd["o"]] = used_o.get(cd["o"], 0) + 1
         while len(aliens) < want and any(by_v.values()):
             for v in vowels:
                 lst = by_v.get(v) or []

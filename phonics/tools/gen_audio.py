@@ -58,6 +58,10 @@ def main():
     k = Kokoro(str(model_dir / "kokoro-v1.0.onnx"), str(model_dir / "voices-v1.0.bin"))
     clips = json.loads((HERE / "clips.json").read_text(encoding="utf-8"))
     cache = {}
+    for f in OUT.glob("*.js"):  # reuse clips rendered before
+        t = f.read_text(encoding="utf-8")
+        cache.update(json.loads(t[t.index(",") + 1: t.rindex(")")]))
+    print("cached", len(cache), flush=True)
     OUT.mkdir(exist_ok=True)
     total = sum(len(v) for v in clips.values())
     done = 0
