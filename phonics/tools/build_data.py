@@ -368,7 +368,7 @@ globe gl o_e b 🌍 地球儀
 smoke sm o_e k 💨 煙
 note n o_e t 🎵 音符
 joke j o_e k 😂 笑話
-stove st o_e v 🍳 爐子
+stove st o_e v svg:stove 爐子
 vote v o_e t 🗳️ 投票
 throne thr o_e n 👑 王座
 boat b oa t 🚤 小船
