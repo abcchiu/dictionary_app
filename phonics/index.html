@@ -306,52 +306,62 @@ html, body { overflow-x: hidden; }
 
 <section class="top">
   <div class="talk-row">
-    <svg class="mascot" id="mascot" viewBox="0 0 120 124" aria-label="拼拼龍">
-      <!-- tail -->
-      <path d="M30 96 C12 98 6 86 10 74 C14 86 22 88 34 84 Z" fill="#5fbf5f" stroke="#3f8f3f" stroke-width="2.5" stroke-linejoin="round"/>
-      <!-- back spikes -->
-      <g fill="#ffb43a" stroke="#e08a12" stroke-width="2" stroke-linejoin="round">
-        <path d="M30 40 L20 34 L28 50 Z"/><path d="M28 56 L16 54 L28 66 Z"/><path d="M30 72 L18 74 L32 82 Z"/>
-        <path d="M44 16 L40 4 L52 13 Z"/><path d="M58 11 L60 0 L68 11 Z"/>
+    <svg class="mascot" id="mascot" viewBox="0 0 120 124" aria-label="拼拼貓">
+      <defs>
+        <clipPath id="catHead"><ellipse cx="60" cy="52" rx="36" ry="29"/></clipPath>
+        <clipPath id="catBody"><ellipse cx="60" cy="94" rx="27" ry="24"/></clipPath>
+      </defs>
+      <g stroke="#6b5e55" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+        <!-- tail -->
+        <path d="M84 102 C102 100 108 86 102 72 C100 66 94 66 94 72 C98 82 94 92 82 94 Z" fill="#fffdf9"/>
+        <path d="M102 72 C100 66 94 66 94 72 C95 75 96 78 96 80 L103 78 C104 76 103 74 102 72 Z" fill="#f6a04d"/>
+        <!-- body -->
+        <ellipse cx="60" cy="94" rx="27" ry="24" fill="#fffdf9"/>
       </g>
-      <!-- body -->
-      <ellipse cx="62" cy="88" rx="30" ry="27" fill="#6cc96c" stroke="#3f8f3f" stroke-width="2.5"/>
-      <ellipse cx="66" cy="93" rx="18" ry="17" fill="#e3f7c9"/>
-      <path d="M56 86 h20 M55 94 h22 M58 102 h16" stroke="#c7e6a6" stroke-width="2" stroke-linecap="round"/>
-      <!-- feet -->
-      <ellipse cx="48" cy="114" rx="11" ry="7" fill="#6cc96c" stroke="#3f8f3f" stroke-width="2.5"/>
-      <ellipse cx="80" cy="114" rx="11" ry="7" fill="#6cc96c" stroke="#3f8f3f" stroke-width="2.5"/>
-      <!-- arms -->
-      <path d="M86 78 C96 74 100 66 98 60" fill="none" stroke="#3f8f3f" stroke-width="9" stroke-linecap="round"/>
-      <path d="M86 78 C96 74 100 66 98 60" fill="none" stroke="#6cc96c" stroke-width="5" stroke-linecap="round"/>
-      <path d="M42 80 C36 84 34 90 36 94" fill="none" stroke="#3f8f3f" stroke-width="9" stroke-linecap="round"/>
-      <path d="M42 80 C36 84 34 90 36 94" fill="none" stroke="#6cc96c" stroke-width="5" stroke-linecap="round"/>
+      <g clip-path="url(#catBody)">
+        <path d="M70 70 C88 72 92 92 86 102 C78 96 70 90 70 70 Z" fill="#4a4040"/>
+        <path d="M32 96 C40 92 46 102 40 118 L30 118 Z" fill="#f6a04d"/>
+      </g>
+      <g stroke="#6b5e55" stroke-width="2.4" stroke-linejoin="round">
+        <!-- paws -->
+        <ellipse cx="48" cy="114" rx="10" ry="7" fill="#fffdf9"/>
+        <ellipse cx="72" cy="114" rx="10" ry="7" fill="#fffdf9"/>
+        <path d="M45 114 v3 M51 114 v3 M69 114 v3 M75 114 v3" stroke-width="1.6"/>
+        <!-- ears -->
+        <path d="M27 38 L29 9 L50 26 Z" fill="#f6a04d"/>
+        <path d="M93 38 L91 9 L70 26 Z" fill="#4a4040"/>
+      </g>
+      <path d="M32 32 L33 17 L44 26 Z" fill="#ffb3bd"/>
+      <path d="M88 32 L87 17 L76 26 Z" fill="#ffb3bd"/>
       <!-- head -->
-      <path d="M34 44 C32 22 50 12 68 13 C90 14 100 28 99 44 C98 60 84 66 66 66 C46 66 35 60 34 44 Z" fill="#6cc96c" stroke="#3f8f3f" stroke-width="2.5"/>
-      <!-- party hat -->
-      <g transform="rotate(14 74 10)">
-        <path d="M64 16 L74 -10 L84 16 Z" fill="#4b90ff" stroke="#1c5fd0" stroke-width="2" stroke-linejoin="round"/>
-        <path d="M67 8 L81 8 M70 0 L78 0" stroke="#fff" stroke-width="2.2"/>
-        <circle cx="74" cy="-11" r="4" fill="#ff6b6b" stroke="#c0353a" stroke-width="1.5"/>
+      <ellipse cx="60" cy="52" rx="36" ry="29" fill="#fffdf9" stroke="#6b5e55" stroke-width="2.4"/>
+      <g clip-path="url(#catHead)">
+        <path d="M20 20 L58 20 C60 32 54 40 44 42 C34 44 26 40 20 50 Z" fill="#f6a04d"/>
+        <path d="M100 20 L70 20 C66 30 72 38 82 38 C90 38 96 42 100 48 Z" fill="#4a4040"/>
       </g>
+      <ellipse cx="60" cy="52" rx="36" ry="29" fill="none" stroke="#6b5e55" stroke-width="2.4"/>
+      <!-- collar + bell -->
+      <path d="M40 78 Q60 86 80 78" fill="none" stroke="#e5484d" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="60" cy="86" r="5" fill="#ffc83d" stroke="#c98a10" stroke-width="1.8"/>
+      <path d="M57 87 h6" stroke="#c98a10" stroke-width="1.4"/>
       <!-- eyes -->
-      <ellipse cx="57" cy="35" rx="9" ry="10" fill="#fff" stroke="#3f8f3f" stroke-width="2"/>
-      <ellipse cx="80" cy="35" rx="9" ry="10" fill="#fff" stroke="#3f8f3f" stroke-width="2"/>
-      <circle cx="59" cy="37" r="5" fill="#2e2a3a"/><circle cx="82" cy="37" r="5" fill="#2e2a3a"/>
-      <circle cx="61" cy="34.5" r="1.8" fill="#fff"/><circle cx="84" cy="34.5" r="1.8" fill="#fff"/>
+      <ellipse cx="46" cy="51" rx="6" ry="7" fill="#2e2a3a"/><ellipse cx="74" cy="51" rx="6" ry="7" fill="#2e2a3a"/>
+      <circle cx="48" cy="48" r="2.2" fill="#fff"/><circle cx="76" cy="48" r="2.2" fill="#fff"/>
+      <circle cx="44.5" cy="54" r="1" fill="#fff"/><circle cx="72.5" cy="54" r="1" fill="#fff"/>
       <!-- cheeks -->
-      <ellipse cx="47" cy="49" rx="5" ry="3" fill="#ff9aa2" opacity=".75"/>
-      <ellipse cx="92" cy="48" rx="5" ry="3" fill="#ff9aa2" opacity=".75"/>
-      <!-- nostrils -->
-      <circle cx="94" cy="30" r="1.3" fill="#3f8f3f"/><circle cx="97" cy="31" r="1.3" fill="#3f8f3f"/>
+      <ellipse cx="36" cy="61" rx="5" ry="3" fill="#ff9aa2" opacity=".7"/>
+      <ellipse cx="84" cy="61" rx="5" ry="3" fill="#ff9aa2" opacity=".7"/>
+      <!-- whiskers -->
+      <path d="M28 57 L14 54 M28 61 L13 62 M92 57 L106 54 M92 61 L107 62" stroke="#8a7d72" stroke-width="1.6" stroke-linecap="round"/>
       <!-- mouth -->
-      <path d="M58 50 Q70 52 84 49" fill="none" stroke="#3f8f3f" stroke-width="2.4" stroke-linecap="round"/>
       <g class="jaw">
-        <path d="M60 51 Q71 64 83 50 Q71 54 60 51 Z" fill="#c0353a" stroke="#3f8f3f" stroke-width="2" stroke-linejoin="round"/>
-        <path d="M66 56 Q71 61 77 55 Q72 57 66 56 Z" fill="#ff8a9a"/>
+        <path d="M55 63 Q60 72 65 63 Z" fill="#c0353a" stroke="#6b5e55" stroke-width="1.6" stroke-linejoin="round"/>
+        <ellipse cx="60" cy="67" rx="2.6" ry="1.8" fill="#ff8a9a"/>
       </g>
+      <path d="M57.5 57.5 L62.5 57.5 L60 60.5 Z" fill="#ff8a9a" stroke="#c96b78" stroke-width="1" stroke-linejoin="round"/>
+      <path d="M60 60.5 v1.5 M53 62 Q56.5 65.5 60 62 Q63.5 65.5 67 62" fill="none" stroke="#6b5e55" stroke-width="1.8" stroke-linecap="round"/>
     </svg>
-    <div class="bubble" id="bubble">嗨！我是拼拼龍 🦕 按「轉！」一起來拼字吧！</div>
+    <div class="bubble" id="bubble">嗨！我是拼拼貓 🐱 按「轉！」一起來拼字吧！</div>
   </div>
   <div class="playmodes">
     <button id="freeBtn" class="on"><span class="emoji">🎡</span> 自己轉轉看</button>
@@ -396,11 +406,11 @@ html, body { overflow-x: hidden; }
 
 <dialog id="help">
   <div class="help">
-    <h2><span class="emoji">🦕</span> 怎麼用？</h2>
+    <h2><span class="emoji">🐱</span> 怎麼用？</h2>
     <ol>
       <li>右上角先選關卡：<b>① 短母音</b>（cat）、<b>② 子音組合</b>（ship、frog）、<b>③ 長母音</b>（cake、rain）。</li>
       <li>按 <b>「轉！」</b>（或空白鍵），三個摩天輪會轉出 <b style="color:var(--blue)">字首</b>＋<b style="color:var(--red)">母音</b>＋<b style="color:var(--green)">字尾</b>。</li>
-      <li>聽拼拼龍拼讀：先念 <b>字首＋母音</b>（ca），再念 <b>整個字</b>（cat），跟著念一次！</li>
+      <li>聽拼拼貓拼讀：先念 <b>字首＋母音</b>（ca），再念 <b>整個字</b>（cat），跟著念一次！</li>
       <li><b>再拼一次</b>：再聽一次拼讀；<b>慢慢拼</b>：用慢速拼讀；<b>再聽一次</b>：只聽整個字。點單字或圖片也會念。</li>
       <li>選 <b>「+ 👽 外星字」</b>，會轉出沒有意思、但照規則可以念出來的字，練習真正的拼讀能力。</li>
       <li><b>聽音拼字挑戰</b>：先聽一個字，再用 ◀ ▶ 或直接點轉盤上的字母，把三個轉盤轉到正確位置，按 <b>✅ 對答案</b>。</li>
@@ -911,7 +921,7 @@ function idleView() {
   S.cur = null; setBusy(false);
   $("#word").innerHTML = "";
   meaningPlaceholder("🎡", "按「轉！」開始");
-  say("嗨！我是拼拼龍 <span class='emoji'>🦕</span> 按「轉！」一起來拼字吧！");
+  say("嗨！我是拼拼貓 <span class='emoji'>🐱</span> 按「轉！」一起來拼字吧！");
 }
 async function newQuestion() {
   const tok = ++S.seq; stopAudio(); talk(false);
