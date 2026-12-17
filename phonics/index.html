@@ -142,6 +142,24 @@ header {
 }
 .step:active { transform: translateY(2px); }
 body.challenge .step { display: inline-flex; }
+.lock {
+  position: absolute; right: -4%; top: 60%; z-index: 3; width: 46px; height: 46px; border-radius: 50%; padding: 0;
+  border: 3px solid #f3d9a6; background: rgba(255,255,255,.92); box-shadow: 0 3px 0 #f0cf91; display: grid; place-items: center;
+  transition: transform .15s, background .15s;
+}
+.lock svg { width: 26px; height: 26px; overflow: visible; }
+.lock .shackle { transition: transform .2s; transform-box: fill-box; transform-origin: 0% 100%; }
+.lock:not(.on) .shackle { transform: translateY(-3px) rotate(-28deg); }
+.lock:not(.on) .body { fill: #d8d2c6; }
+.lock.on { background: linear-gradient(#ffa047, #ff7a12); border-color: #ff7a12; box-shadow: 0 3px 0 var(--orange-d); }
+.lock:hover { transform: scale(1.08); }
+.lock:active { transform: translateY(2px); }
+.lock.nope { animation: shake .45s; }
+body.challenge .lock { display: none; }
+.wbox-wrap.locked .wheel-svg { filter: drop-shadow(0 10px 14px rgba(120, 80, 20, .22)) saturate(.8); }
+.wbox-wrap.locked .bulb { animation: none; fill: #ffd34d; }
+.wcol.is-locked .lbox { box-shadow: 0 4px 0 rgba(0,0,0,.08), 0 0 0 4px #ffd08a; }
+
 
 /* ── result ─────────────────────────────── */
 .result { display: flex; flex-direction: column; align-items: center; gap: 10px; margin: 18px auto 0; padding: 0 12px; scroll-margin-bottom: 20px; }
@@ -259,6 +277,8 @@ dialog::backdrop { background: rgba(60, 40, 10, .35); }
   .lbox small { font-size: 10px; }
   .label-row { gap: 3px; }
   .step { width: 30px; height: 30px; font-size: 13px; border-width: 2px; }
+  .lock { width: 30px; height: 30px; border-width: 2px; right: -6%; }
+  .lock svg { width: 17px; height: 17px; }
   .bubble { font-size: 15px; min-width: 0; }
   .mascot { width: 80px; height: 84px; }
   .talk-row { min-height: 86px; }
@@ -413,6 +433,7 @@ html, body { overflow-x: hidden; }
       <li>聽拼拼貓拼讀：先念 <b>字首＋母音</b>（ca），再念 <b>整個字</b>（cat），跟著念一次！</li>
       <li><b>再拼一次</b>：再聽一次拼讀；<b>慢慢拼</b>：用慢速拼讀；<b>再聽一次</b>：只聽整個字。點單字或圖片也會念。</li>
       <li>選 <b>「+ 👽 外星字」</b>，會轉出沒有意思、但照規則可以念出來的字，練習真正的拼讀能力。</li>
+      <li>按轉盤旁的 <b>🔒 鎖</b>，可以把字首、母音或字尾固定住，只轉其他的。例如鎖住母音 a，就能專心練 a 的字；再按一次就解開。</li>
       <li><b>聽音拼字挑戰</b>：先聽一個字，再用 ◀ ▶ 或直接點轉盤上的字母，把三個轉盤轉到正確位置，按 <b>✅ 對答案</b>。</li>
       <li>每完成一次拼讀或答對一題，就得到一顆 ⭐，集滿 10 顆有驚喜！</li>
     </ol>
@@ -734,16 +755,63 @@ function buildWheels() {
 }
 function indexOf(n, t) { return wheels[n].items.findIndex(x => x.t === t); }
 
-function pickWord() {
+const locks = [false, false, false];
+function lockFilter(list) {
+  const want = wheels.map((wh, i) => locks[i] ? wh.item.t : null);
+  return list.filter(w => [w.o, w.v, w.c].every((t, i) => want[i] === null || want[i] === t));
+}
+// with useLocks, only words that fit the locked wheels; returns null when none fits
+function pickWord(useLocks) {
   const m = M();
-  let pool = m.words;
-  if (S.alien && Math.random() < .45) pool = m.aliens;
+  let real = m.words, alien = S.alien ? m.aliens : [];
+  if (useLocks) { real = lockFilter(real); alien = lockFilter(alien); }
+  S.pickNote = "";
+  if (useLocks && !real.length && !alien.length) {
+    const extra = lockFilter(m.aliens);
+    if (!extra.length) return null;
+    alien = extra; S.pickNote = "alien";
+  }
+  let pool = real.length ? real : alien;
+  if (alien.length && real.length && Math.random() < .45) pool = alien;
   let w, guard = 0;
   do { w = pool[Math.floor(Math.random() * pool.length)]; } while (S.recent.includes(w.w) && guard++ < 40);
   S.recent.push(w.w); if (S.recent.length > 12) S.recent.shift();
   return w;
 }
 function isAlien(w) { return !w.zh; }
+
+const LOCK_SVG = `<svg viewBox="0 0 24 24" aria-hidden="true"><path class="shackle" d="M7.5 11V7.5a4.5 4.5 0 0 1 9 0V11" fill="none" stroke="#5b3200" stroke-width="2.6" stroke-linecap="round"/><rect class="body" x="4" y="10.5" width="16" height="11.5" rx="3" fill="#ffc83d" stroke="#5b3200" stroke-width="2"/><circle cx="12" cy="15.5" r="1.8" fill="#5b3200"/><path d="M12 16.5v2.5" stroke="#5b3200" stroke-width="2" stroke-linecap="round"/></svg>`;
+const lockBtns = wheels.map((wh, i) => {
+  const b = document.createElement("button");
+  b.className = "lock"; b.innerHTML = LOCK_SVG;
+  b.onclick = () => toggleLock(i);
+  wh.host.appendChild(b);
+  return b;
+});
+function syncLocks() {
+  lockBtns.forEach((b, i) => {
+    b.classList.toggle("on", locks[i]);
+    b.setAttribute("aria-pressed", locks[i]);
+    const name = ["字首", "母音", "字尾"][i];
+    b.title = b.ariaLabel = locks[i] ? `解開${name}` : `鎖住${name}`;
+    wheels[i].host.classList.toggle("locked", locks[i]);
+    wheels[i].host.closest(".wcol").classList.toggle("is-locked", locks[i]);
+  });
+}
+function toggleLock(i) {
+  if (S.busy || S.challenge) return;
+  ac();
+  locks[i] = !locks[i];
+  syncLocks();
+  tone(locks[i] ? 660 : 520, 0, .08, "square", .04); tone(locks[i] ? 990 : 390, .06, .1, "square", .04);
+  const name = ["字首", "母音", "字尾"][i], it = wheels[i].item;
+  if (locks[i]) {
+    say(`<span class="emoji">🔒</span> ${name}鎖在 ${en(it.t || "—")}，轉的時候不會動喔！`);
+    if (!lockFilter(M().words).length && !lockFilter(S.alien ? M().aliens : []).length)
+      say(`<span class="emoji">🔒</span> ${name}鎖住了，不過這樣的組合沒有真的字，會轉出 <span class="emoji">👽</span> 外星字喔！`);
+  } else say(`<span class="emoji">🔓</span> ${name}解開了！`);
+}
+function clearLocks() { locks.fill(false); syncLocks(); }
 
 /* ════════════ word + meaning display ════════════ */
 function wordParts(o, v, c) {
@@ -813,16 +881,25 @@ function setBusy(b) {
 async function spin() {
   if (S.busy || S.challenge) return;
   ac();
+  const w = pickWord(true);
+  if (!w) {
+    say(`<span class="emoji">🔒</span> 鎖住的轉盤拼不出字，先解開一個鎖吧！`);
+    lockBtns.forEach((b, i) => { if (locks[i]) { b.classList.remove("nope"); void b.offsetWidth; b.classList.add("nope"); } });
+    sfx.oops();
+    return;
+  }
+  if (locks.every(Boolean)) S.recent = [];
   const tok = ++S.seq; stopAudio(); talk(false);
-  const w = pickWord();
   S.cur = null; setBusy(true);
   PhonicsAudio.load(S.mode);
-  say("轉呀轉～ <span class='emoji'>🎡</span> 會轉出什麼字呢？");
+  say(S.pickNote === "alien" ? "鎖住的組合沒有真的字，來轉一個 <span class='emoji'>👽</span> 外星字！"
+    : locks.some(Boolean) ? "<span class='emoji'>🔒</span> 鎖住的不動，其他的轉呀轉～" : "轉呀轉～ <span class='emoji'>🎡</span> 會轉出什麼字呢？");
   renderWord("?", "", "", { q: true });
   $("#word").innerHTML = `<span style="color:#d8d0c2">? ? ?</span>`;
   meaningPlaceholder("🤔", "猜猜看…");
   const ids = [indexOf(0, w.o), indexOf(1, w.v), indexOf(2, w.c)];
   await Promise.all(wheels.map((wh, i) =>
+    locks[i] ? (wh.setWin(), null) :
     wh.spinTo(ids[i], 3 + i, 2200 + i * 700).then(() => { showBox(i, true); sfx.stop(); })));
   if (tok !== S.seq) return;
   S.cur = w; setBusy(false);
@@ -904,6 +981,7 @@ function selected() { return wheels.map(w => w.item.t); }
 
 async function enterChallenge() {
   if (S.challenge) return;
+  clearLocks();
   S.challenge = true; document.body.classList.add("challenge");
   $("#chBtn").classList.add("on"); $("#freeBtn").classList.remove("on");
   newQuestion();
@@ -1066,6 +1144,7 @@ function setMode(mode) {
   if (mode === S.mode && wheels[0].items.length) return;
   ++S.seq; stopAudio(); talk(false);
   S.mode = mode; store.set("mode", mode); S.recent = [];
+  clearLocks();
   syncUI(); buildWheels();
   PhonicsAudio.load(mode);
   if (S.challenge) newQuestion();
